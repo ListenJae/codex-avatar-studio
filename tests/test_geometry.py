@@ -55,6 +55,20 @@ class Payload(unittest.TestCase):
             self.assertEqual(r.returncode, code, r.stderr or r.stdout)
             return r.stderr if code == 2 else json.loads(r.stdout)
 
+    def test_overlapping_indices_are_reported(self):
+        block = struct.pack("<12H", 0, 1, 2, 1, 2, 0, 2, 1, 0, 1, 1, 2)
+        self.d["bufferViews"][1].update(byteOffset=len(self.blob), byteLength=len(block))
+        self.blob.extend(block)
+        self.d["buffers"][0]["byteLength"] = len(self.blob)
+        self.d["accessors"][3]["count"] = 12
+        g = self.check()["geometry"]
+        r, = g["indexOverlaps"]
+        self.assertEqual((r["repeated"], r["reversed"], r["degenerate"]), (2, 1, 1))
+        self.assertEqual([p["kind"] for p in r["examples"]], ["same", "reverse", "repeated_index"])
+        self.assertEqual(r["examples"][1]["first"], 0)
+        self.d["meshes"][0]["primitives"][0]["mode"] = 5
+        self.assertFalse(self.check()["geometry"]["indexOverlaps"])
+
     def test_nonzero_motion(self):
         g = self.check()["geometry"]
         self.assertAlmostEqual(g["maxLocalPositionDelta"]["test"], .5)

@@ -159,6 +159,31 @@ print(row["pairs"], row["outside_attachment"], row["outside_examples"])
 
 경량판에서만 바깥 교차가 늘면 문제 삼각형을 정지 좌표로 되돌려 본다. 긴 면 하나가 부착부 밖까지 뻗었는지, 잘못된 부위가 실제로 뚫렸는지 확인한다. 판정 반경은 그대로 두고 `regionPins`로 양쪽의 **보존 반경**만 넓혀 줄이기 전 면을 더 남긴다. 목과 옷깃처럼 가까운 두 표면은 경량화 직전의 모양도 비교한다. 내보내기 전에 이미 한쪽을 줄였다면 그 단계를 먼저 고친다. 고개를 좌우로 기울이고, 돌리고, 숙이는 동작을 섞어 본 뒤 양쪽 모두 복귀시키고 확인한다.
 
+### 내보낸 면 수와 다시 불러온 면 수가 다를 때
+
+재질별 분리나 관절 표시용 도형이 개수에 영향을 줄 수 있다. 같은 메시의 삼각형을 비교하고, 선택한 장면에 실제로 연결된 스킨과 가져오기 도구가 만든 보조 물체를 구분한다. [check_glb.py](../scripts/check_glb.py)의 `--deep`에서 `geometry.indexOverlaps`도 확인한다.
+
+- 인덱스가 있는 삼각형 목록마다 같은 세 정점 번호를 다시 쓴 횟수가 `repeated`다. 최초 면과 반대 방향인 것은 그중 `reversed`개다. 한 삼각형 자체에 같은 번호가 들어가면 `degenerate`로 따로 센다. 예시의 면 번호는 해당 목록에서 0부터 센다.
+- 면을 양쪽으로 의도해서 만든 경우도 있어 이 값만으로 형식 오류를 내지 않는다. 서로 다른 번호에 같은 좌표를 쓴 면, 다른 재질 묶음끼리의 겹침 또는 스트립과 팬은 이 검사로 알 수 없다.
+- 축소 전에는 없었던 역방향 중복이면 얇은 두께가 한 평면으로 접혔는지 확인한다. 한쪽을 지우면 반대쪽이 보이지 않을 수 있다. [mesh_budget.mjs](../scripts/mesh_budget.mjs)로 원본 인접점을 고정하고 원래 삼각형에서 다시 축소한다.
+
+```js
+import {duplicatePins, reduceTriangles} from "./mesh_budget.mjs";
+
+const count = input.positions.length / 3;
+const report = duplicatePins(input.indices, count, plan, {rings: 2});
+if (report.repeated) {
+  const locks = input.locks?.slice() ?? new Uint8Array(count);
+  for (let i = 0; i < count; i++) locks[i] |= report.locks[i];
+  plan = reduceTriangles(simplifier, {...input, locks});
+}
+if (duplicatePins(input.indices, count, plan).repeated) {
+  throw Error("Inspect the original layer and retain more of its geometry");
+}
+```
+
+`plan`은 앞서 얻은 축소 결과다. `rings`는 지목된 정점에서 원본의 면을 따라 몇 단계까지 고정할지 정한다. 새 정점 표에 스킨·모프·색상·UV를 다시 매핑하고, 이전에 통과한 손·옷·부착물도 다시 불러와 같은 경로에서 확인한다.
+
 ### 한 부위를 고정한 뒤 다른 부위가 망가질 때
 
 한 묶음 안에 겹옷이나 금속 부품이 여러 개 있으면 고정점을 늘려 축소할 때 다른 부위에 쓰일 면 수까지 바뀐다. **이미 검사한 판에서 독립된 부품만 원래 해상도로 복구**할 수 있다. 전체의 면 수는 그만큼 늘어난다.

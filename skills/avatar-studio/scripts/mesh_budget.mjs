@@ -142,6 +142,10 @@ export function foldPins(indices, poses, reduced, {cosine=.2, rings=1}={}) {
         mask[a/3]=mask[b/3]=mask[c/3]=1;
     }
   }
+  return expandPins(indices,mask,rings);
+}
+
+function expandPins(indices,mask,rings) {
   for (let r=0;r<rings;r++) {
     const before=mask.slice();
     for (let t=0;t<indices.length;t+=3) {
@@ -231,4 +235,39 @@ export function regionPins(positions, balls) {
     }
   }
   return mask;
+}
+
+/**
+ * Find repeated triples in the reduced index list, including opposite winding.
+ * Count repeats relative to the first occurrence. Mark the source rows to keep.
+ * Never silently remove a face: an entire shell might have collapsed.
+ */
+export function duplicatePins(indices, count, reduced, {rings=1}={}) {
+  const {indices:kept,source}=reduced;
+  if (!Number.isSafeInteger(count) || count<3 || count>0xffffffff ||
+      !Number.isInteger(rings) || rings<0 || rings>8 ||
+      !(indices instanceof Uint32Array) || !indices.length || indices.length%3 ||
+      !(kept instanceof Uint32Array) || !kept.length || kept.length%3 ||
+      !(source instanceof Uint32Array) || !source.length || source.length>count ||
+      indices.some(x=>x>=count) || source.some(x=>x>=count) ||
+      kept.some(x=>x>=source.length) || new Set(source).size!==source.length)
+    throw Error("Invalid duplicate check input");
+  const locks=new Uint8Array(count);
+  const seen=new Map();
+  let repeated=0,reversed=0;
+  for (let t=0;t<kept.length;t+=3) {
+    let a=source[kept[t]],b=source[kept[t+1]],c=source[kept[t+2]];
+    if (a===b || a===c || b===c) throw Error("Degenerate triangle indices");
+    if (b<a && b<c) [a,b,c]=[b,c,a];
+    else if (c<a && c<b) [a,b,c]=[c,a,b];
+    const forward=b<c;
+    const key=forward ? a+","+b+","+c : a+","+c+","+b;
+    if (seen.has(key)) {
+      repeated++;
+      if (forward!==seen.get(key)) reversed++;
+      locks[a]=locks[b]=locks[c]=1;
+    } else seen.set(key,forward);
+  }
+  if (repeated) expandPins(indices,locks,rings);
+  return {repeated,reversed,locks};
 }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
-import { restoreParts, regionPins, foldPins, poseFeatures, reduceTriangles, selectRows } from "../skills/avatar-studio/scripts/mesh_budget.mjs";
+import { duplicatePins, restoreParts, regionPins, foldPins, poseFeatures, reduceTriangles, selectRows } from "../skills/avatar-studio/scripts/mesh_budget.mjs";
 
 // Supply the path to a local meshoptimizer ES module to exercise a real collapse.
 const count = 17;
@@ -59,6 +59,25 @@ backwards.indices.set([1,0,count],0);
 assert.equal(foldPins(input.indices,[positions],backwards,{rings:0}).reduce((x,y)=>x+y),3);
 assert.ok(foldPins(input.indices,[positions],backwards).reduce((x,y)=>x+y)>3);
 assert.throws(()=>foldPins(input.indices,[],full),/Invalid/);
+const report=duplicatePins(input.indices,size,full);
+assert.equal(report.repeated,0);
+assert.equal(report.locks.some(Boolean),false);
+const clash={
+  source:Uint32Array.of(8,1,2,3),
+  indices:Uint32Array.of(1,0,3, 0,3,1, 3,0,1, 1,0,2)
+};
+const flagged=duplicatePins(input.indices,size,clash,{rings:0});
+assert.equal(flagged.repeated,2);
+assert.equal(flagged.reversed,1);
+assert.deepEqual([...flagged.locks.keys()].filter(i=>flagged.locks[i]),[1,3,8]);
+const maskD=duplicatePins(input.indices,size,clash).locks;
+assert.ok(maskD.reduce((x,y)=>x+y)>3);
+for(const bad of [Uint32Array.of(3,2,2),Uint32Array.of(0,1,4),Uint32Array.of(0,1)]){
+  assert.throws(()=>duplicatePins(input.indices,size,{...clash,indices:bad}));
+}
+assert.throws(()=>duplicatePins(input.indices,size,{...clash,source:Uint32Array.of(1,1,2,3)}));
+assert.throws(()=>duplicatePins(input.indices,size,full,{rings:15}));
+console.log("PASS cyclic and reversed duplicate faces");
 const run = process.argv[2];
 if (run) {
   const {MeshoptSimplifier: optimizer} = await import(pathToFileURL(resolve(run)).href);

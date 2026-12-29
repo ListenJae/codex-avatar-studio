@@ -134,11 +134,49 @@ def check_weights(r, attrs, n, skin, label, errors):
     return worst, influences, used
 
 
+def inspect_indices(rows, mode, limit=5):
+    """Check index identity within one indexed draw. Do not weld by position."""
+    seen, examples = {}, []
+    worst, repeated, reversed_count, degenerate = -1, 0, 0, 0
+    triple = []
+    for i, (idx,) in enumerate(rows):
+        worst = max(worst, idx)
+        if mode != 4:
+            continue
+        triple.append(idx)
+        if len(triple) < 3:
+            continue
+        a, b, c = triple
+        triple = []
+        example = None
+        if a == b or a == c or b == c:
+            degenerate += 1
+            example = {"triangle": i//3, "kind": "repeated_index"}
+        else:
+            if b < a and b < c:
+                a, b, c = b, c, a
+            elif c < a and c < b:
+                a, b, c = c, a, b
+            key = (a, min(b, c), max(b, c))
+            if key not in seen:
+                seen[key] = (i//3, b < c)
+            else:
+                first, direction = seen[key]
+                flipped = direction != (b < c)
+                repeated += 1
+                reversed_count += int(flipped)
+                example = {"triangle": i//3, "first": first, "kind": "reverse" if flipped else "same"}
+        if example and len(examples) < limit:
+            examples.append(example)
+    return worst, dict(repeated=repeated, reversed=reversed_count, degenerate=degenerate, examples=examples)
+
+
 def audit(doc, payload, errors):
     r = Reader(doc, payload)
     nodes = doc["nodes"]
     todo = list(fetch(doc["scenes"], doc.get("scene", 0)).get("nodes", []))
     seen, used, checked, peak = set(), set(), set(), {}
+    indexed = []
     vertices = triangles = uv_draws = influences = 0
     worst = 0.
     while todo:
@@ -173,14 +211,17 @@ def audit(doc, payload, errors):
                     for _ in r.rows(a, expected, n):
                         pass
             elements = n
+            mode = p.get("mode", 4)
             if "indices" in p:
                 a = r.info(p["indices"], "SCALAR")
                 if a["componentType"] not in (5121, 5123, 5125) or a.get("normalized"):
                     raise ValueError(f"{label}: invalid triangle indices")
                 elements = a["count"]
-                if max(val for val, in r.rows(p["indices"])) >= n:
+                highest, overlap = inspect_indices(r.rows(p["indices"]), mode)
+                if highest >= n:
                     errors.append(f"{label}: index outside vertex array")
-            mode = p.get("mode", 4)
+                if overlap["repeated"] or overlap["degenerate"]:
+                    indexed.append(dict(node=i, draw=index, mesh=node["mesh"], **overlap))
             if mode == 4:
                 if elements % 3:
                     errors.append(f"{label}: incomplete triangle list")
@@ -200,6 +241,6 @@ def audit(doc, payload, errors):
                     extent = max(x*x+y*y+z*z for x, y, z in r.rows(a, "VEC3", n))
                     peak[key] = max(peak.get(key, 0.), sqrt(extent))
     return dict(verticesAcrossDraws=vertices, trianglesAcrossDraws=triangles,
-                drawsWithUV0=uv_draws, maximumInfluences=influences, weightedJointCount=len(used),
+                indexOverlaps=indexed, drawsWithUV0=uv_draws, maximumInfluences=influences, weightedJointCount=len(used),
                 maximumWeightSumError=worst, maxLocalPositionDelta=peak,
                 zeroPositionDeltas=sorted(key for key, value in peak.items() if value == 0))
