@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Avatar Studio · 시점별 비교</title>
+<style>
+:root {color-scheme:dark; --ink:#ebedf1; --muted:#abb6c2; --accent:#a4efd9; --canvas:#a4adbd}
+* {box-sizing:border-box}
+body {margin:0 auto; padding:24px clamp(14px,3vw,52px); max-width:1740px; background:#121518; color:var(--ink); font:15px/1.5 system-ui,sans-serif}
+header,nav,.tools,label,.pair {display:flex; align-items:center; flex-wrap:wrap; gap:9px}
+header {justify-content:space-between; margin-bottom:18px}
+h1 {margin:2px 0; font-size:clamp(23px,3vw,32px); letter-spacing:-.045em}
+small {color:var(--accent); font-size:11px; font-weight:700; letter-spacing:.15em}
+.pair {color:var(--muted); overflow-wrap:anywhere}
+.pair span {color:var(--ink); font-weight:600; max-width:36ch}
+button {background:#242931; color:var(--ink); border:1px solid #393f48; border-radius:7px; padding:8px 13px; font:inherit; cursor:pointer}
+button[aria-pressed="true"] {background:var(--accent); color:#152d26; border-color:var(--accent)}
+button:disabled {opacity:.45; cursor:default}
+button:focus-visible,button:enabled:hover {outline:1px solid var(--accent)}
+.tools {margin:16px 0; justify-content:space-between; color:var(--muted)}
+input {accent-color:var(--accent)}
+#mix {width:clamp(100px,14vw,230px)}
+output {font-variant-numeric:tabular-nums; color:var(--ink); min-width:4ch}
+main {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(4px,1vw,16px)}
+article {min-width:0}
+h2 {font-size:14px; margin:5px 0 9px; text-align:center; color:#d7dce0; font-weight:600}
+.frame {position:relative; overflow:hidden; background:var(--canvas); cursor:zoom-in; border-radius:8px; aspect-ratio:var(--ratio); max-height:66vh; margin:auto}
+.stack {position:absolute; inset:0; isolation:isolate; overflow:hidden}
+img {position:absolute; top:0; left:0; width:100%; user-select:none; pointer-events:none}
+#overlay img:nth-child(2) {mix-blend-mode:plus-lighter}
+.zoom .frame {cursor:zoom-out}
+.grid .frame:after {content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,#08433a55 1px,transparent 1px),linear-gradient(#08433a55 1px,transparent 1px); background-size:10% 10%}
+footer {margin:14px 0; color:var(--muted); font-size:13px}
+#status {color:#f9c17a}
+@media(max-width:720px){body{padding-top:15px}button{font-size:13px;padding:7px 10px}main{grid-template-columns:1fr 1fr}article:nth-child(2){grid-column:1/-1;grid-row:2}.frame{max-height:48vh}nav{gap:5px}.tools{margin-top:10px}h2{font-size:13px}}
+</style>
+<header>
+  <div><small>AVATAR STUDIO</small><h1>같은 시점에서 비교</h1></div>
+  <div class="pair"><span id="before"></span> → <span id="after"></span></div>
+</header>
+<nav id="angles" aria-label="카메라 각도"></nav>
+<div class="tools">
+  <div class="pair"><button id="ref">원화 기준</button><button id="previous">수정 전 기준</button></div>
+  <label>수정 후 비중 <input type="range" id="mix" min="0" max="100" value="50"><output for="mix" id="pct"></output></label>
+  <div class="pair"><button id="grid" aria-pressed="false">눈금</button><button id="reset">확대 초기화</button></div>
+</div>
+<main>
+  <article><h2 id="base"></h2><div class="frame"><div class="stack" id="left"></div></div></article>
+  <article><h2>겹쳐 보기</h2><div class="frame"><div class="stack" id="overlay"></div></div></article>
+  <article><h2>수정 후</h2><div class="frame"><div class="stack" id="right"></div></div></article>
+</main>
+<footer><span id="status" role="alert"></span> 그림을 누르면 같은 위치가 세 화면에서 함께 확대됩니다. 좌우 방향키로 각도를 바꿀 수 있습니다.</footer>
+<script>
+"use strict";
+const data=/*REVIEW_DATA*/null;
+const el=id=>document.getElementById(id);
+if(!data){el("status").textContent="compare_views.py로 비교 페이지를 먼저 만드세요.";}
+else {
+ const [w,h]=data.size, shots=data.shots;
+ document.documentElement.style.setProperty("--ratio",w+" / "+h);
+ el("before").textContent=data.before;
+ el("after").textContent=data.after;
+ let active=0, useRef=true, zoomed=false;
+ const toggle=(node,state)=>node.setAttribute("aria-pressed",String(state));
+ function image(src,alt,ref){
+   const img=new Image();
+   img.alt=alt;
+   img.onerror=()=>{el("status").textContent="그림 경로를 확인하세요. "};
+   img.onload=()=>{
+     if(ref){
+       img.style.width=img.naturalWidth*ref.scale*100/w+"%";
+       img.style.left=ref.dx*100/w+"%";
+       img.style.top=ref.dy*100/h+"%";
+     } else if(img.naturalWidth!==w||img.naturalHeight!==h){
+       el("status").textContent="저장된 구도와 실제 렌더 크기가 다릅니다. ";
+     }
+   };
+   img.src=src;
+   return img;
+ }
+ function mix(){
+   const v=Number(el("mix").value);
+   el("pct").textContent=v+"%";
+   const [a,b]=el("overlay").children;
+   a.style.opacity=1-v/100;
+   b.style.opacity=v/100;
+ }
+ function show(i){
+   active=(i+shots.length)%shots.length;
+   const shot=shots[active], ref=useRef && shot.ref;
+   el("status").textContent="";
+   el("ref").disabled=!shot.ref;
+   toggle(el("ref"),!!ref); toggle(el("previous"),!ref);
+   Array.from(el("angles").children).forEach((button,j)=>toggle(button,j===active));
+   const title=ref?"원화":"수정 전", path=ref?ref.src:shot.a;
+   el("base").textContent=title;
+   el("left").replaceChildren(image(path,title,ref));
+   el("overlay").replaceChildren(image(path,title,ref),image(shot.b,"수정 후"));
+   el("right").replaceChildren(image(shot.b,"수정 후"));
+   mix();
+ }
+ function zoom(on,x=.5,y=.5){
+   zoomed=on;
+   document.body.classList.toggle("zoom",on);
+   for (const part of document.querySelectorAll(".stack")){
+     part.style.transformOrigin=(x*100)+"% "+(y*100)+"%";
+     part.style.transform=on?"scale(3)":"none";
+   }
+ }
+ shots.forEach((s,i)=>{
+   const button=document.createElement("button");
+   button.textContent=s.yaw===0?"정면":Math.abs(s.yaw)===180?"후면":(s.yaw>0?"+":"")+s.yaw+"°";
+   button.onclick=()=>show(i);
+   el("angles").appendChild(button);
+ });
+ for(const f of document.querySelectorAll(".frame"))f.onclick=e=>{
+   const r=f.getBoundingClientRect();
+   zoom(!zoomed,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+ };
+ el("mix").oninput=mix;
+ el("ref").onclick=()=>{useRef=true;show(active)};
+ el("previous").onclick=()=>{useRef=false;show(active)};
+ el("grid").onclick=()=>toggle(el("grid"),document.body.classList.toggle("grid"));
+ el("reset").onclick=()=>zoom(false);
+ document.onkeydown=e=>{
+   if(e.key==="Escape")zoom(false);
+   if(e.target.tagName==="INPUT")return;
+   if(e.key==="ArrowRight"||e.key==="ArrowLeft")show(active+(e.key==="ArrowRight"?1:-1));
+ };
+ show(0);
+}
+</script>
+</html>
