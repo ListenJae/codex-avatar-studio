@@ -32,6 +32,7 @@ import face_fixture
 import garment_fixture
 import surface_fixture
 import spring_fixture
+import motion_fixture
 import flex_fixture
 import socket_fixture
 import lid_fixture
@@ -60,6 +61,7 @@ def test(root):
     turn_fixture.test()
     shape_fixture.test(root)
     spring_fixture.test(root)
+    motion_fixture.test(root)
     flex_fixture.test(root)
     socket_fixture.test(root)
     surface_fixture.test(root)
@@ -134,7 +136,7 @@ def test(root):
 
 if __name__ == "__main__":
     for mod in ("hand_cage", "lid_fit", "shape_mix", "turn_chain", "strand_groom", "mesh_audit", "surfaces", "face_grid", "garment", "fold_mask", "pose_weights", "surface_fit", "triangle_fit",
-                "render_views", "hand_pose", "pose_sweep", "strand_audit", "spring_nodes", "strand_flex", "glb_geometry", "hand_review", "toon", "check_glb"):
+                "render_views", "hand_pose", "motion_take", "motion_pair", "pose_sweep", "strand_audit", "spring_nodes", "strand_flex", "glb_geometry", "hand_review", "toon", "check_glb"):
         assert Path(sys.modules[mod].__file__).resolve().parent == skill/"scripts", mod
     # Blender expands braces and '#' in render paths, even in the OS temp directory.
     with tempfile.TemporaryDirectory(prefix="avatar-skill-", dir=Path.cwd()) as root:

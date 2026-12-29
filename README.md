@@ -56,6 +56,7 @@ $avatar-studio 양손을 리그 전 기본형과 힘을 빼고 내린 자세에�
 | 표정 | [눈 감기·눈웃음의 닫힘선, 단일 모프 출력, 발화와 표정의 혼합](skills/avatar-studio/references/expressions.md) |
 | 머릿결 | [하나의 경로에서 편집용 Hair Curves와 텍스처를 넣은 GLB용 메시 만들기](skills/avatar-studio/references/groom.md) |
 | 몸의 회전 | [척추·목·머리에 회전을 분배하고 쇄골과 의상 확인](skills/avatar-studio/references/studio.md) |
+| 동작 영상 | [서로 다른 리그에 같은 입력을 주고 1프레임부터 재생해 비교 MP4 만들기](skills/avatar-studio/references/review.md#take) |
 | 보조 움직임 | [Blender와 웹의 지연·정지·복귀](skills/avatar-studio/references/secondary.md) |
 | 포즈 검사 | [좌우 경로, 손끝의 접점, 움직이지 않은 관절과 머리카락 관통](skills/avatar-studio/references/review.md#sweep) |
 | 시각 검수 | [정투영 렌더, 원화와 수정 전후 겹쳐 보기, 포즈 연속 렌더와 여러 판 비교](skills/avatar-studio/references/review.md) |

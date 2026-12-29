@@ -124,6 +124,57 @@ Blender가 PATH에 없다면 `$blender`에 설치된 실행 파일 경로를 넣
 - `center`와 `radius`는 파일을 처음 연 상태의 월드 좌표와 거리다. 선택한 두 메시 이름은 `pairs`에 포함되어야 한다. 각 면을 구성하는 모든 점이 같은 구 안에 있고 두 물체 사이에 실제 교차가 있어야 한다. 면 번호를 추적하므로 중간에 토폴로지가 달라지는 메시에는 쓰지 않는다.
 - `pairs` 합계에는 연결부도 남는다. `outside_attachment`는 지정한 영역 밖의 교차 수다. `outside_examples`로 문제 면을 찾는다. `--fail-on-contact`는 연결부를 포함한 모든 교차에서 실패한다. `--fail-outside-attachments`는 지정한 연결 밖의 교차와 모발 접촉에서 실패한다. 구 안에서 일어난 새 관통은 따로 구별하지 못한다. 영역을 필요한 만큼만 잡고 실제 그림을 확인한다.
 
+<a id="take"></a>
+
+## 두 리그에 같은 동작을 넣어 비교 영상 만들기
+
+두 리그의 컨트롤 이름이 달라도 **입력의 의미와 타이밍**을 맞출 수 있다. [motion_take.py](../scripts/motion_take.py)는 별도 Blender 프로세스에서 첫 프레임부터 빠짐없이 순서대로 진행한다. [motion_pair.py](../scripts/motion_pair.py)는 두 결과의 카메라와 시간, 요청한 입력을 대조한 뒤 두 영상을 나란히 놓는다. 독립 제작 조건이 있다면 비교 대상은 독립본을 고정한 다음에만 연다.
+
+1. 작업 폴더에 공통 입력 `track.json`을 만든다. 예시는 고개를 돌리고, 눈을 감았다 뜨고, 반대쪽으로 돌았다가 중립에서 멈춘다. 구도와 각도 범위를 캐릭터에 맞춘다. 단위와 몸의 정면, 로컬 축, 양수 방향이 서로 다른 리그를 먼저 정렬한다.
+
+```json
+{
+  "fps": 30,
+  "camera": {"size":[720,768], "center":[0,0,1.35], "height":0.72, "pitch":0, "yaw":[0]},
+  "curve": "smooth",
+  "keys": [
+    {"frame":1,  "values":{"turn":[0,0,0],    "blink":0}},
+    {"frame":15, "values":{"turn":[10,-5,35], "blink":0}},
+    {"frame":18, "values":{"turn":[10,-5,35], "blink":1}},
+    {"frame":22, "values":{"turn":[10,-5,35], "blink":0}},
+    {"frame":40, "values":{"turn":[-8,4,-30], "blink":0}},
+    {"frame":54, "values":{"turn":[0,0,0],    "blink":0}},
+    {"frame":80, "values":{"turn":[0,0,0],    "blink":0}}
+  ]
+}
+```
+
+2. 아래처럼 리그마다 `a.json`, `b.json`을 준비한다. 대상 이름만 바꾸고 양쪽 입력의 의미가 같은지 확인한다. 같은 속성을 두 번 제어할 수 없다.
+
+```json
+{
+  "channels": {"turn":["Turn"], "blink":["Face:Close.L","Face:Close.R"]},
+  "hold": {"Secondary:Hair":1},
+  "watch": ["Body:Neck","Body:Wisp"]
+}
+```
+
+- 길이 3 배열은 **XYZ 오일러 모드 오브젝트**의 로컬 각도(도), 숫자는 오브젝트의 실수형 사용자 속성이다. 모든 키에 모든 채널을 적는다. 음소, 좌우 눈, 팔 올림을 독립 채널로 추가할 수 있다. 프레임은 1부터 증가하고 fps는 1~240의 정수다. 키 사이는 기본 선형이다. `smooth`는 각 구간 양끝에서 속도가 0이 된다. 추적값을 그대로 재현할 때는 매 프레임 한 줄을 준다.
+- `hold`는 재생 내내 유지할 값이다. 원래 값도 기록한다. `watch`에 넣은 뼈는 부모 기준 행렬을 매 프레임 첫 장과 비교한다. 전체 구간에서 변화가 없는 뼈는 보고하고 실패한다. 두 항목은 생략할 수 있다. 필요한 관절을 지정해야 입력만 움직이는 오류를 찾을 수 있다.
+- 소스에 액션을 연결하지 않은 중립 편집본을 사용한다. 대상에 액션·NLA 트랙이 있거나 입력 자체를 드라이버가 덮어쓰면 멈춘다. 시간 재매핑이나 카메라 전환도 사용하지 않는다. 고정 카메라는 한 번에 한 방향이다.
+
+3. 먼저 `--check-only`로 컨트롤과 뼈를 확인한다. `--frames 1 15 18 40 80`을 대신 붙이면 전 구간을 진행하며 지정한 프레임만 렌더한다. 두 옵션 모두 영상용 출력과는 다른 폴더에 저장한다. 아래 명령으로 전체를 렌더한다. `$tools`와 `$blender`는 이 문서 시작 부분에서 정한 값이다.
+
+```powershell
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$tools/motion_take.py" -- a.blend track.json a.json --samples 16 --out review/take-a
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$tools/motion_take.py" -- b.blend track.json b.json --samples 16 --out review/take-b
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$tools/motion_pair.py" -- review/take-a/take.json review/take-b/take.json --labels "A" "B" --out review/motion.mp4
+```
+
+4. `take.json`에 실제 적용 오차, 관절 움직임과 입력값이 담긴다. 출력은 1920×1080 무음 H.264 영상이다. 한글 제목을 쓰려면 `--font`로 해당 글꼴 파일을 지정한다. 도구는 카메라 정보, 프레임별 입력, fps와 PNG 크기가 같고 모든 프레임이 있는지 확인한다. 같은 폴더 안에 각 프레임당 한 PNG가 있어야 한다. 다른 렌더러도 동일한 `fps`, `camera`와 각 행의 `frame`, `values`, `file`이 들어간 `rows`를 쓸 수 있다. 파일명에 경로를 넣지 않는다.
+
+입력이 같아도 실제 관절의 축, 감쇠와 시선, 제어에 대한 반응은 다를 수 있다. 영상을 열어서 양끝·방향 전환·멈춘 뒤를 느리게 보고 눈꺼풀, 머리카락 끝, 목과 옷의 차이를 기록한다. 메타데이터만으로 외모나 광원, 시뮬레이션 캐시의 일치까지 판단하지 않는다.
+
 ## 2. 시트와 두 버전 겹치기
 
 [비교 도구](../scripts/compare_views.py)는 두 렌더 폴더의 구도가 다르면 중단한다. 결과는 원본과 렌더를 상대 경로로 읽는 로컬 HTML이다. 브라우저에서 원화와 수정 전 사이를 전환하고, 슬라이더로 수정 후의 비중을 바꾼다. 그림을 눌러 세 칸의 같은 부분을 확대한다. 화살표 키로 각도를 이동한다.
