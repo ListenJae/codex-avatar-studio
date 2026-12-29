@@ -27,7 +27,10 @@ def manifest(path, output):
         if file.parent != path.resolve():
             raise ValueError("Review renders must be inside their own folder")
         images.append(local_image(file, output))
-    return camera, images
+    warnings = data.get("warnings", [])
+    if not isinstance(warnings, list) or not all(isinstance(w, str) for w in warnings):
+        raise ValueError("Expected a list of warning messages")
+    return camera, images, [v.get("label") for v in data["views"]], warnings
 
 
 def references(config, camera, output):
@@ -56,21 +59,26 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("before", type=Path)
     ap.add_argument("after", type=Path)
+    ap.add_argument("--labels", nargs=2, metavar=("BEFORE", "AFTER"), default=["수정 전", "수정 후"])
     ap.add_argument("--refs", type=Path, help="Optional per-angle JSON registration")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     try:
         if args.out.suffix.lower() != ".html":
             raise ValueError("Choose a new .html file")
-        camera, before = manifest(args.before, args.out)
-        after_camera, after = manifest(args.after, args.out)
-        if camera != after_camera:
+        camera, before, labels, warnings = manifest(args.before, args.out)
+        after_camera, after, other_labels, other_warnings = manifest(args.after, args.out)
+        if camera != after_camera or labels != other_labels:
+            if "local_frame" in camera or "local_frame" in after_camera:
+                raise ValueError("Different hand views. Match --side, --size, --span and --offset in hand_review.py")
             raise ValueError("Different cameras. Render the second run with --match first/views.json")
         refs = references(args.refs, camera, args.out)
-        shots = [dict(yaw=yaw, a=a, b=b, ref=refs.get(yaw))
-                 for yaw, a, b in zip(camera["yaw"], before, after)]
+        shots = [dict(yaw=yaw, label=label, a=a, b=b, ref=refs.get(yaw))
+                 for yaw, label, a, b in zip(camera["yaw"], labels, before, after)]
         page = (Path(__file__).resolve().parent.parent / "assets/review.html").read_text(encoding="utf-8")
-        data = dict(size=camera["size"], shots=shots, before=args.before.resolve().name,
+        data = dict(size=camera["size"], shots=shots, labels=args.labels,
+                    warnings=([f"{args.labels[0]} · {w}" for w in warnings] +
+                              [f"{args.labels[1]} · {w}" for w in other_warnings]), before=args.before.resolve().name,
                     after=args.after.resolve().name)
         payload = json.dumps(data, allow_nan=False).replace("<", r"\u003c")
         args.out.parent.mkdir(exist_ok=True, parents=True)

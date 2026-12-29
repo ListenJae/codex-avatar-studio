@@ -42,13 +42,13 @@ footer {margin:14px 0; color:var(--muted); font-size:13px}
 <nav id="angles" aria-label="카메라 각도"></nav>
 <div class="tools">
   <div class="pair"><button id="ref">원화 기준</button><button id="previous">수정 전 기준</button></div>
-  <label>수정 후 비중 <input type="range" id="mix" min="0" max="100" value="50"><output for="mix" id="pct"></output></label>
+  <label><span id="mixTitle">수정 후</span> 비중 <input type="range" id="mix" min="0" max="100" value="50"><output for="mix" id="pct"></output></label>
   <div class="pair"><button id="grid" aria-pressed="false">눈금</button><button id="reset">확대 초기화</button></div>
 </div>
 <main>
   <article><h2 id="base"></h2><div class="frame"><div class="stack" id="left"></div></div></article>
   <article><h2>겹쳐 보기</h2><div class="frame"><div class="stack" id="overlay"></div></div></article>
-  <article><h2>수정 후</h2><div class="frame"><div class="stack" id="right"></div></div></article>
+  <article><h2 id="candidate">수정 후</h2><div class="frame"><div class="stack" id="right"></div></div></article>
 </main>
 <footer><span id="status" role="alert"></span> 그림을 누르면 같은 위치가 세 화면에서 함께 확대됩니다. 좌우 방향키로 각도를 바꿀 수 있습니다.</footer>
 <script>
@@ -59,6 +59,9 @@ if(!data){el("status").textContent="compare_views.py로 비교 페이지를 먼�
 else {
  const [w,h]=data.size, shots=data.shots;
  document.documentElement.style.setProperty("--ratio",w+" / "+h);
+ const [beforeTitle,afterTitle]=data.labels;
+ el("mixTitle").textContent=el("candidate").textContent=afterTitle;
+ el("previous").textContent=beforeTitle+" 기준";
  el("before").textContent=data.before;
  el("after").textContent=data.after;
  let active=0, useRef=true, zoomed=false;
@@ -89,15 +92,15 @@ else {
  function show(i){
    active=(i+shots.length)%shots.length;
    const shot=shots[active], ref=useRef && shot.ref;
-   el("status").textContent="";
+   el("status").textContent=data.warnings.join(" ");
    el("ref").disabled=!shot.ref;
    toggle(el("ref"),!!ref); toggle(el("previous"),!ref);
    Array.from(el("angles").children).forEach((button,j)=>toggle(button,j===active));
-   const title=ref?"원화":"수정 전", path=ref?ref.src:shot.a;
+   const title=ref?"원화":beforeTitle, path=ref?ref.src:shot.a;
    el("base").textContent=title;
    el("left").replaceChildren(image(path,title,ref));
-   el("overlay").replaceChildren(image(path,title,ref),image(shot.b,"수정 후"));
-   el("right").replaceChildren(image(shot.b,"수정 후"));
+   el("overlay").replaceChildren(image(path,title,ref),image(shot.b,afterTitle));
+   el("right").replaceChildren(image(shot.b,afterTitle));
    mix();
  }
  function zoom(on,x=.5,y=.5){
@@ -108,9 +111,11 @@ else {
      part.style.transform=on?"scale(3)":"none";
    }
  }
+ const detailNames={"palm":"손바닥","back":"손등","thumb oblique":"엄지 쪽 사선","thumb edge":"엄지 쪽 측면",
+                    "little edge":"새끼 쪽 측면","little oblique":"새끼 쪽 사선"};
  shots.forEach((s,i)=>{
    const button=document.createElement("button");
-   button.textContent=s.yaw===0?"정면":Math.abs(s.yaw)===180?"후면":(s.yaw>0?"+":"")+s.yaw+"°";
+   button.textContent=detailNames[s.label] || s.label || (s.yaw===0?"정면":Math.abs(s.yaw)===180?"후면":(s.yaw>0?"+":"")+s.yaw+"°");
    button.onclick=()=>show(i);
    el("angles").appendChild(button);
  });

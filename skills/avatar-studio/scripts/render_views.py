@@ -7,7 +7,25 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Euler, Matrix, Vector
+
+
+def pose_arguments(parser):
+    parser.add_argument("--rotate", action="append", default=[],
+                        help="Object=x,y,z or Rig:Bone=x,y,z in local XYZ degrees")
+    parser.add_argument("--check", action="append", nargs=2, default=[], metavar=("MESH_A", "MESH_B"),
+                        help="Check evaluated intersections. Repeat a mesh name to check itself.")
+
+
+def checks(scene, args):
+    reports = []
+    if args.check:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from mesh_audit import report
+        reports = report(scene, args.check)
+    messages = [f"{' / '.join(r['objects'])}: {r['pairs']} possible face intersections."
+                for r in reports if r["pairs"]]
+    return dict(rotations=args.rotate, contacts=reports, warnings=messages)
 
 
 def arguments():
@@ -24,8 +42,10 @@ def arguments():
     parser.add_argument("--samples", type=int, default=4)
     parser.add_argument("--frame", type=int)
     parser.add_argument("--hide", action="append", default=[], help="Object or collection glob")
+    parser.add_argument("--only", action="append", default=[], help="Retain matching geometry only, by object or collection glob")
     parser.add_argument("--prop", action="append", default=[], help="Object:property=number")
     parser.add_argument("--shape", action="append", default=[], help="ShapeKey=number")
+    pose_arguments(parser)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     if not bpy.app.background or bpy.data.filepath:
         parser.error("Start an empty Blender with -b --factory-startup --disable-autoexec")
@@ -60,6 +80,24 @@ def load_model(path):
 def configure_subject(scene, args):
     if args.frame is not None:
         scene.frame_set(args.frame)
+    for expr in getattr(args, "rotate", []):
+        key, values = expr.rsplit("=", 1)
+        angles = [math.radians(float(n)) for n in values.split(",")]
+        if len(angles) != 3 or not all(map(math.isfinite, angles)):
+            raise ValueError(f"Use three finite angles for {key}")
+        if key in scene.objects:
+            target = scene.objects[key]
+        else:
+            name, bone = key.split(":", 1)
+            target = scene.objects[name].pose.bones[bone]
+        q = Euler(angles, "XYZ").to_quaternion()
+        if target.rotation_mode == "QUATERNION":
+            target.rotation_quaternion = q
+        elif target.rotation_mode == "AXIS_ANGLE":
+            axis, angle = q.to_axis_angle()
+            target.rotation_axis_angle = (angle, *axis)
+        else:
+            target.rotation_euler = q.to_euler(target.rotation_mode)
     for expr in args.prop:
         key, value = expr.rsplit("=", 1)
         name, prop = key.rsplit(":", 1)
@@ -89,8 +127,28 @@ def configure_subject(scene, args):
         for ob in matches:
             ob.hide_render = True
             hidden.append(ob.name)
+    if getattr(args, "only", None):
+        allowed = set()
+        for pattern in args.only:
+            keep = {obj for obj in scene.objects if fnmatchcase(obj.name, pattern)}
+            for col in scene.collection.children_recursive:
+                if fnmatchcase(col.name, pattern):
+                    keep.update(col.all_objects)
+            keep = {obj for obj in keep if obj.type in GEOMETRY}
+            if not keep:
+                raise ValueError(f"No geometry matched {pattern!r}")
+            allowed.update(keep)
+        for obj in scene.objects:
+            if obj.type in GEOMETRY and obj not in allowed:
+                obj.hide_render = True
+                hidden.append(obj.name)
+        if not any(not obj.hide_render for obj in allowed):
+            raise ValueError("No selected geometry is renderable")
     bpy.context.view_layer.update()
     return sorted(set(hidden))
+
+
+GEOMETRY = {"MESH", "CURVES", "CURVE", "SURFACE", "META", "FONT", "VOLUME", "POINTCLOUD", "GREASEPENCIL"}
 
 
 def automatic_frame(size):
@@ -102,7 +160,7 @@ def automatic_frame(size):
         if layer.exclude or layer.collection.hide_render:
             return
         for obj in layer.collection.objects:
-            if obj.hide_render or obj.type not in {"MESH", "CURVES", "CURVE", "SURFACE", "META", "FONT"}:
+            if obj.hide_render or obj.type not in GEOMETRY:
                 continue
             ev = obj.evaluated_get(graph)
             bounds = ev.bound_box
@@ -123,6 +181,8 @@ def automatic_frame(size):
 def camera_setup(args):
     if args.match:
         cfg = json.loads(args.match.read_text(encoding="utf-8"))["camera"]
+        if "local_frame" in cfg:
+            raise ValueError("Match this local frame with its original detail tool")
     else:
         size = args.size or [720, 900]
         if min(size) < 32:
@@ -167,7 +227,8 @@ def neutral_light(scene, cfg, clay):
         bpy.context.view_layer.material_override = mat
 
 
-def render(scene, args, cfg):
+def render(scene, args, cfg, *, basis=None):
+    basis = Matrix.Identity(3) if basis is None else basis
     width, height = cfg["size"]
     target = Vector(cfg["center"])
     span = cfg["height"]
@@ -204,8 +265,8 @@ def render(scene, args, cfg):
         yaw = math.radians(angle)
         direction = Vector((math.sin(yaw) * math.cos(pitch), -math.cos(yaw) * math.cos(pitch),
                             math.sin(pitch)))
-        ob.location = target + direction * max(span * 4, 5)
-        ob.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
+        ob.location = target + (basis @ direction) * max(span * 4, 5)
+        ob.rotation_euler = (basis.to_quaternion() @ (-direction).to_track_quat("-Z", "Y")).to_euler()
         bpy.context.view_layer.update()
         dest = args.out / f"{i:02d}_yaw_{angle:+g}.png"
         r.filepath = str(dest.resolve())
@@ -220,12 +281,13 @@ def main():
     args.out = args.out.resolve()
     scene = load_model(args.model)
     hidden = configure_subject(scene, args)
+    extra = checks(scene, args)
     cfg = camera_setup(args)
     args.out.mkdir(parents=True, exist_ok=False)
     frames = render(scene, args, cfg)
     info = dict(model=args.model.name, blender=bpy.app.version_string, camera=cfg, views=frames,
                 mode=args.mode, samples=args.samples, frame=scene.frame_current, hidden=hidden,
-                properties=args.prop, shapes=args.shape)
+                properties=args.prop, shapes=args.shape, only=args.only, **extra)
     (args.out / "views.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
     print(f"Review: {len(frames)} views in {args.out}")
 

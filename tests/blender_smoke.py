@@ -4,8 +4,10 @@ import sys
 
 import bpy
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/avatar-studio/scripts"))
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/avatar-studio/scripts"))
 from surfaces import section, lock_sections, surface
+from toon import outline, ramp
 
 
 def reject(call):
@@ -48,6 +50,15 @@ def test():
     reject(lambda: surface("Collapsed", [rings[0], rings[0]]))
     reject(lambda: surface("Broken", [rings[0], rings[1][:-1]]))
     reject(lambda: lock_sections([(0, 0, 0), (0, 0, 1)], [1, 1], [1, 1], axis=(0, 0, 1)))
+    mat = ramp("Swatch", [(-1., (.05,.02,.03)), (.3, (.6,.2,.1)), (1., (1.,.7,.5))],
+               light=(1, -1, 1), occlusion=.2, distance=.12)
+    panel.data.materials.append(mat)
+    shell = outline(panel, .002, (.025, .01, .012))
+    graph = bpy.context.evaluated_depsgraph_get()
+    faces = panel.evaluated_get(graph).data.polygons
+    assert shell.use_flip_normals and len(faces) == 4
+    assert {p.material_index for p in faces} == {0, 1}
+    reject(lambda: ramp("Invalid", [(1, (1,0,0)), (0, (0,1,0))], light=(0,0,1)))
     print("Blender surface checks passed")
 
 

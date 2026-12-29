@@ -121,6 +121,29 @@ class ReviewTests(unittest.TestCase):
         ref = payload["shots"][0]["ref"]
         self.assertEqual((ref["scale"], ref["dx"], ref["dy"]), (2, -20, 100))
 
+    def test_hand_labels_and_warning_are_data(self):
+        self.meta["camera"]["local_frame"] = "palm-v1-L"
+        self.meta["views"][0]["label"] = "palm"
+        (self.a / "views.json").write_text(json.dumps(self.meta), encoding="utf-8")
+        self.meta["warnings"] = ["thumb edge touches frame"]
+        (self.b / "views.json").write_text(json.dumps(self.meta), encoding="utf-8")
+        name = "</script><script>bad()</script>"
+        proc = self.page("--labels", "Base", name)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        raw = self.out.read_text(encoding="utf-8")
+        self.assertNotIn(name, raw)
+        payload, _ = json.JSONDecoder().raw_decode(raw.split("const data=", 1)[1])
+        self.assertEqual(payload["labels"], ["Base", name])
+        self.assertEqual(payload["shots"][0]["label"], "palm")
+        self.assertIn("thumb edge", payload["warnings"][0])
+
+    def test_hand_local_frame_mismatch(self):
+        for folder, side in ((self.a, "L"), (self.b, "R")):
+            self.meta["camera"]["local_frame"] = "palm-v1-" + side
+            (folder / "views.json").write_text(json.dumps(self.meta), encoding="utf-8")
+        self.assertIn("Different hand views", self.page().stderr)
+        self.assertFalse(self.out.exists())
+
     def test_traversal(self):
         self.meta["views"][0]["file"] = "../A/front #1.png"
         (self.b / "views.json").write_text(json.dumps(self.meta), encoding="utf-8")

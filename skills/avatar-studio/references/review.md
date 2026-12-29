@@ -24,18 +24,25 @@ Blender가 PATH에 없다면 `$blender`에 설치된 실행 파일 경로를 넣
 | 조명과 재질 | `--mode scene`은 장면 조명과 재질, `studio`는 통일된 조명, `clay`는 무채색을 쓴다. 검수는 Cycles CPU 정투영으로 하며 원래 장면의 합성과 카메라 효과는 제외한다. 최종 색은 대상 앱에서도 본다. |
 | 가림 | `--hide 'Hair*' --hide 'Glasses'`처럼 실제 오브젝트나 컬렉션 이름을 쓴다. 형태를 볼 때와 다시 모두 켠 때를 비교한다. |
 | 표정과 자세 | `--frame 12`, `--prop 'Face_Control:Blink.L=0.75'`, `--shape 'blinkLeft=1'`처럼 파일에 실제로 있는 값만 쓴다. 컨트롤 드라이버와 키를 중복 구동하지 않는다. |
+| 단독 보기 | `--only 'Hand.L' --only 'Nails.L'`처럼 오브젝트나 컬렉션을 지정한다. 조명·리그는 유지한다. 원래 렌더에서 숨겨 둔 것은 다시 켜지지 않는다. [손 전용 카메라](hands.md)도 사용한다. |
+| 회전 | `--rotate 'Turn=12,-8,35'` 또는 `--rotate 'Rig:Head=0,0,12'`로 해당 오브젝트나 포즈 본에 로컬 XYZ 각도를 도 단위로 덮어쓴다. 리그의 로컬 축을 먼저 확인한다. |
+| 교차 후보 | `--check 'Hand.L' 'Hand.L' --check 'Forearm.L' 'Sleeve.L'`처럼 정확한 메시 이름 두 개를 준다. 반복해서 다른 쌍을 지정할 수 있다. |
 | 품질 | 기본 4샘플은 구도 검사용이다. 눈가·가는 머리카락의 노이즈를 구분할 때는 `--samples 16` 등으로 올려 비교한다. |
 
 `--match`는 카메라만 복원한다. 포즈·가림·조명·샘플은 따로 맞춘다. 드라이버나 애니메이션이 지정한 값을 덮어쓸 수 있다. 결과 PNG를 직접 열어 변화를 확인한다. 자동 실행을 끈 상태에서 외부 애드온이나 스크립트가 필요하면 지원하지 못한 동작을 기록한다.
+
+[mesh_audit.py](../scripts/mesh_audit.py)는 뷰 레이어에서 현재 평가한 메시를 월드 좌표로 검사한다. `views.json`의 `contacts`에 겹치는 면 쌍, 주변의 주된 정점 그룹, 평가된 면 번호 예시가 들어간다. 원본 메시와 평가된 면 번호는 다를 수 있다. 경고가 있으면 해당 부위의 앞·옆·뒤를 확인한다. 맞닿음이나 의도적인 겹침도 잡힐 수 있다. 완전한 내부 포함, 공유 정점끼리의 접힘, 렌더 전용 세분화 차이는 놓칠 수 있다.
 
 ## 2. 시트와 두 버전 겹치기
 
 [비교 도구](../scripts/compare_views.py)는 두 렌더 폴더의 구도가 다르면 중단한다. 결과는 원본과 렌더를 상대 경로로 읽는 로컬 HTML이다. 브라우저에서 원화와 수정 전 사이를 전환하고, 슬라이더로 수정 후의 비중을 바꾼다. 그림을 눌러 세 칸의 같은 부분을 확대한다. 화살표 키로 각도를 이동한다.
 
 ```powershell
-python "$tools/compare_views.py" review/v01 review/v02 --out review/changes.html
+python "$tools/compare_views.py" review/v01 review/v02 --labels "채택본" "시험본" --out review/changes.html
 python "$tools/compare_views.py" review/v01 review/v02 --refs alignment.json --out review/with-art.html
 ```
+
+서로 다른 키와 단위를 가진 파일은 실제 단위 그대로 비교할지, 전신 두 기준점으로 한 번만 정렬할지 먼저 정한다. 구도가 다른 두 결과를 같은 카메라라고 기록하지 않는다. 손 전용 검수끼리는 같은 좌우·배율·중심과 해상도를 지정한다.
 
 원화가 있을 때만 다음과 같이 `alignment.json`을 작업 폴더에 만든다. 키는 카메라 각도이고 그림의 경로는 JSON 파일을 기준으로 한다. `source`와 `render`에는 각각 **중심선 X, 위쪽 기준 Y, 아래쪽 기준 Y**를 픽셀로 쓴다. 좌상단이 원점이다.
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Blender Avatar Studio"
-  short_description: "캐릭터 시트를 보며 Blender 아바타를 모델링하고 각도별로 비교·수정합니다"
-  default_prompt: "$avatar-studio 첨부한 캐릭터 시트를 분석해 얼굴부터 모델링하고 같은 각도의 렌더를 비교·수정하면서 편집용 Blender와 방송용 GLB를 만들어 줘."
+  short_description: "시트로 Blender 아바타를 만들고 얼굴·헤어·손과 방송용 GLB를 비교 검수합니다"
+  default_prompt: "$avatar-studio 첨부한 시트로 새 아바타를 만들고 얼굴·머릿결·손의 기본형과 움직임을 확대 검수한 뒤 Blender 편집본과 방송용 GLB를 각각 확인해 줘."
