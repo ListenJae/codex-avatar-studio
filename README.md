@@ -49,7 +49,7 @@ $avatar-studio 양손을 리그 전 기본형과 힘을 빼고 내린 자세에�
 
 | 목적 | 사용법 |
 | --- | --- |
-| 시트 대조 | [다각도 기준점과 투명 PNG 단면 측정](skills/avatar-studio/references/sheets.md) · [측정값 예시](skills/avatar-studio/assets/landmarks.json) |
+| 시트 대조 | [다각도 기준점과 투명 PNG 단면 측정](skills/avatar-studio/references/sheets.md) · [원화 위에서 차이 확인](skills/avatar-studio/references/sheets.md#원화에-렌더와-측정점을-겹쳐-보기) · [측정값 예시](skills/avatar-studio/assets/landmarks.json) |
 | 얼굴과 옷 | [목까지 이어지는 얼굴과 표정](skills/avatar-studio/references/modeling.md#face) · [겉감·안감·가장자리와 UV 주름](skills/avatar-studio/references/modeling.md#lining) |
 | 모델링 | [측정한 단면·헤어 경로·옷감·셀 채색](skills/avatar-studio/references/modeling.md#outfit) |
 | 손 | [손바닥·엄지·손톱이 연결된 메시, 관절 시험, 손목 기준 6방향 검수](skills/avatar-studio/references/hands.md) · [연습용 치수](skills/avatar-studio/assets/hand-study.json) |

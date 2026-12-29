@@ -120,8 +120,8 @@ def fit(views, marks, xyz=None):
     return result
 
 
-def read_view(folder, v):
-    """Return rendered camera coordinates and alpha mask. Only world-space, matched angles."""
+def read_frame(folder, v):
+    """Return verified local path, camera coordinates and alpha for one view."""
     from PIL import Image
     folder = Path(folder).resolve()
     data = json.loads((folder/"views.json").read_text(encoding="utf-8-sig"))
@@ -142,7 +142,12 @@ def read_view(folder, v):
         if im.size != (w, h) or "A" not in im.getbands() or im.getchannel("A").getextrema()[0] == 255:
             raise ValueError("Expected a transparent image at the recorded resolution")
         alpha = im.getchannel("A")
-    return View(v.yaw, origin, scale, v.pitch), alpha
+    return path, View(v.yaw, origin, scale, v.pitch), alpha
+
+
+def read_view(folder, v):
+    _, camera, alpha = read_frame(folder, v)
+    return camera, alpha
 
 
 def edges(view, camera, image, rows):
