@@ -134,4 +134,4 @@ const correction = new THREE.Quaternion().setFromAxisAngle(axis, angle);
 bone.quaternion.copy(rest).multiply(correction).multiply(manual).multiply(spring);
 ```
 
-- 정지 자세에서 처음 움직이는 시점, 반응 중간, 최대, 양쪽을 바꾸는 순간과 복귀를 다시 연 Blender와 실제 로더에서 확인한다. 안쪽으로 접힌 뼈의 두께, 장식 자체가 겹치는지, 다른 소품과 겉옷의 경로를 함께 본다. 대상 앱에서 이 제어를 실행할 수 없으면 베이크하거나 지원 범위를 밝힌다.
+- 정지 자세에서 처음 움직이는 시점, 반응 중간, 최대, 양쪽을 바꾸는 순간과 복귀를 다시 연 Blender와 실제 로더에서 확인한다. 안쪽으로 접힌 뼈의 두께, 장식 자체가 겹치는지, 다른 소품과 겉옷의 경로를 함께 본다. 대상 앱에서 이 제어를 실행할 수 없으면 [동작 예제 GLB로 저장](exchange.md#clips)하거나 지원 범위를 밝힌다.

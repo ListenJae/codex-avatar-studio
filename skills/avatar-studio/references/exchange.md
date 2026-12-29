@@ -235,3 +235,33 @@ python (Join-Path $tools 'render_delta.py') dense.png reduced.png --out spots.js
 - `--box 80 120 720 660`으로 왼쪽·위·오른쪽·아래 픽셀 좌표를 지정해 검사할 수 있다. 오른쪽과 아래는 포함하지 않는다. 전체 그림의 왼쪽 위가 원점이다. `--inset`은 외곽에서 무시할 폭이며 기본 2픽셀이다.
 - `dark`는 기준과 후보의 알파가 모두 250 이상이고, 8비트 명도 차이가 지정값 이상인 영역이다. `missing`은 250 이상에서 127 이하로 내려간 영역이다. 대각선을 포함해 연결된 픽셀 중 최소 면적을 넘거나 같은 것만 센다. 카메라 이동과 광택이나 그림자의 변화도 잡힌다. 후보 상자 안의 원본과 축소본을 직접 연다.
 - 메시별로 비율을 바꾸거나 얇은 겹을 묶어서 원래 삼각형을 보존한다. 같은 구도와 사선에서 결과를 다시 확인한다. 서로 다르게 모델링된 캐릭터나 원화와의 유사도를 계산하는 용도로 쓰지 않는다.
+
+<a id="clips"></a>
+
+## 별도 제어 코드가 없는 뷰어에서 동작 확인하기
+
+정적 리그를 전달한 뒤 앱에서 팔과 눈이 안 움직이면 우선 재생 가능한 애니메이션이 있는지 확인한다. 사용자 속성, 드라이버, 보조 움직임은 GLB의 재생 클립으로 자동 변환되지 않는다. [pose-clips.mjs](../scripts/pose-clips.mjs)는 실제 내보낸 리그에서 읽은 로컬 이동·회전·크기와 표정 가중치를 glTF 2.0 애니메이션으로 저장한다. **중립 방송용 파일과 동작 예제 파일을 따로 만든다.** 트래킹과 예제 애니메이션이 같은 본을 동시에 덮어쓰지 않게 한다.
+
+1. Three.js 등에서 GLB를 연다. [연속 동작 비교](review.md#take)의 입력을 첫 프레임부터 같은 간격으로 전달한다. 각 프레임의 기본 자세, 표정 혼합과 관성을 전부 계산한 후 값을 복사한다. 첫 시점은 0초다. 길이 2초에 초당 30개 간격이면 끝점까지 61개 표본이다.
+2. 노드 번호는 원본 glTF의 `nodes` 인덱스다. 스킨의 관절 순번과 다를 수 있다. 예를 들어 Three.js 로더의 `gltf.parser.associations.get(object)?.nodes`를 원본 이름과 대조한다. 여러 primitive로 구성된 메시의 표정은 상위 glTF 노드가 공유하므로 하나의 트랙만 만든다.
+3. 아래는 Node.js에서 한 클립을 쓰는 예다. 스킬에서 모듈을 복사한 뒤 호출한다. `frames` 각 행은 실제 샘플에서 읽은 `handQuaternion`과 `weights` 배열이다. `handNode`, `faceNode`에 작업 파일의 노드 번호를 준다.
+
+```js
+import {readFileSync, writeFileSync} from "node:fs";
+import {withPoseClips} from "./pose-clips.mjs";
+
+function saveExample(frames, handNode, faceNode) {
+  const clips = [{
+    name: "Wave", fps: 30, tracks: [
+      {node: handNode, path: "rotation", samples: frames.map(f => f.handQuaternion)},
+      {node: faceNode, path: "weights", samples: frames.map(f => f.weights)}
+    ]
+  }];
+  const example = withPoseClips(readFileSync("avatar.glb"), clips);
+  writeFileSync("example.glb", example, {flag: "wx"});
+}
+```
+
+- 각 표본은 부모 기준 **최종 로컬값**이다. `translation`과 `scale`은 XYZ, `rotation`은 단위 쿼터니언 XYZW이다. 이전 표본과 반구가 다르면 부호를 정리한다. `weights`에는 해당 메시의 모프 순서대로 전체 배열을 넣는다. 각 클립은 모든 트랙의 표본 수가 같아야 한다. LINEAR 보간을 쓴다. 전환이 갑작스러운 스위치는 별도 클립으로 나누거나 이동 경로를 만든다.
+- JSON과 내장 BIN 한 개, 비어 있는 애니메이션 목록, 로컬 TRS 노드를 전제로 한다. 원래 버퍼와 인덱스를 유지하고 뒤에 애니메이션 데이터를 붙인다. 이미 애니메이션이나 외부 파일이 있는 자산, 행렬로만 표현한 대상 노드는 먼저 별도 사본에서 정리한다. 셰이더, 런타임의 버텍스 색 갱신, 가닥별 시뮬레이션은 이 키로 전달되지 않는다.
+- 저장본을 다시 연다. 원래 입력 제어기를 끄고 표준 플레이어에서 클립마다 첫 동작, 손목의 각도 전환, 눈 감김 중간, 복귀와 마지막 프레임을 확인한다. 모든 트랙의 값과 화면을 대조하고 기존 모델 데이터가 보존됐는지도 검사한다. 같은 클립을 순환 재생할 때는 처음과 끝의 위치·각도와 속도를 확인한다.
