@@ -76,6 +76,7 @@ def outline(obj, width, color):
     rgba = _rgb(color)
     mat = bpy.data.materials.new(obj.name+" ink")
     mat.use_nodes = mat.use_backface_culling = True
+    mat["avatar_studio_ink"] = True
     mat.diffuse_color = rgba
     nodes, links = mat.node_tree.nodes, mat.node_tree.links
     nodes.clear()
@@ -102,3 +103,35 @@ def outline(obj, width, color):
     shell.use_rim = False
     shell.material_offset = slot
     return shell
+
+def tint_blend(material, base, alternate, *, label="Pose colour"):
+    """Blend a single linked vertex colour with a second, returning its factor socket.
+
+    Use a separate material for each independent pose control. The mesh needs
+    both colour attributes. Only the specified colour link is changed, leaving
+    all lighting, AO and other multiply nodes intact.
+    """
+    if not base or not alternate or base == alternate or not material.use_nodes:
+        raise ValueError("Use a node material and two distinct named colour layers")
+    tree = material.node_tree
+    sources = [n for n in tree.nodes if n.type == "VERTEX_COLOR" and n.layer_name == base]
+    if len(sources) != 1 or len(sources[0].outputs["Color"].links) != 1:
+        raise ValueError(f"Need one colour link for {base!r}")
+    src = sources[0]
+    socket = src.outputs["Color"]
+    dest = socket.links[0].to_socket
+    if dest.node.label == label and dest.node.type == "MIX_RGB":
+        raise ValueError("This colour already has a pose blend")
+    second = tree.nodes.new("ShaderNodeVertexColor")
+    second.layer_name = alternate
+    blend = tree.nodes.new("ShaderNodeMixRGB")
+    blend.label = label
+    blend.blend_type = "MIX"
+    blend.location = src.location
+    src.location.x -= 240.
+    second.location = (src.location.x, src.location.y-175.)
+    blend.inputs[0].default_value = 0.
+    tree.links.new(socket, blend.inputs[1])
+    tree.links.new(second.outputs["Color"], blend.inputs[2])
+    tree.links.new(blend.outputs[0], dest)
+    return blend.inputs[0]

@@ -43,3 +43,40 @@ fit(export_face, "blinkLeft", closed_edge, bands, profile=front, guard=guard)
 ```
 
 두 눈꺼풀의 대응 열에 **같은** 보정량을 사용한다. 아이라인도 같은 열의 양을 따라간다. 이 방법은 닫힘선의 앞뒤 위치를 조절한다. 끝쪽이 뜨거나 선이 두꺼워지면 안구 곡률과 홍채 돌출을 다시 조정한다. 주변 피부까지 항상 안전해지는 것은 아니므로 GLB를 다시 불러와 50%·닫힘 직전·완전 닫힘의 정면과 양옆을 재검수한다.
+
+## 표정이 겹칠 때
+
+한 채널씩 잘 작동해도 조합하면 입술이 치아로 들어가거나 눈꺼풀이 흰자를 가로질러 갈 수 있다. 먼저 두 입력을 각각 0, 중간, 최대까지 올리고 두 입력을 함께 줬을 때 문제를 재현한다. 의도한 동작에 따라 우선순위, 총량, 반대 방향 또는 부위별 감소 중에서 고른다. 이름은 캐릭터와 앱에 맞춘다.
+
+```python
+from shape_mix import ShapeMix
+import json
+
+speech = ["vowelA", "vowelU", "vowelI"]
+mixer = ShapeMix(
+    budgets=[speech, ["smile", "frown"], ["close", "squint"]],
+    opposed=[["up", "down"]],
+    priority=[["spark", "ring"]],
+)
+mixer.bind(upper_keys["smile"], panel)
+mixer.bind(lip_keys["smile"], panel, fade=speech)
+# 파일에 넣거나 로더에서 별도로 읽을 규칙
+rules = json.dumps(mixer.spec, ensure_ascii=False)
+```
+
+- [shape_mix.py](../scripts/shape_mix.py)의 `budgets`는 합이 1을 넘을 때만 비율대로 줄인다. `opposed`는 양쪽 차이만 남긴다. `priority`는 앞에서 처음으로 켜진 입력만 원래 크기로 남긴다. 그룹은 서로 겹치지 않는다. 여기에 속하지 않은 채널은 0~1 안에서 그대로 통과한다.
+- `fade`는 **그 키에서만** 지정한 원래 입력 합만큼 줄인다. 입과 볼 근처의 미소를 구분한 예다. 표정이 하나의 키에 섞여 있다면 먼저 입 주변, 볼, 눈 주변의 변위를 서로 독립된 키로 나눈다. 한 부위에는 같은 원인을 한 번만 반영한다. 입이 벌어질 때 턱까지 필요한 미소 변형은 단순히 꺼도 되는지 확인한다.
+- `panel`은 오브젝트이고 해당 그룹의 스칼라 사용자 정의 속성이 있어야 한다. 별도 이름으로 연결할 때는 `key="smile"`을 쓴다. `bind`는 기존 드라이버, 액션이나 NLA가 없는 상대 셰이프 키에 한 번만 적용한다. 긴 식은 보조 속성으로 나눈다. 겹치는 입술·아이라인 등 같은 움직임을 받는 부위도 연결한다.
+- 로더가 여러 모프를 구동할 수 있는 경우 [shape-mix.mjs](../assets/shape-mix.mjs)에 같은 그룹 규칙을 준다. 부위별 `fade`는 호출할 때 전달한다. 그룹과 부위 대응을 작업 기록에 함께 둔다. 아래는 한 프레임 예다.
+
+```js
+import {shapeMix} from "./shape-mix.mjs";
+const mix = shapeMix(JSON.parse(rules));
+const weight = mix({vowelU:.6, smile:.8, frown:.2});
+const cheek = weight("smile");  // .8
+const mouth = weight("smile", ["vowelA","vowelU","vowelI"]);  // .32
+```
+
+매 프레임 새 입력에서 계산한다. 수신하지 않은 키는 0이다. 각 메시의 모프 사전에서 이름을 찾아 올바른 슬롯을 갱신한다. 드라이버가 GLB에 포함되지는 않는다. 단일 키만 받는 앱은 구동 규칙을 제한하거나 조합 키를 따로 제작해 확인한다.
+
+형상이 문제라면 가중치를 줄여서 가리지 않는다. 최대치끼리 부딪치는 곳에만 중간 보정을 주고, 감김 직전·웃으며 말할 때·중립 복귀를 로더와 Blender에서 나란히 본다.

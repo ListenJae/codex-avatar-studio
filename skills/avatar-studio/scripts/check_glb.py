@@ -10,7 +10,7 @@ import struct
 import sys
 
 
-def read_glb(path):
+def read_glb(path, *, with_data=False):
     with path.open("rb") as stream:
         size = path.stat().st_size
         if size < 20:
@@ -18,7 +18,7 @@ def read_glb(path):
         magic, version, total = struct.unpack("<4sII", stream.read(12))
         if magic != b"glTF" or version != 2 or total != size:
             raise ValueError("Expected a GLB 2.0 header with the actual file length")
-        doc, binary = None, None
+        doc, binary, payload = None, None, b""
         while stream.tell() < total:
             header = stream.read(8)
             if len(header) != 8:
@@ -39,12 +39,15 @@ def read_glb(path):
                     if binary is not None:
                         raise ValueError("Duplicate BIN chunk")
                     binary = length
+                    if with_data:
+                        payload = stream.read(length)
+                        continue
                 stream.seek(length, 1)
     for i, buf in enumerate(doc.get("buffers", [])):
         if "uri" not in buf:
             if i or binary is None or not 0 <= binary - buf["byteLength"] <= 3:
                 raise ValueError("BIN length does not match buffer")
-    return doc
+    return (doc, payload) if with_data else doc
 
 
 def lookup(items, index, label):
@@ -132,14 +135,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("model", type=Path)
     ap.add_argument("--contract", type=Path, help="JSON requirements for the intended loader")
+    ap.add_argument("--deep", action="store_true", help="Decode embedded, uncompressed vertex and morph data")
     args = ap.parse_args()
     try:
-        report = inventory(read_glb(args.model))
+        if args.deep:
+            from glb_geometry import audit
+            doc, blob = read_glb(args.model, with_data=True)
+            report = inventory(doc)
+            report["geometry"] = audit(doc, blob, report["errors"])
+        else:
+            report = inventory(read_glb(args.model))
         if args.contract:
             check(report, json.loads(args.contract.read_text(encoding="utf-8-sig")))
         print(json.dumps(report, indent=2))
         return int(bool(report["errors"]))
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, struct.error, OverflowError) as exc:
         print("GLB check failed:", exc, file=sys.stderr)
         return 2
 

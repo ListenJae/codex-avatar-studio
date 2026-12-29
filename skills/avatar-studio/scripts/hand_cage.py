@@ -10,6 +10,7 @@ from pathlib import Path
 
 import bpy
 from mathutils import Vector
+from mathutils.kdtree import KDTree
 
 
 FINGERS = ("Index", "Middle", "Ring", "Little")
@@ -33,7 +34,14 @@ def measurements(path, scale=.001):
     for name, row in raw["digits"].items():
         ps = tuple(tuple(c*scale for c in p) for p in row["points"])
         data[name] = Digit(ps, row["width"]*scale, row["depth"]*scale, row.get("dorsal", (0, 1, 0)))
-    return data, dict(wrist=tuple(c*scale for c in raw["wrist"]), cuff=raw.get("cuff", 0.)*scale)
+    options = dict(wrist=tuple(c*scale for c in raw["wrist"]), cuff=raw.get("cuff", 0.)*scale)
+    if "thumb_socket" in raw:
+        options["thumb_socket"] = tuple(c*scale for c in raw["thumb_socket"])
+    sizes = {k: [tuple(x*scale for x in pair) for pair in row["diameters"]]
+             for k, row in raw["digits"].items() if "diameters" in row}
+    if sizes:
+        options["diameters"] = sizes
+    return data, options
 
 
 def _vector(x):
@@ -160,7 +168,7 @@ class _Cage:
         return obj
 
 
-def _palm(cage, data, wrist, cuff, web, cup, cap):
+def _palm(cage, data, wrist, cuff, web, cup, cap, socket):
     fingers = [data[key] for key in FINGERS]
     base = [d.points[0] for d in fingers]
     scale = base[1].z
@@ -200,10 +208,25 @@ def _palm(cage, data, wrist, cuff, web, cup, cap):
     # in the palm. Keep three rows free at the radial edge for thumb opposition.
     start = -cuff/scale
     levels = (start, start+.026) + ((0.,) if start < -.05 else ()) + (.11, .24, .42, .6, .78, .90)
-    for t in levels:
+    for row in levels:
         ring = []
         for v, (y, x) in zip(top, boundary):
             b = cage.points[v]
+            t = row
+            if socket is not None and row > 0 and x < 5:
+                # Map only the radial side. Absolute heights control the socket
+                # even when the thumb MCP lies low on a long palm.
+                low, high = socket
+                if high >= b.z:
+                    raise ValueError("Keep the thumb window below the index knuckle row")
+                if row <= .24:
+                    z = low*row/.24
+                elif row < .78:
+                    z = low+(high-low)*(row-.24)/.54
+                else:
+                    z = high+(b.z-high)*(row-.78)/.22
+                f = min(1., (5-x)/4.)
+                t += f*f*(3.-2.*f)*(z/b.z-row)
             u = x/6-1
             h = y/1.5-1
             rim = math.sin(u*1.08)
@@ -229,7 +252,7 @@ def _palm(cage, data, wrist, cuff, web, cup, cap):
                     y0 += wd*h*(.296*pad + .141*heel)
                 y0 -= .17*wd*bulge*max(0., -u)**2
                 p = (x0, y0, b.z*t)
-            ring.append(cage.vertex(p, metacarpal(x, .18) if t == .90 else None))
+            ring.append(cage.vertex(p, metacarpal(x, .18) if row == .90 else None))
         palm.append(ring)
     palm.append(top)
     start = len(palm)-6
@@ -280,11 +303,33 @@ def _nail(cage, name, rows, normals, depth):
             cage.face([patch[p] for p in _rect(i, j, 1, 1)], 1)
 
 
-def _digit(cage, name, d, root, nails):
+def _profile(d, sizes):
+    if sizes is None:
+        return _PROFILE
+    if len(sizes) != 3 or any(len(pair) != 2 or any(not 0 < x < math.inf for x in pair)
+                              for pair in sizes):
+        raise ValueError("Supply positive width and depth pairs at the two joints and tip pad")
+    # Retain authored knuckle transitions, shrinking past the broad pad into
+    # a rounded tip. A diameter at the very last vertex would flatten the end.
+    knots = [(0., 1., 1.)]
+    for (w, h), idx in zip(sizes, (3, 7, 10)):
+        t, x, y = _PROFILE[idx]
+        knots.append((t, w/(2*x*d.width), h/(2*y*d.depth)))
+    rows = []
+    for t, w, h in _PROFILE:
+        k = min(2, int(t))
+        a, b = knots[k:k+2]
+        s = min(1., (t-a[0])/(b[0]-a[0]))
+        s = s*s*(3.-2.*s)
+        rows.append((t, w*(a[1]+s*(b[1]-a[1])), h*(a[2]+s*(b[2]-a[2]))))
+    return rows
+
+
+def _digit(cage, name, d, root, nails, sizes):
     thumb = name == "Thumb"
     v = d.dorsal
     rows, normals = [], []
-    for idx, (t, width, depth) in enumerate(_PROFILE):
+    for idx, (t, width, depth) in enumerate(_profile(d, sizes)):
         if thumb and idx < 2:
             continue
         pos, tangent = _sample(d.points, t)
@@ -329,15 +374,17 @@ def _digit(cage, name, d, root, nails):
         rows.append(ring)
     cage.face(rows[-1])
     if nails:
-        _nail(cage, name, rows, normals, d.depth)
+        _nail(cage, name, rows, normals, sizes[-1][1]/.724 if sizes is not None else d.depth)
 
 
 def build_hand(name, digits, *, wrist, side="L", cuff=0., web=.27, cup=.055,
-               materials=(), nails=True, levels=2, cap=True):
+               materials=(), nails=True, levels=2, cap=True, thumb_socket=None, diameters=None):
     """Return a skinned, closed cage. There is no armature until it is bound.
 
     wrist = (width, depth), cuff = extension below wrist in input units.
     web is measured in adjacent knuckle depths and cup in wrist depths.
+    Optional thumb_socket gives lower and upper Z from wrist. Optional
+    diameters maps digit names to width/depth pairs at both joints and pad.
     Materials in order: skin, nail, nail rim. With no materials, use clay.
     """
     data = _check(digits, side)
@@ -347,13 +394,111 @@ def build_hand(name, digits, *, wrist, side="L", cuff=0., web=.27, cup=.055,
         raise ValueError("Check the wrist dimensions, cuff, web, cup and subdivision level")
     if materials and len(materials) != (3 if nails else 1):
         raise ValueError("Provide skin, nail, rim materials or only skin with nails=False")
+    if thumb_socket is not None and (len(thumb_socket) != 2 or
+                                      not 0 < thumb_socket[0] < thumb_socket[1] < math.inf):
+        raise ValueError("Use increasing thumb socket heights above the wrist")
+    if diameters is None:
+        diameters = {}
+    if not isinstance(diameters, dict) or set(diameters)-set(DIGITS):
+        raise ValueError("Check the digit names in diameters")
     cage = _Cage()
-    roots = _palm(cage, data, wrist, cuff, web, cup, cap)
+    roots = _palm(cage, data, wrist, cuff, web, cup, cap, thumb_socket)
     for key in DIGITS:
-        _digit(cage, key, data[key], roots[key], nails)
+        _digit(cage, key, data[key], roots[key], nails, diameters.get(key))
     if not materials:
         materials = (None,) * (3 if nails else 1)
     return cage.finish(name, side, materials, levels)
+
+
+@dataclass
+class Section:
+    """One vertex expressed in the unmirrored palm and nearest phalanx frame."""
+    index: int
+    point: Vector
+    palm: float
+    digit: str | None
+    station: float = 0.
+    center: Vector | None = None
+    chord: Vector | None = None
+    lateral: Vector | None = None
+    normal: Vector | None = None
+
+    def offset(self, width=1., depth=1., lift=0., straighten=0.):
+        """Move across and along the nail normal in input units, preserving axial position.
+
+        width and depth are multipliers. lift is signed towards the nail.
+        straighten=1 moves the center to the straight chord between joint stations.
+        Returns a new, unmirrored point. Does not change the mesh.
+        """
+        if not self.digit or not all(map(math.isfinite, (width, depth, lift, straighten))) \
+                or min(width, depth) <= 0 or not 0 <= straighten <= 1:
+            raise ValueError("Offset needs a digit, finite values, positive scales and straighten in [0,1]")
+        delta = self.point - self.center
+        return (self.point + self.lateral*((width-1)*delta.dot(self.lateral))
+                + self.normal*((depth-1)*delta.dot(self.normal)+lift)
+                + (self.chord-self.center)*straighten)
+
+
+def sections(obj, digits, side="L", *, steps=100):
+    """Inspect build_hand before binding or renaming groups, in original local coordinates.
+
+    The dominant digit group selects its own spline even if another finger is
+    close. station runs from 0 (root) through 1, 2 (joints) to 3 (tip).
+    Weights at the webs include the palm. Blend edits there using palm.
+    """
+    data = _check(digits, side)
+    if obj.type != "MESH" or type(steps) is not int or not 4 <= steps <= 1000:
+        raise ValueError("Use the original hand and 4..1000 samples per segment")
+    palm = "Hand."+side
+    names = {f"{d}.{k:02d}.{side}": d for d in DIGITS for k in (1, 2, 3)}
+    groups = {g.index: g.name for g in obj.vertex_groups}
+    if not set(groups.values()) >= {*names, palm}:
+        raise ValueError("Check the side and retain the original group names")
+    cache = {}
+    for key, d in data.items():
+        curve = [_sample(d.points, i/steps) for i in range(3*steps+1)]
+        kd = KDTree(len(curve))
+        for i, (p, tangent) in enumerate(curve):
+            kd.insert(p, i)
+        kd.balance()
+        cache[key] = (curve, kd)
+    for v in obj.data.vertices:
+        weights = {groups[g.group]: g.weight for g in v.groups if g.weight > 0}
+        pt = _mirror(v.co, side)
+        key = max(((w, names[n]) for n, w in weights.items() if n in names), default=(0, None))[1]
+        row = Section(v.index, pt, weights.get(palm, 0.), key)
+        if key:
+            d = data[key]
+            curve, kd = cache[key]
+            _, i, _ = kd.find(pt)
+            pos, tangent = curve[i]
+            row.station = i/steps
+            row.center = pos.copy()
+            joint = min(2, int(row.station))
+            row.chord = d.points[joint].lerp(d.points[joint+1], row.station-joint)
+            row.lateral = d.dorsal.cross(tangent)
+            if row.lateral.length < 1e-5:
+                raise ValueError(f"{key}: specify a dorsal direction across the digit")
+            row.lateral.normalize()
+            row.normal = tangent.cross(row.lateral).normalized()
+        yield row
+
+
+def reshape(obj, digits, edit, side="L", **options):
+    """Call edit(section) for each point. Accept a new palm-space point or None.
+
+    Stage and validate all edits before writing. Use only on the original cage.
+    """
+    if obj.type != "MESH" or obj.data.users != 1 or obj.data.shape_keys or obj.mode != "OBJECT":
+        raise ValueError("Use the unshared hand cage in object mode before shape keys")
+    pending = []
+    for row in sections(obj, digits, side, **options):
+        pt = edit(row)
+        if pt is not None:
+            pending.append((row.index, _mirror(_vector(pt), side)))
+    for i, pt in pending:
+        obj.data.vertices[i].co = pt
+    obj.data.update()
 
 
 def bind_preview(obj, digits, side="L"):

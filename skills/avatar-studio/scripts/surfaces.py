@@ -32,6 +32,40 @@ def section(z, left, right, front, back, *, center=(0, 0), count=48):
     return ring
 
 
+def loft(rings, stations, *, corners=()):
+    """Interpolate corresponding columns of artist-defined 3D sections.
+
+    Station k is the exact ring k. Smooth segments are uniform cubic Hermite
+    with centered tangents. A station named in corners has a separate chord
+    on each side. Pass extra guide rings beyond the returned span to control
+    entry and exit slopes. The input units, topology and seam are unchanged.
+    """
+    rows = [[_point(p) for p in ring] for ring in rings]
+    if len(rows) < 2 or len(rows[0]) < 2 or any(len(row) != len(rows[0]) for row in rows):
+        raise ValueError("Supply matching ordered rows of 3D points")
+    stops = list(stations)
+    if (not stops or not all(0 <= t <= len(rows)-1 for t in stops)
+            or any(b <= a for a, b in zip(stops, stops[1:]))):
+        raise ValueError("Specify increasing stations inside the source range")
+    corners = set(corners)
+    if any(type(k) is not int or k < 0 or k >= len(rows) for k in corners):
+        raise ValueError("Corners must be indices of existing rings")
+    result = []
+    for t in stops:
+        i = min(int(t), len(rows)-2)
+        r = t-i
+        if r in (0., 1.):
+            result.append([p.copy() for p in rows[int(t)]])
+            continue
+        row = []
+        for k, (a, b) in enumerate(zip(rows[i], rows[i+1])):
+            u = .5*(b-rows[i-1][k]) if i and i not in corners else b-a
+            v = .5*(rows[i+2][k]-a) if i+2 < len(rows) and i+1 not in corners else b-a
+            row.append(_point(a.lerp(b, r*r*(3.-2.*r)) + u*(r*(1.-r)**2) + v*(r*r*(r-1.))))
+        result.append(row)
+    return result
+
+
 def lock_sections(points, widths, depths, *, axis, count=10):
     """Sweep full widths and thicknesses along one root-to-tip guide.
 

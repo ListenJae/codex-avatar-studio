@@ -13,25 +13,32 @@ from mathutils import Euler, Matrix, Vector
 def pose_arguments(parser):
     parser.add_argument("--rotate", action="append", default=[],
                         help="Object=x,y,z or Rig:Bone=x,y,z in local XYZ degrees")
+    parser.add_argument("--omit-shell", action="append", default=[], metavar="SOLIDIFY_GLOB",
+                        help="Exclude named legacy Solidify strokes from contacts and clay only.")
+    parser.add_argument("--include-ink", action="store_true",
+                        help="Keep tagged outline shells even for contacts and clay.")
     parser.add_argument("--check", action="append", nargs=2, default=[], metavar=("MESH_A", "MESH_B"),
                         help="Check evaluated intersections. Repeat a mesh name to check itself.")
 
 
 def checks(scene, args):
-    reports = []
+    reports, omitted = [], []
     if args.check:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from mesh_audit import report
-        reports = report(scene, args.check)
+        from mesh_audit import physical, report
+        with physical(scene.objects, omit=getattr(args, "omit_shell", ()),
+                      include_ink=getattr(args, "include_ink", False)) as omitted:
+            reports = report(scene, args.check)
     messages = [f"{' / '.join(r['objects'])}: {r['pairs']} possible face intersections."
                 for r in reports if r["pairs"]]
-    return dict(rotations=args.rotate, contacts=reports, warnings=messages)
+    return dict(rotations=args.rotate, contacts=reports, contact_shells_omitted=omitted, warnings=messages)
 
 
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     parser.add_argument("--out", required=True, type=Path, help="New directory")
+    parser.add_argument("--poses", type=Path, help="Use the cases of a pose_sweep plan. Frame time stays fixed.")
     parser.add_argument("--match", type=Path, help="Reuse a previous views.json camera rig")
     parser.add_argument("--center", nargs=3, type=float, metavar=("X", "Y", "Z"))
     parser.add_argument("--height", type=float, help="Vertical field in Blender units")
@@ -69,7 +76,11 @@ def load_model(path):
         if external_resources(read_glb(path)):
             raise ValueError("For local review, embed all images and buffers in the GLB")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        result = bpy.ops.import_scene.gltf(filepath=str(path))
+        # The importer can add an unskinned icosphere as a custom bone shape.
+        # Keep it out of automatic bounds and geometry checks.
+        props = bpy.ops.import_scene.gltf.get_rna_type().properties
+        options = {"disable_bone_shape": True} if "disable_bone_shape" in props else {}
+        result = bpy.ops.import_scene.gltf(filepath=str(path), **options)
     else:
         raise ValueError("Expected a local .blend or .glb")
     if "FINISHED" not in result:
@@ -227,12 +238,22 @@ def neutral_light(scene, cfg, clay):
         bpy.context.view_layer.material_override = mat
 
 
-def render(scene, args, cfg, *, basis=None):
+def render(scene, args, cfg, *, basis=None, reuse=None):
+    if args.mode == "clay":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from mesh_audit import physical
+        with physical(scene.objects, omit=getattr(args, "omit_shell", ()),
+                      include_ink=getattr(args, "include_ink", False), render=True):
+            return _render(scene, args, cfg, basis, reuse)
+    return _render(scene, args, cfg, basis, reuse)
+
+
+def _render(scene, args, cfg, basis, reuse):
     basis = Matrix.Identity(3) if basis is None else basis
     width, height = cfg["size"]
     target = Vector(cfg["center"])
     span = cfg["height"]
-    if args.mode != "scene":
+    if args.mode != "scene" and reuse is None:
         neutral_light(scene, cfg, args.mode == "clay")
         scene.view_settings.view_transform = "Standard"
         scene.view_settings.look = "None"
@@ -252,12 +273,15 @@ def render(scene, args, cfg, *, basis=None):
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGBA"
     r.image_settings.color_depth = "8"
-    camera = bpy.data.cameras.new("Review camera")
-    camera.type = "ORTHO"
-    camera.ortho_scale = span * max(width / height, 1.0)
-    camera.clip_start, camera.clip_end = max(0.00001, span * 0.0001), max(100, span * 100)
-    ob = bpy.data.objects.new(camera.name, camera)
-    scene.collection.objects.link(ob)
+    if reuse is None:
+        camera = bpy.data.cameras.new("Review camera")
+        camera.type = "ORTHO"
+        camera.ortho_scale = span * max(width / height, 1.0)
+        camera.clip_start, camera.clip_end = max(0.00001, span * 0.0001), max(100, span * 100)
+        ob = bpy.data.objects.new(camera.name, camera)
+        scene.collection.objects.link(ob)
+    else:
+        ob = reuse
     scene.camera = ob
     frames = []
     pitch = math.radians(cfg["pitch"])
@@ -276,13 +300,47 @@ def render(scene, args, cfg, *, basis=None):
     return frames
 
 
+def series(scene, args, cfg, cases, hidden=()):
+    """Render one numbered directory per interpolated pose in a disposable scene."""
+    from copy import copy
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from pose_sweep import records, traverse
+
+    channels, path = records(scene, cases)
+    index = []
+    options = copy(args)
+    args.out.mkdir(parents=True, exist_ok=False)
+
+    def visit(label, i, n, inputs):
+        folder = f"{len(index):03d}"
+        options.out = args.out / folder
+        options.out.mkdir()
+        extra = checks(scene, options)
+        views = render(scene, options, cfg, reuse=scene.camera if index else None)
+        row = dict(folder=folder, case=label, step=i, intervals=n, inputs=inputs)
+        info = dict(model=args.model.name, blender=bpy.app.version_string, camera=cfg, views=views,
+                    mode=args.mode, samples=args.samples, frame=scene.frame_current, hidden=hidden,
+                    properties=args.prop, shapes=args.shape, only=args.only, pose=row, **extra)
+        (options.out / "views.json").write_text(json.dumps(info, indent=2, allow_nan=False), encoding="utf-8")
+        index.append(row)
+
+    traverse(channels, path, visit)
+    (args.out / "series.json").write_text(json.dumps(index, indent=2, allow_nan=False), encoding="utf-8")
+    return index
+
+
 def main():
     args = arguments()
     args.out = args.out.resolve()
     scene = load_model(args.model)
     hidden = configure_subject(scene, args)
-    extra = checks(scene, args)
     cfg = camera_setup(args)
+    if args.poses:
+        plan = json.loads(args.poses.read_text(encoding="utf-8-sig"))
+        rows = series(scene, args, cfg, plan["cases"], hidden)
+        print(f"Review: {len(rows)} poses x {len(cfg['yaw'])} views in {args.out}")
+        return
+    extra = checks(scene, args)
     args.out.mkdir(parents=True, exist_ok=False)
     frames = render(scene, args, cfg)
     info = dict(model=args.model.name, blender=bpy.app.version_string, camera=cfg, views=frames,

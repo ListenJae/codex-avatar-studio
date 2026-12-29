@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Avatar Studio</title>
+<style>
+:root{--ink:#152433;--line:#d9dfe5;--mint:#006c5c;--quiet:#526171;--white:#fff;--paper:#f5f7f8;--ground:#d7dee7;--sp:clamp(12px,2.2vw,34px)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{margin:auto;max-width:1900px;padding:17px var(--sp) 28px}
+h1,p{margin:0}h1{font-size:clamp(19px,2vw,29px);line-height:1.25;letter-spacing:-.04em}
+header,.tools,.modes,nav,.angles,.scale,.fields,.doc,.slide,.field{display:flex;align-items:center;gap:8px}
+header,.tools,.doc{justify-content:space-between;flex-wrap:wrap}
+header{gap:6px 20px}
+.flag{color:var(--mint);font-size:11px;letter-spacing:.17em;font-weight:750}
+#intro{font-size:13px;color:var(--quiet);max-width:820px}
+button,select,input{font:inherit;accent-color:var(--mint)}
+button,select{cursor:pointer;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:7px;min-height:34px;line-height:1.2;padding:6px 11px;font-weight:600}
+button:hover,select:hover{border-color:#79958f}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,.stage:focus-visible{outline:3px solid #298b7c;outline-offset:2px}
+nav{margin:15px 0 9px;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line);padding-top:11px}
+nav button{background:none;border-color:transparent;font-size:14px}
+nav button[aria-pressed=true]{background:#d6ebe7;color:#005648;border-color:transparent}
+.tools{margin:0 0 8px}.angles,.modes,.scale{gap:4px;flex-wrap:wrap}
+.angles button,.scale button{font-variant-numeric:tabular-nums;padding:4px 10px;min-width:35px}
+.scale output{width:48px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;margin-bottom:7px}
+.field{min-width:0;justify-content:center}
+.field:first-child b{color:var(--mint)}.field:last-child b{color:#9e3056}
+select{width:min(100%,300px);min-width:0}
+#swap{font-size:20px;padding:1px 8px}
+.stage{border-radius:12px;position:relative;overflow:hidden;background:var(--ground);touch-action:none;height:clamp(350px,calc(100dvh - 294px),1350px);cursor:crosshair;isolation:isolate;user-select:none}
+.pane,.cut,.pane img{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.pane img{object-fit:contain;pointer-events:none;transform-origin:50% 50%;-webkit-user-drag:none}
+.stage[data-view=pair] .pane{width:calc(50% - 1px)}.stage[data-view=pair] .pane:last-of-type{left:calc(50% + 1px)}
+.cut{display:none;width:2px;background:rgba(255,255,255,.87);z-index:2;pointer-events:none}
+.stage:not([data-view=mix]) .cut{display:block}
+.stage[data-view=wipe] .cut:after{content:"↔";position:absolute;background:var(--ink);color:white;border:2px solid white;width:34px;height:34px;display:grid;place-items:center;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);font-size:18px}
+.stage[data-view=wipe] .cut{overflow:visible}.stage[data-view=wipe]{cursor:ew-resize}
+.stage.magnified{cursor:grab}.stage.magnified:active{cursor:grabbing}
+.stage[data-dark=true]{--ground:#293545}.stage[data-lines=true] .guides{display:block}
+.guides{display:none;position:absolute;inset:0;z-index:3;background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),#00978388 calc(10% - 1px) 10%);pointer-events:none}
+#problem{color:#862d56;background:#fff2f5;position:absolute;left:12px;right:12px;bottom:12px;z-index:5;text-align:center}
+.slide{justify-content:center;margin:6px auto 0;max-width:580px}.slide input{flex:1;min-width:100px}
+[hidden]{display:none!important}
+.doc{margin:10px 0 0;align-items:flex-start}.doc p{max-width:950px;color:#283b4c}
+.small{font-size:12px;color:var(--quiet)}
+#caption{font-weight:bold;margin-right:8px;color:var(--mint)}
+@media(max-width:760px){
+main{padding-top:12px}header{gap:5px}#intro{font-size:12px}
+nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;margin-top:9px;padding:8px 0 5px}
+nav button{white-space:nowrap}
+button,select{font-size:12px;min-height:32px;padding:5px 8px}
+.fields{gap:4px}.field{gap:4px}
+.stage{height:clamp(280px,calc(100dvh - 349px),720px)}
+.tools{gap:5px}.scale{gap:2px}.scale button,.angles button{padding:4px 7px}
+.doc{font-size:13px}.small{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="flag">AVATAR STUDIO　/　REVIEW</div><h1 id="title"></h1></div><p id="intro"></p></header>
+<nav aria-label="비교 부위" id="groups"></nav>
+<div class="tools">
+<div class="angles" id="angles" role="group" aria-label="시점"></div>
+<div class="modes" id="modes" role="group" aria-label="비교 방식">
+<button data-mode="pair">나란히</button><button data-mode="wipe">경계선</button><button data-mode="mix">겹치기</button>
+</div>
+<div class="scale">
+<button id="minus" aria-label="축소">−</button><output id="percent">100%</output><button id="plus" aria-label="확대">+</button>
+<button id="fit">맞춤</button><button id="dark" aria-pressed="false">어두운 배경</button><button id="lines" aria-pressed="false">눈금</button>
+</div></div>
+<div class="fields"><label class="field"><b>A</b><select aria-label="왼쪽 비교 대상" id="one"></select></label>
+<button id="swap" aria-label="두 버전 바꾸기">⇄</button>
+<label class="field"><b>B</b><select aria-label="오른쪽 비교 대상" id="two"></select></label></div>
+<div class="stage" id="stage" tabindex="0" aria-label="비교 이미지. 좌우 화살표로 시점 변경, 확대 후 끌어 이동">
+<div class="pane" id="a"><img draggable="false" id="first" alt=""></div>
+<div class="pane" id="b"><img draggable="false" id="second" alt=""></div>
+<span class="cut" id="cut"></span><span class="guides"></span>
+<p id="problem" role="alert" hidden>이미지를 열지 못했습니다. 보고서와 원본 폴더 위치를 확인하세요.</p>
+</div>
+<label class="slide" id="slide" hidden>A<input id="amount" type="range" min="0" max="100" value="50" aria-label="두 이미지의 경계 또는 투명도">B</label>
+<div class="doc"><p><span id="caption"></span><span id="note"></span></p><span class="small" id="tips">← → 시점 변경 · 휠로 확대 · 끌어 이동 · 두 번 눌러 초기화</span></div>
+</main>
+<script>
+"use strict";
+const plan=/*PLAN*/null;
+const images=/*ASSETS*/null;
+
+const $=id=>document.getElementById(id);
+const root=$("stage"),a=$("first"),b=$("second"),left=$("one"),right=$("two");
+let section=0,angle=0,mode="pair",zoom=1,x=0,y=0,drag=null;
+const active=()=>plan.sections[section];
+const degrees=n=>(n>0?"+":"")+n+"°";
+const clip=(v,min,max)=>Math.max(min,Math.min(max,v));
+$("title").textContent=document.title=plan.title;
+$("intro").textContent=plan.note;
+function toggles(node,values,pick){
+  node.replaceChildren();
+  values.forEach((v,i)=>{
+    const button=document.createElement("button");
+    button.textContent=v;
+    button.onclick=()=>pick(i);
+    node.appendChild(button);
+  });
+}
+function pressed(group,selected){
+  [...group.children].forEach((el,k)=>el.setAttribute("aria-pressed",String(k===selected)));
+}
+function select(el,items,name,fallback){
+  const i=items.findIndex(v=>v.name===name);
+  el.replaceChildren(...items.map((r,k)=>new Option(r.name,String(k))));
+  el.selectedIndex=i<0?fallback:i;
+}
+function next(i){
+  const was=active(), before=was.angles[angle];
+  const l=was.runs[left.selectedIndex]?.name,r=was.runs[right.selectedIndex]?.name;
+  section=i;
+  const data=active();
+  angle=Math.max(0,data.angles.indexOf(before));
+  select(left,data.runs,l,0);
+  select(right,data.runs,r,1);
+  if(left.value===right.value)right.selectedIndex=left.selectedIndex===1?0:1;
+  pressed($("groups"),i);
+  $("groups").children[i].scrollIntoView({block:"nearest",inline:"nearest"});
+  toggles($("angles"),data.angles.map(degrees),change);
+  $("note").textContent=data.note;
+  reset();
+  change(angle);
+}
+function change(i){
+  const s=active();
+  angle=(i+s.angles.length)%s.angles.length;
+  pressed($("angles"),angle);
+  const yaw=degrees(s.angles[angle]);
+  $("caption").textContent=s.title+" · "+yaw;
+  $("problem").hidden=true;
+  for(const [el,list] of [[a,left],[b,right]]){
+    const run=s.runs[list.selectedIndex];
+    el.alt=[run.name,s.title,yaw].join(" ");
+    el.src=images[run.frames[angle]];
+  }
+}
+for(const el of [a,b])el.addEventListener("error",()=>{$("problem").hidden=false});
+function switchPair(){
+  const n=left.selectedIndex;
+  left.selectedIndex=right.selectedIndex;right.selectedIndex=n;
+  change(angle);
+}
+for(const el of [left,right]){
+  el.onchange=()=>{
+    const other=el===left?right:left;
+    if(other.value===el.value)other.selectedIndex=el.selectedIndex===0?1:0;
+    change(angle);
+  };
+}
+function amounts(){
+  const v=Number($("amount").value);
+  $("cut").style.left=(mode==="wipe"?v:50)+"%";
+  $("b").style.clipPath=mode==="wipe"?"inset(0 0 0 "+v+"%)":"none";
+  $("b").style.opacity=mode==="mix"?String(v/100):"1";
+  // Keep the two transparent drawings on independent canvases of the same colour.
+  $("a").style.clipPath=mode==="wipe"?"inset(0 "+(100-v)+"% 0 0)":"none";
+  $("b").style.background=mode==="mix"?"var(--ground)":"transparent";
+}
+function lay(){
+  root.dataset.view=mode;
+  for(const el of $("modes").children)el.setAttribute("aria-pressed",String(el.dataset.mode===mode));
+  $("slide").hidden=mode==="pair";
+  amounts();
+  transform();
+}
+function transform(){
+  const pane=$("a");
+  const w=pane.clientWidth,h=pane.clientHeight;
+  const ratio=active().camera[5];
+  const limitX=Math.max(0,(Math.min(w,h*ratio)*zoom-w)/2);
+  const limitY=Math.max(0,(Math.min(h,w/ratio)*zoom-h)/2);
+  x=clip(x,-limitX,limitX);y=clip(y,-limitY,limitY);
+  a.style.transform=b.style.transform="translate("+x+"px,"+y+"px) scale("+zoom+")";
+  root.classList.toggle("magnified",zoom>1);
+  $("percent").textContent=Math.round(100*zoom)+"%";
+}
+function reset(){zoom=1;x=y=0;transform()}
+function scale(factor,dx=0,dy=0){
+  const to=clip(zoom*factor,1,6);
+  x=dx-(dx-x)*to/zoom;
+  y=dy-(dy-y)*to/zoom;
+  zoom=to;transform();
+}
+$("swap").onclick=switchPair;
+$("fit").onclick=root.ondblclick=reset;
+$("minus").onclick=()=>scale(.8);
+$("plus").onclick=()=>scale(1.25);
+$("amount").oninput=amounts;
+for(const key of ["dark","lines"])$(key).onclick=()=>{
+  root.dataset[key]=String(root.dataset[key]!=="true");
+  $(key).setAttribute("aria-pressed",root.dataset[key]);
+};
+for(const el of $("modes").children)el.onclick=()=>{mode=el.dataset.mode;lay()};
+root.addEventListener("wheel",e=>{
+  e.preventDefault();
+  const r=(mode==="pair" && e.clientX>root.getBoundingClientRect().left+root.clientWidth/2?$("b"):$("a")).getBoundingClientRect();
+  scale(e.deltaY<0?1.15:1/1.15,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+},{passive:false});
+function move(e){
+  if(!drag || e.pointerId!==drag.id)return;
+  if(drag.line){
+    const r=root.getBoundingClientRect();
+    $("amount").value=String(clip((e.clientX-r.left)*100/r.width,0,100));
+    amounts();
+  }else{
+    x=drag.x+e.clientX-drag.u;
+    y=drag.y+e.clientY-drag.v;
+    transform();
+  }
+}
+root.onpointerdown=e=>{
+  const r=root.getBoundingClientRect();
+  const near=Math.abs(e.clientX-r.left-r.width*Number($("amount").value)/100)<26;
+  drag={x,y,u:e.clientX,v:e.clientY,id:e.pointerId,line:mode==="wipe"&&(near||zoom===1)};
+  root.setPointerCapture(e.pointerId);
+  move(e);
+};
+root.onpointermove=move;
+root.onpointerup=root.onpointercancel=()=>{drag=null};
+window.addEventListener("keydown",e=>{
+  if(e.target.matches("input,select")||e.metaKey||e.altKey||e.ctrlKey)return;
+  if(e.key==="ArrowRight" || e.key==="ArrowLeft"){e.preventDefault();change(angle+(e.key==="ArrowLeft"?-1:1))}
+  if(e.key==="Escape")reset();
+});
+window.addEventListener("resize",transform);
+toggles($("groups"),plan.sections.map(v=>v.title),next);
+next(0);lay();
+</script></body></html>

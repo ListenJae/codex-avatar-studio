@@ -1,0 +1,97 @@
+{
+  "views": {
+    "front": {
+      "yaw": 0,
+      "origin": [
+        320,
+        940
+      ],
+      "scale": 500
+    },
+    "threeQuarter": {
+      "yaw": 45,
+      "origin": [
+        320,
+        940
+      ],
+      "scale": 500,
+      "weight": 0.6
+    },
+    "left": {
+      "yaw": 90,
+      "origin": [
+        320,
+        940
+      ],
+      "scale": 500
+    },
+    "back": {
+      "yaw": 180,
+      "origin": [
+        320,
+        940
+      ],
+      "scale": 500
+    }
+  },
+  "points": {
+    "chin": {
+      "front": [
+        321,
+        200
+      ],
+      "threeQuarter": [
+        286,
+        202
+      ],
+      "left": [
+        270,
+        199
+      ]
+    },
+    "ear.L": {
+      "front": [
+        374,
+        157
+      ],
+      "left": [
+        321,
+        158
+      ],
+      "back": [
+        265,
+        158
+      ]
+    },
+    "clasp": {
+      "front": [
+        321,
+        341
+      ]
+    }
+  },
+  "profiles": {
+    "front": [
+      {
+        "name": "cheeks",
+        "y": 165,
+        "extent": [
+          279,
+          361
+        ]
+      },
+      {
+        "name": "hips",
+        "y": 510,
+        "extent": [
+          210,
+          430
+        ],
+        "window": [
+          190,
+          450
+        ]
+      }
+    ]
+  }
+}

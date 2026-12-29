@@ -38,3 +38,71 @@ tips = fibres.wisps("Fringe accents", guide, count=12, width=radius*5,
 - GLB 복사본에는 필요한 메시만 넣고 두피·머리·가동 본과 묶는다. 내보내기 전후에 같은 각도의 정면, 귀 앞, 위·뒤 사선과 머리 돌리기를 비교한다. 작은 묶음마다 재질과 그림을 새로 만들어 파일 크기가 불어나지 않았는지 확인한다.
 
 장식과 의상 접점, 두 가지 색과 가동을 더 다룰 때는 [헤어와 장식](modeling.md#hair)을 함께 본다.
+
+## 결이 안으로 묻히거나 줄무늬가 생길 때
+
+같은 각도에서 표면만, 가닥만, 둘을 합친 상태를 본다. 결이 커브 단독으로만 보이면 **표면의 실제 단면**을 따라 심는다. 가닥 수를 늘리기 전에 색, 두께, 덩어리 광택과 어느 쪽 면에 놓였는지를 살핀다. 분리한 외곽선이 가닥보다 더 굵은지도 본다.
+
+```python
+import numpy as np
+from strand_groom import surface_groom, flow_uv, strand_grain
+
+# 예시의 portable_lock은 루프마다 24개 정점이고 끝이 반복되지 않는다.
+rings = np.asarray([v.co[:] for v in portable.data.vertices]).reshape(-1, 24, 3)
+# 밝기 표본은 링과 같은 순서의 2차원 배열이다. 각 색 영역에서 공유한다.
+root_to_tip = np.linspace(.72, 1., len(rings))[:, None]
+light = root_to_tip * np.ones(rings.shape[:2])
+palette = fibre_palette("Lit locks", linear_rgb, surface_light=True)
+top = surface_groom(rings, 650, radius=.00006, seed=seed, steps=30,
+                    lift=.00051, spread=.0013, turns=(-.04,.54),
+                    stray=.033, grouping=.43, light=light)
+detail = top.curves("Fine layer", palette)
+preview = top.curves("View layer", palette, stride=7)
+detail.hide_viewport = True
+preview.hide_render = True
+```
+
+- `turns`는 둘레의 한 바퀴를 1로 놓은 구간이다. 머리의 바깥쪽이 어느 열인지 확인한다. 단면 순서와 이음선을 경로 끝까지 유지한다. 오브젝트가 배치된 뒤라면 생성한 가닥에도 같은 변환과 바인딩을 준다.
+- `surface_groom`의 `lift`는 표면에서 띄우는 높이, `spread`는 끝의 가로 흩어짐이다. 둘 다 장면 단위를 쓴다. `length_jitter`는 길이 비율이다. 단면 안을 채우는 `groom`의 `spread`는 비율이라는 차이가 있다. `grouping`을 내리면 가닥 사이로 굵은 줄이 생기는 현상이 줄어든다. 흰 머리가 평평해질 때는 섬유의 발광과 다발 표면의 밝기를 따로 확인한다.
+- GLB에서 위 방향을 유지하려면 정점이 단면별로 연속된 메시에서 `flow_uv(mesh, 24, seam=.2)`로 이음선을 잇는다. 새 UV 이름은 `Flow`, 뿌리는 V=1이다. `strand_grain(seed=seed)`는 정점색에 곱할 **선형 밝기 배율** 배열이며 첫 행이 뿌리다. 이미지 저장 시 원점과 색 공간을 확인한다. 밝은 값을 1에서 자르지 않도록 텍스처와 정점색에 범위를 나눠 담는다. 결 방향이 한쪽에서 꺾이면 단면의 순서와 UV 이음선을 확인한다.
+
+## 모발 끝과 광택을 가닥별로 나누기
+
+- `light`에 링의 밝기를 선형 배율로 전달하면 각 가닥이 실제로 닿은 위치에서 보간한다. 밝기 배열은 음수 없는 `(단면 수, 둘레 정점 수)`이고, `surface_light=True`인 팔레트가 수신한다. 재질을 다른 가닥과 공유할 때는 모두 `flow_light` 속성이 있는지 확인한다. 표면과 커브 사이에 흰 띠가 생기면 가닥의 발광, 안쪽 그림자와 표면의 윤광 위치를 번갈아 끈다. 옆으로 돌아간 부분에서 밝은 띠가 같은 높이로 이어지지 않도록 한다.
+- 갈라진 끝은 같은 뿌리와 길이별 색을 지킨다. 큰 단면의 끝도 먼저 정리한다. 뿌리가 다른 갈래나 얼굴을 따라 일찍 벌어지는 부분은 각각 별도 가이드를 만든다. 아래는 위 코드의 `top.curves`를 부르기 전에 넣는 예다.
+
+```python
+# -너비에서 +너비 방향으로 순서대로, 이동은 (폭, 깊이, 끝 접선) 성분이다.
+top = top.split_tips(guide,
+    [(-.0028, .0008, -.0032), (0., .0011, .0005), (.002, .0015, .003)],
+    start=.62, shares=[2, 5, 2], soften=.18)
+```
+
+- 이동량은 끝의 단면 기준 장면 단위다. `start`는 갈라짐을 시작할 길이 비율, `shares`는 각 묶음의 상대 가닥 수, `soften`은 인접 묶음 안에서 부드럽게 섞을 비율(0~0.5)이다. 새 가닥 배열을 반환한다. 하나의 채택본에서 다시 만들고 이전 결과에 반복 적용하지 않는다. `wisps`를 만들 때도 이 배열을 쓴다. 머리카락과 메시 잔가닥의 두께, 선택 표본, 보간법이 달라 각각 교차 검사를 한다.
+- 중앙 앞머리가 장비에 스치면 해당 묶음의 깊이·끝 편차와 잔가닥 폭을 조절한다. 안경다리나 후드와 회전 중에만 부딪히면 [관성과 접촉 보정](secondary.md)도 시험한다.
+
+## 흰 머리의 잔점과 큰 띠의 광택
+
+개별 모발의 반사가 너무 튀면 같은 카메라에서 큰 다발, 미리보기 가닥, 전체 가닥을 차례로 본다. 머리카락을 추가하면서 색이나 광택선이 사라졌다면 수를 늘리기 전에 바탕의 밝기와 결의 밝기를 맞춘다. 실제 머리카락처럼 보이는 재질은 `fibre_palette`로 시작한다. 셀 채색이 중요한 시트에서는 다발 표면의 법선과 명암 무늬를 가닥마다 옮길 수 있다.
+
+```python
+from strand_groom import surface_groom, comb_palette
+
+strand = surface_groom(
+    rings, count, radius, seed=seed, lift=lift, spread=spread,
+    normals=normals, light=field, tone_group=.76)
+palette = comb_palette("Ribbon", stops, light=key_direction)
+native = strand.curves("Comb", palette)
+```
+
+- `normals`는 `rings`와 같은 순서의 로컬 법선 XYZ다. 뒤집히거나 마주 보는 법선을 한 구간에 넣지 않는다. `field`는 각 점에 곱할 0 이상의 밝기 한 값이다. `tone_group`을 1에 가깝게 하면 인접한 묶음 안에서 색을 공유한다. 가닥 수와 위치가 그대로라 밝기 차만 비교할 수 있다.
+- `comb_palette`에는 [큰 다발에 쓴 팔레트](modeling.md)와 같은 순서의 `(법선과 빛의 내적, 선형 RGB)` 목록과 월드 광원 방향을 준다. 가닥의 `flow_normal`, `flow_light` 두 속성이 모두 필요하다. 오브젝트 회전은 반영된다. 이후 다발 자체를 크게 휘면 옮겨 둔 정지 법선과 어긋나므로 양 끝 자세를 확인한다. 미리보기와 최종 렌더의 속성 지원도 따로 본다.
+- 광택이 소금처럼 흩어지면 `gains`의 편차를 줄이고 묶음 간의 명암으로 방향을 보인다. 하이라이트가 단색으로 날아가면 밝은 색부터 확인한다. GLB에는 이 노드가 그대로 옮겨지지 않으므로 큰 다발의 UV, 색상과 잔가닥을 함께 확인한다.
+
+## 접촉 확인
+
+- [경로 검사](review.md#sweep)의 계획에 `"fibres":[["View layer*", "Ear.*"], ["View layer*", "Frame"]]`을 더한다. 뷰 레이어에서 보이는 Hair Curves와 메시의 이름 패턴이다. `fibre_hits`는 가닥 중심의 제어점을 선분으로 이은 경로에서 검출된 교차다. 서로 다른 가닥의 끝과 시작은 연결하지 않는다. 장면에 명시적인 반지름이 있으면 아래 여유 검사도 실행한다.
+- `"fibre_gap":{"clearance":0, "tolerance":0.00002, "catmull":true}`는 장면 단위로 반지름과 추가 여유를 검사한다. `true`는 양 끝을 한 번 반복하는 열린 균일 Catmull–Rom 곡선, `false`는 선분이다. 실제 유형을 확인해 선택한다. 반지름은 선형 보간하며 비균일 배율은 가장 큰 늘어남 기준이다. `grazes`는 이 범위가 표면에 닿은 구간 수다. `uncertain`은 허용 오차나 탐색 한도 안에서 판단이 남은 후보 수다. 둘 다 접촉 검토 대상으로 남긴다. 완전히 매몰된 뿌리, 렌더러의 세분화와 재질 외피까지 보증하지 않는다. 실제 렌더도 연다.
+- 먼저 겉옷·안경과 큰 다발의 교차를 고친다. 귀 뒤로 넘어가는 다발은 중심선뿐 아니라 단면의 가장 가까운 점과 흩어짐 폭까지 고려한다. 그다음 미리보기의 적은 표본으로 가동 범위를 좁힌다. 전체 가닥을 확인할 때는 별도 검사 프로세스에서 해당 객체의 뷰포트 표시를 켠 뒤 평가한다. 검사 실패를 숨기려고 해당 다발을 렌더에서 빼지 않는다.
+
+묶음의 관성과 가닥 끝의 휨을 분리하려면 [가닥별 보조 움직임](secondary.md)을 본다. 카메라 가까이에서 움직일 때는 정지 렌더와 방향을 바꾼 직후를 나란히 본다. 가닥 끝이 길어 보이면 뿌리와 제어점 사이 길이를 직접 확인한다.
