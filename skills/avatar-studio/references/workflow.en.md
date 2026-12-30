@@ -1,6 +1,6 @@
 # Avatar Studio workflow
 
-[한국어](../SKILL.md) · [Download all sheet templates](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.zip) · [Print A3 pages](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.pdf) · [Offline editor](../assets/sheets.html)
+[한국어](../SKILL.md) · [Download V2 templates](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.zip) · [Print A3 pages](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.pdf) · [Offline editor](../assets/sheets.html)
 
 For a template request, share these files first. The [sheet guide](sheets.en.md) explains which references help with each part. Accept existing artwork in its current layout. If the user wants to make or edit an avatar, establish the scope, inspect the actual images and keep refining the model in rendered views. Ask only about choices that matter and cannot be resolved from the available art and context.
 

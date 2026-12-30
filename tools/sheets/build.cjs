@@ -18,7 +18,7 @@ const root = resolve(__dirname, "../..");
 const out = join(root, "templates");
 const skill = join(root, "skills/avatar-studio");
 const editor = join(skill, "assets/sheets.html");
-const kit = "Avatar-Studio-Sheets";
+const kit = "Avatar-Studio-Sheets-V2";
 const width = 4960, height = 3508;
 const resolutionInfo = {
   horizontalResolution: 300, horizontalResolutionUnit: "PPI", widthUnit: "Centimeters",
@@ -103,9 +103,9 @@ async function printSheets(page, pages) {
     assert.ok(Math.abs(sheet.getWidth() - w) < 2 && Math.abs(sheet.getHeight() - h) < 2);
     sheet.scale(w / sheet.getWidth(), h / sheet.getHeight());
   }
-  pdf.setTitle("원화 시트 / Character sheets");
+  pdf.setTitle("원화 시트 V2 / Character sheets V2");
   pdf.setAuthor("ListenJae");
-  pdf.setSubject("Avatar Studio Character Sheets © 2026 ListenJae | https://github.com/ListenJae/codex-avatar-studio | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/");
+  pdf.setSubject("Avatar Studio V2 © 2026 ListenJae | Avatar Studio Template License 1.0 | Commercial use allowed. No template resale. https://github.com/ListenJae/codex-avatar-studio#licenses");
   pdf.setProducer("Avatar Studio");
   pdf.setCreator("Avatar Studio");
   // Keep build-machine timestamps out of the public bundle.
@@ -123,7 +123,7 @@ async function build() {
     page.on("request", req => { if (/^https?:/.test(req.url())) errors.push("Unexpected network request"); });
     await page.goto(pathToFileURL(editor).href);
     const files = { "sheets.html": readFileSync(editor), "START.md": readFileSync(join(out, "README.md")) };
-    for (const name of ["MIT.txt", "CC-BY-4.0.txt"]) {
+    for (const name of ["MIT.txt", "Avatar-Studio-Template-1.0.txt"]) {
       files["LICENSES/" + name] = readFileSync(join(skill, "LICENSES", name));
     }
     const count = await page.evaluate(() => sheets.length);
@@ -140,7 +140,7 @@ async function build() {
     const zip = zipSync({ [kit]: files }, { level: 6, mtime: new Date(2000, 0, 1) });
     writeFileSync(join(out, kit + ".pdf"), pdf);
     writeFileSync(join(out, kit + ".zip"), zip);
-    writeFileSync(join(out, "preview.png"), preview);
+    writeFileSync(join(out, "preview-v2.png"), preview);
     console.log(Object.keys(files).length, "entries,", zip.byteLength, "bytes");
   } finally {
     await browser.close();

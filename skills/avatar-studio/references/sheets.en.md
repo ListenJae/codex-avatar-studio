@@ -2,9 +2,9 @@
 
 [한국어](sheets.md) · [English workflow](workflow.en.md)
 
-[Download the bilingual kit](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.zip) · [Print the A3 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.pdf) · [Open the installed editor](../assets/sheets.html)
+[Download the bilingual V2 kit](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.zip) · [Print the A3 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.pdf) · [Open the installed editor](../assets/sheets.html)
 
-Extract the ZIP and open `sheets.html`. The example shows a fictional pin. Add drawings and save each page as a PNG, or draw on the **Artwork** layer in a PSD. Save different hands as `09_hands_L.png` and `09_hands_R.png`. Gather only completed art in your input folder. Choose **Save project** to keep a local JSON file for **Open project**. Project files and exported SVGs include original images outside the visible crop.
+Extract the ZIP and open `sheets.html`. The V2 example shows a cassette player. Add drawings and save each page as a PNG, or draw on the **Artwork** layer in a PSD. Save different hands as `09_hands_L.png` and `09_hands_R.png`. Gather only completed art in your input folder. Choose **Save project** to keep a local JSON file for **Open project**. Project files and exported SVGs include original images outside the visible crop.
 
 Use the references available. A face study can start with face art alone. For a full character, look first for a close-up and front, side and back views in the same outfit. Use this list to organize existing files or request new drawings.
 

@@ -1,16 +1,20 @@
 # Avatar Studio for Codex
 
-**캐릭터 원화부터 3D 아바타까지.** 한영 원화 시트 10종과 오프라인 편집기를 무료로 제공합니다. 시트 편집기는 Chrome 또는 Edge에서 별도 설치 없이 열 수 있습니다. **3D 아바타 제작에는 Codex와 Avatar Studio 스킬, Blender가 필요합니다.**
+**캐릭터 원화부터 3D 아바타까지.** 한영 원화 시트 V2 10종과 오프라인 편집기를 무료로 제공합니다. 시트 편집기는 Chrome 또는 Edge에서 별도 설치 없이 열 수 있습니다. **3D 아바타 제작에는 Codex와 Avatar Studio 스킬, Blender가 필요합니다.**
 
-**From character sheets to 3D avatars.** Get 10 free Korean–English templates and an offline sheet editor. The editor runs in Chrome or Edge with no extra installation. **Building a 3D avatar requires Codex, the Avatar Studio skill and Blender.**
+**From character sheets to 3D avatars.** Get 10 free Korean–English V2 templates and an offline sheet editor. The editor runs in Chrome or Edge with no extra installation. **Building a 3D avatar requires Codex, the Avatar Studio skill and Blender.**
 
-[**한영 원화 시트 10종 다운로드 · Download 10 bilingual templates (ZIP)**](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.zip)
+[**V2 한영 원화 시트 10종 다운로드 · Download 10 bilingual V2 templates (ZIP)**](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.zip)
 
-[인쇄용 A3 PDF · Printable A3 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.pdf) · [작성법 · Instructions](templates/README.md) · [완성 예시 · Example](templates/preview.png)
+[인쇄용 A3 PDF · Printable A3 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.pdf) · [작성법 · Instructions](templates/README.md) · [완성 예시 · Example](templates/preview-v2.png)
 
 [한국어로 시작하기](#ko) · [Get started in English](#en) · [도구 안내 · Guides](#guides) · [라이선스 · Licenses](#licenses) · [소개 문구 · Share](docs/share.md)
 
-## 원화 시트 · Character sheets
+## 원화 시트 V2 · Character sheets V2
+
+**상업적 이용과 고객 납품은 허용합니다. 양식 자체는 판매할 수 없습니다.** [V2 약관](#licenses) · [V1 다운로드](templates/README.md#v1)
+
+**Commercial projects and client delivery are welcome. No resale of the templates themselves.** [V2 terms](#licenses) · [V1 downloads](templates/README.md#v1)
 
 ZIP을 풀면 `sheets.html`이 있습니다. 브라우저에서 열어 그림을 넣거나 PSD·PNG·SVG를 그림 앱에서 사용하세요. 시트마다 한글과 영어가 함께 적혀 있습니다. **작업 저장**을 누르면 여러 장을 JSON 한 파일로 보관하고 나중에 이어서 편집할 수 있습니다. 이미 있는 원화도 그대로 쓸 수 있습니다.
 
@@ -18,12 +22,12 @@ Extract the ZIP and open **`sheets.html`** to place images locally, or use the P
 
 | 원화 · Reference | 시트 · Sheets |
 | --- | --- |
-| 얼굴과 머리 · Face and hair | 01 얼굴 / Face · 02 두상 / Head structure · 03 헤어 / Hair |
-| 몸과 의상 · Body and clothing | 04 체형과 기본복 / Base outfit · 05 완성 착장 / Turnaround · 06 의상 분해 / Layers |
-| 표정과 소품 · Expression and props | 07 눈과 입 / Eyes and mouth · 08 장식과 소품 / Accessories and props |
-| 손과 동작 · Hands and motion | 09 손과 제스처 / Hands and gestures · 10 가동과 소재 / Motion and materials |
+| 얼굴과 머리 · Head | 01 얼굴 인상 / Facial identity · 02 두상과 목선 / Head and neck · 03 헤어 흐름 / Hair construction |
+| 체형과 의상 · Outfit | 04 체형과 관절 / Body alignment · 05 완성 실루엣 / Costume turnaround · 06 의상 구조 / Garment assembly |
+| 표정과 소품 · Details | 07 표정과 발음 / Expression keys · 08 소품 설계 / Prop engineering |
+| 손과 동작 · Motion | 09 손 구조와 동작 / Hand articulation · 10 동작과 재질 / Motion and finish |
 
-[![장식과 소품 시트 작성 예시. 가상의 핀을 착용 위치, 두께, 순서와 재질로 나눠 봅니다. / A filled accessory sheet showing a fictional pin, its placement, thickness, assembly and materials.](templates/preview.png)](templates/README.md)
+[![소품 시트 08. 카세트 플레이어의 치수, 벨트 고정, 클립의 가동 범위, 외장 재질을 비교합니다. / Sheet 08 shows a portable cassette player, belt clip, dimensions and materials.](templates/preview-v2.png)](templates/README.md)
 
 <a id="ko"></a>
 
@@ -120,12 +124,13 @@ For an independent build, ask Codex to work from the sheets alone and save a sea
 | 적용 대상 · Scope | 라이선스 · License |
 | --- | --- |
 | 스킬, Blender 스크립트, 개발 도구, 테스트 및 아래에 별도로 표시되지 않은 저장소 파일 · Skill, Blender scripts, developer tools, tests and other repository files unless listed below | [GPL-3.0-or-later](LICENSE) |
-| 독립형 [시트 편집기](skills/avatar-studio/assets/sheets.html)의 코드 · Standalone sheet editor code | [MIT](skills/avatar-studio/LICENSES/MIT.txt) |
-| 원화 시트 디자인 10종, 예시 그림, 미리보기, [양식 안내서](templates/README.md) 및 편집기·PDF·ZIP에 포함된 해당 자료 · Ten template designs, example artwork, preview and sheet guide, including their copies in the editor, PDF and ZIP | [CC BY 4.0](skills/avatar-studio/LICENSES/CC-BY-4.0.txt) |
+| [시트 편집기](skills/avatar-studio/assets/sheets.html) 코드 및 [V2 사용 안내서](templates/README.md) · Editor code and V2 user guide | [MIT](skills/avatar-studio/LICENSES/MIT.txt) |
+| V2 디자인 10종과 카세트 플레이어 예시, 미리보기, 편집기·ZIP·PDF에 포함된 해당 자료 · V2 template designs, cassette player artwork and previews across all formats | [Avatar Studio Template License 1.0](skills/avatar-studio/LICENSES/Avatar-Studio-Template-1.0.txt) |
+| [V1 원화 양식, 핀 예시와 V1 안내서](templates/README.md#v1) · V1 templates, pin example and V1 sheet guide | [CC BY 4.0](skills/avatar-studio/LICENSES/CC-BY-4.0.txt) |
 
-**원화가와 모델러**는 유료 의뢰에도 양식을 사용할 수 있습니다. 양식이나 예시를 공유할 때는 출처와 [CC BY 4.0 링크](https://creativecommons.org/licenses/by/4.0/)를 표시하고 수정한 경우 변경 사실을 밝혀 주세요. [출처 표기 예시](templates/README.md#ko)를 참고하세요.
+**V2**는 유료 의뢰와 고객별 편집본 납품에 사용할 수 있습니다. 원본·수정 양식이나 예시 자체의 판매, 유료 묶음 및 구독 전용 배포는 금지합니다. 출처를 표시하면 무료 공유가 가능합니다. 양식이나 예시를 공유하거나 납품할 때는 [출처와 수정 내역](templates/README.md#ko)을 명시하세요. V1의 기존 이용 조건은 유지됩니다.
 
-**Artists and modelers** can use the templates for paid commissions. When sharing a template or example, credit the creator, link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and indicate any changes. See the [sample credit](templates/README.md#en).
+**V2** permits paid commissions and delivery of customized, editable files to clients. You may share the sheets for free with credit. You may not sell the original or modified templates or example artwork themselves, including in paid bundles or subscriber-only downloads. Include [credit and any changes](templates/README.md#en) when sharing or delivering them. V1 retains its existing terms.
 
 **직접 만든 원화와 3D 모델**에는 도구를 사용했다는 이유만으로 위 라이선스가 적용되지 않습니다. 사용 권한을 보유한 작품은 방송, 수익화, 커미션, 모델 판매에 쓸 수 있습니다. 제3자 소재와 계약 조건은 별도로 확인하세요.
 

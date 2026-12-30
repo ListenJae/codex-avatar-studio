@@ -41,3 +41,5 @@ node_modules/
 Avatar-Studio-Project*.json
 !templates/Avatar-Studio-Sheets.zip
 !templates/preview.png
+!templates/Avatar-Studio-Sheets-V2.zip
+!templates/preview-v2.png

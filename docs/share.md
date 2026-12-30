@@ -1,13 +1,13 @@
 # Avatar Studio 소개 문구 · Share Avatar Studio
 
-[08 장식과 소품 예시 · Sheet 08 example](../templates/preview.png) · [사용 조건 · Licenses](../README.md#licenses)
+[08 소품 설계 예시 · Sheet 08 example](../templates/preview-v2.png) · [사용 조건 · Licenses](../README.md#licenses)
 
 ## 한국어
 
 ```text
-버튜버의 브로치, 뒷면은 어떻게 생겼나요?
+캐릭터의 카세트, 어디에 달릴까요?
 
-손등부터 잠금핀까지 담는 무료 한영 원화 시트 10종을 공개합니다.
+한영 원화 시트 V2 10종 무료 공개! 상업 작업 가능, 양식 재판매 금지.
 
 시트 편집은 Chrome·Edge에서 별도 설치 없이 오프라인으로!
 3D 제작에는 Codex와 Avatar Studio 스킬, Blender가 필요해요.
@@ -19,9 +19,9 @@ https://github.com/ListenJae/codex-avatar-studio
 ## English
 
 ```text
-What’s on the back of your VTuber’s brooch?
+How does that cassette player clip on?
 
-Get 10 free KR/EN reference sheets. Edit offline in Chrome or Edge with no extra installation.
+10 free KR/EN sheets V2. Commercial use OK. No template resale. Edit offline in Chrome or Edge. No editor install.
 
 3D modeling requires Codex, the Avatar Studio skill and Blender.
 

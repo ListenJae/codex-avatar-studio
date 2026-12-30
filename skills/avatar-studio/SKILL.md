@@ -1,6 +1,6 @@
 ---
 name: avatar-studio
-license: GPL-3.0-or-later (editor code MIT, sheet designs and example CC-BY-4.0)
+license: GPL-3.0-or-later (editor code MIT, V2 sheet designs and example under Avatar Studio Template License 1.0)
 description: "캐릭터 시트로 Blender 버튜버 아바타를 새로 만들거나 기존 작품을 다듬고, 얼굴·헤어·손·의상·리그를 실제 렌더로 비교하며 수정한다. 편집용 .blend와 방송용 GLB 제작, 품질 비교, 다각도 검수, 관통과 특정 부위 재작업에 사용한다. 한영 원화 시트 양식과 작성 예시를 제공한다. Use for bilingual character sheet templates, reference-guided Blender avatar modeling, visual iteration, hand and face review, and rigged GLB handoff."
 ---
 
@@ -8,17 +8,17 @@ description: "캐릭터 시트로 Blender 버튜버 아바타를 새로 만들�
 
 [한국어 작업 순서](#작업-경계와-기준) · [English workflow and tool guides](references/workflow.en.md)
 
-## 원화 시트 다운로드 · Download character sheets
+## 원화 시트 V2 다운로드 · Download V2 character sheets
 
-[PSD · PNG · SVG · HTML · PDF (ZIP)](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.zip) · [A3 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.pdf) · [오프라인 편집기 · Offline editor](assets/sheets.html)
+[PSD · PNG · SVG · HTML · PDF (ZIP)](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.zip) · [A3 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.pdf) · [오프라인 편집기 · Offline editor](assets/sheets.html)
 
 시트 편집기는 Chrome 또는 Edge에서 별도 설치 없이 오프라인으로 쓸 수 있다. 3D 아바타 제작에는 Codex와 이 스킬, Blender가 필요하다.
 
 The sheet editor runs offline in Chrome or Edge with no extra installation. Building a 3D avatar requires Codex, this skill and Blender.
 
-양식만 요청하면 ZIP과 PDF 링크, 설치된 `assets/sheets.html` 파일의 위치를 안내한다. 필요한 경우 독립 실행되는 HTML을 작업 폴더에 복사한다. 얼굴 01과 완성 착장 05부터 시작하고 손이 중요하면 09를 추가하도록 제안한다. 빈 양식과 작성 예시는 제작용 원화에서 제외한다. 편집기 작업 파일(JSON)은 보관용이며 완성한 장은 PNG로 전달하도록 안내한다. 이미 있는 그림은 그대로 쓸 수 있다.
+양식만 요청하면 ZIP과 PDF 링크, 설치된 `assets/sheets.html` 파일의 위치를 안내한다. 필요한 경우 독립 실행되는 HTML을 작업 폴더에 복사한다. 얼굴 인상 01과 완성 실루엣 05부터 시작하고 손이 중요하면 09를 추가하도록 제안한다. 빈 양식과 작성 예시는 제작용 원화에서 제외한다. 편집기 작업 파일(JSON)은 보관용이며 완성한 장은 PNG로 전달하도록 안내한다. 이미 있는 그림은 그대로 쓸 수 있다.
 
-Reply in the user's language. For a template request, share the ZIP, printable PDF and local `assets/sheets.html` path. Copy the self-contained editor into the project if helpful. Suggest 01 Face and 05 Outfit first, plus 09 Hands for close-ups. Existing drawings work too. Use finished PNGs for production. Keep project JSON files for editing and exclude blank sheets and the fictional example. Start modeling only when requested.
+Reply in the user's language. For a template request, share the ZIP, printable PDF and local `assets/sheets.html` path. Copy the self-contained editor into the project if helpful. Suggest 01 Facial identity and 05 Costume turnaround first, plus 09 Hands for close-ups. Existing drawings work too. Use finished PNGs for production. Keep project JSON files for editing and exclude blank sheets and the fictional example. Start modeling only when requested.
 
 ## 제작과 검수 · Modeling and review
 
@@ -70,4 +70,9 @@ Reply in the user's language. For a template request, share the ZIP, printable P
 
 - 스킬과 스크립트 기본 라이선스 · Default for the skill and scripts — [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt)
 - `assets/sheets.html` 편집기 코드 · Editor code — [MIT](LICENSES/MIT.txt)
-- 원화 시트 디자인과 예시 그림 · Sheet designs and example artwork — [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+- V2 원화 양식과 예시 · V2 designs and example — [Avatar Studio Template License 1.0](LICENSES/Avatar-Studio-Template-1.0.txt)
+- [V1 양식과 예시 · V1 kit](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.zip) — [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+
+V2는 상업 작업과 고객별 납품을 허용합니다. 양식 자체는 수정본도 유료 배포할 수 없습니다. 무료 공유와 납품 시 양식 출처와 변경 사항을 표시하세요.
+
+V2 permits commercial work and custom client delivery. Do not sell original or modified templates themselves. Credit the templates and indicate changes when sharing or delivering them.

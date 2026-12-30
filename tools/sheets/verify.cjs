@@ -140,8 +140,9 @@ async function editAndExport(page) {
   await get("files").locator("button").first().click();
   await get("note").fill("Face / 얼굴");
   await get("files").locator("button").nth(8).click();
-  const work=await download("saveProject","Avatar-Studio-Project.json");
+  const work=await download("saveProject","Avatar-Studio-Project-V2.json");
   const project=JSON.parse(work.toString("utf8"));
+  assert.equal(project.format,"avatar-studio/sheets/2");
   assert.equal(Object.keys(project.sheets).length,10);
   assert.equal(project.sheets["09_hands"].images[0].dx,3);
   assert.equal(project.sheets["09_hands"].images[0].zoom,1.01);
@@ -162,7 +163,10 @@ async function editAndExport(page) {
   assert.equal(await get("character").inputValue(),marker);
   assert.equal(await page.locator("#sheet image").count(),1);
   assert.equal(await get("guideToggle").isChecked(),false);
-  equalBytes(work,await download("saveProject","Avatar-Studio-Project.json"),"Save / open lost project data");
+  equalBytes(work,await download("saveProject","Avatar-Studio-Project-V2.json"),"Save / open lost project data");
+  await loadProject(Buffer.from(JSON.stringify({...project,format:"avatar-studio/sheets/1"})));
+  assert.match(await get("status").textContent(),/V1 editor/);
+  equalBytes(work,await download("saveProject","Avatar-Studio-Project-V2.json"),"V1 import replaced the current project");
   await get("note").fill("Keep this");
   page.once("dialog",dialog=>dialog.dismiss());
   await loadProject(work);
@@ -213,18 +217,18 @@ async function verify() {
   const archive = unzipSync(readFileSync(join(out,kit+".zip")));
   const get = file => archive[`${kit}/${file}`];
   assert.equal(Object.keys(archive).filter(k => !k.endsWith('/')).length, 37);
-  for (const name of ["MIT.txt", "CC-BY-4.0.txt"]) {
+  for (const name of ["MIT.txt", "Avatar-Studio-Template-1.0.txt"]) {
     assert.ok(get("LICENSES/" + name)?.length, "Missing " + name);
   }
   equalBytes(get("sheets.html"), readFileSync(editor), "Editor is out of date");
   equalBytes(get("START.md"), readFileSync(join(out,"README.md")), "Instructions differ");
-  equalBytes(get("example/08_props-example.png"), readFileSync(join(out,"preview.png")), "Example differs");
+  equalBytes(get("example/08_props-example.png"), readFileSync(join(out,"preview-v2.png")), "Example differs");
   const pdfBytes=readFileSync(join(out,kit+".pdf"));
   equalBytes(get(kit+".pdf"), pdfBytes, "Printable file differs");
   const pdf = await PDFDocument.load(pdfBytes);
   assert.equal(pdf.getPageCount(),10);
   assert.equal(pdf.getAuthor(),"ListenJae");
-  assert.ok(pdf.getSubject().includes("https://creativecommons.org/licenses/by/4.0/"));
+  assert.ok(pdf.getSubject().includes("Avatar Studio Template License 1.0"));
   for(const p of pdf.getPages()) {
     assert.ok(Math.abs(p.getWidth()*25.4/72-420)<.1 && Math.abs(p.getHeight()*25.4/72-297)<.1);
   }
@@ -235,8 +239,11 @@ async function verify() {
     page.on("request",req => {if(/^https?:/.test(req.url())) errors.push("Network request");});
     page.on("pageerror",error => errors.push(error.message));
     await page.goto(pathToFileURL(editor).href);
-    await page.locator("#licenses summary").click();
-    assert.equal(await page.locator("#licenses pre").textContent(),
+    await page.locator("#licenses > summary").click();
+    await page.locator("#licenses details > summary").click();
+    assert.equal(await page.locator("#terms").textContent(),
+      Buffer.from(get("LICENSES/Avatar-Studio-Template-1.0.txt")).toString("utf8").trim());
+    assert.equal(await page.locator("#licenses > pre").textContent(),
       Buffer.from(get("LICENSES/MIT.txt")).toString("utf8").trim());
     const sheets = await checkBrowser(page);
     equalBytes(get("example/08_props-example.svg"), Buffer.from(await page.evaluate(() =>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>원화 시트 · Character sheets | Avatar Studio</title>
-<!-- Editor code: MIT. Sheet designs and example artwork: CC-BY-4.0.
+<title>원화 시트 V2 · Character sheets V2 | Avatar Studio</title>
+<!-- Editor code: MIT. V2 sheet designs and sample artwork: Avatar Studio Template License 1.0.
      See the license notices in the footer of this standalone file. -->
 <style>
-:root{color-scheme:light;--ink:#152d3b;--dim:#45606b;--accent:#006b60;--rule:#d5e1e3;--wash:#e8f5f1}
+:root{color-scheme:light;--ink:#192648;--dim:#475676;--accent:#364ddd;--rule:#d8deeb;--wash:#edf0ff}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:15px/1.48 Arial,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f3f6f7;word-break:keep-all}
+body{margin:0;color:var(--ink);font:15px/1.48 Arial,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f4f6fb;word-break:keep-all}
 button,input,select{font:inherit;color:inherit}
 button,select,input{background:white;border:1px solid #c2d1d6;border-radius:7px}
 button,select{cursor:pointer;min-height:40px;padding:8px 13px;font-size:14px;font-weight:600}
 button:disabled{cursor:wait;opacity:.6}
 button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
-:focus-visible{outline:3px solid #009885;outline-offset:3px}
+:focus-visible{outline:3px solid #526ade;outline-offset:3px}
 [hidden]{display:none!important}
 h1,h2,p{margin:0}
 p{color:var(--dim)}
@@ -27,9 +27,9 @@ nav{display:flex;gap:14px;align-items:center;justify-content:space-between;min-h
 .brand{display:flex;align-items:center;gap:10px;font:800 16px Arial,sans-serif;letter-spacing:.09em}
 nav aside,.projectButtons{display:flex;align-items:center;gap:9px}
 .off{margin-right:10px}
-#saveProject{color:#005c52;background:var(--wash);border-color:#badbd5}
+#saveProject{color:#293cba;background:var(--wash);border-color:#bdc8ff}
 #saveProject:hover{border-color:var(--accent)}
-#status:not(:empty){padding:9px 12px;background:#e2f3ee;border-radius:6px;margin:0 0 15px}
+#status:not(:empty){padding:9px 12px;background:#e9edff;border-radius:6px;margin:0 0 15px}
 #status[data-error=true]:not(:empty){background:#ffebea}
 .off{color:var(--accent);font-size:13px}
 .off::before{content:"";display:inline-block;background:currentColor;border-radius:50%;width:8px;height:8px;margin-right:7px}
@@ -41,13 +41,13 @@ h1 span{font-size:.88em;font-weight:500;color:var(--dim);margin-left:8px}
 .top{margin-bottom:22px}
 .stack{gap:8px}
 .primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.primary:hover{color:white;background:#00534a}
+.primary:hover{color:white;background:#1c319e}
 .workspace{display:grid;grid-template-columns:238px minmax(0,1fr);gap:22px;align-items:start}
 .files,.body{min-width:0}
 .files{border-top:2px solid var(--ink)}
 .files button{width:100%;display:flex;align-items:center;gap:13px;border:none;border-radius:0;border-bottom:1px solid var(--rule);position:relative;padding:10px;text-align:left;background:transparent;line-height:1.4}
 .files button b{font:600 14px Consolas,monospace;color:var(--dim)}
-.files button[aria-current=true]{background:#d8eee9;color:#00584f;box-shadow:inset 3px 0 var(--accent)}
+.files button[aria-current=true]{background:#e5ebff;color:#2439ae;box-shadow:inset 3px 0 var(--accent)}
 .files button[aria-current=true] b{color:inherit}
 .files button small{font-size:13px}
 .files button em{margin-left:auto;font:600 12px Consolas,monospace;color:var(--accent)}
@@ -64,9 +64,9 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 .paper{position:relative;background:#fff;box-shadow:0 3px 18px #223b4610,0 1px 2px #223b4622;aspect-ratio:2480/1754}
 #sheet,#sheet svg,.spots{display:block;width:100%;height:100%}
 .spots{position:absolute;inset:0}
-.spots button{position:absolute;display:grid;place-items:center;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#69938c;touch-action:manipulation}
-.spots button:hover,.spots button.drag,.spots button.on{box-shadow:inset 0 0 0 2px #008375;background:#00716609}
-.spots button::after{content:"+";font:400 clamp(15px,2.5vw,29px) Arial,sans-serif;position:relative;background:#f1f8f6;border-radius:100%;width:1.45em;height:1.45em;line-height:1.45em;color:#408076}
+.spots button{position:absolute;display:grid;place-items:center;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#677ca4;touch-action:manipulation}
+.spots button:hover,.spots button.drag,.spots button.on{box-shadow:inset 0 0 0 2px #344ccd;background:#364ddd09}
+.spots button::after{content:"+";font:400 clamp(15px,2.5vw,29px) Arial,sans-serif;position:relative;background:#f0f3ff;border-radius:100%;width:1.45em;height:1.45em;line-height:1.45em;color:#5268ad}
 .spots button.filled::after{display:none}
 .spots button.filled{cursor:move;touch-action:none}
 #inspector{display:flex;align-items:center;gap:15px;padding:12px 16px;background:#fff;border:1px solid var(--rule);flex-wrap:wrap;margin:12px 0}
@@ -83,7 +83,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 #swatches input{padding:3px;border-radius:4px;width:32px;height:32px;cursor:pointer}
 #clearColors{font-size:13px;min-height:32px;padding:4px 8px}
 #colors b{font-size:13px;color:var(--dim);font-weight:400;margin-right:3px}
-#status{font-weight:600;color:#006458;font-size:14px;margin-top:9px}
+#status{font-weight:600;color:#2d42c4;font-size:14px;margin-top:9px}
 #status:empty{display:none}
 #status[data-error=true]{color:#a53b36}
 .help{font-size:14px;margin:14px 0 0}
@@ -127,13 +127,13 @@ button.example{color:var(--accent)}
 </head>
 <body>
 <header><nav class="wrap">
-<div class="brand"><svg width="29" height="32" viewBox="0 0 48 52" aria-hidden="true"><path fill="#006b60" d="M24 0 46 26 24 52 2 26Z"/><path fill="#fff" d="m24 6 3 16 12 4-12 4-3 16-3-16-12-4 12-4Z"/></svg>AVATAR STUDIO</div>
+<div class="brand"><svg width="31" height="26" viewBox="0 0 31 26" aria-hidden="true"><path fill="#364ddd" d="M7 1H24L17 25H0ZM27 1H31L24 25H20Z"/><path fill="white" d="M13 6L14 11L19 12L13 14L10 20L10 14L6 12L11 11Z"/></svg>AVATAR STUDIO</div>
 <aside><span class="off">오프라인 · Offline</span><div class="projectButtons"><button id="openProject">작업 열기 · Open project</button><button id="saveProject">작업 저장 · Save project</button>
 <input type="file" id="project" accept=".json,application/json" hidden></div>
 <button id="sample" class="example">작성 예시 · Example</button></aside>
 </nav></header>
 <main class="wrap">
-<div class="top"><h1>원화 시트 <span lang="en">Character sheets</span></h1>
+<div class="top"><h1>원화 시트 V2 <span lang="en">Character sheets</span></h1>
 <div class="stack">
 <button id="overlay">빈 투명 틀 · Blank overlay PNG</button>
 <button id="vector">SVG 저장 · Save SVG</button>
@@ -145,12 +145,12 @@ button.example{color:var(--accent)}
 <select id="pick" aria-label="시트 선택 / Choose a sheet"></select>
 <div class="files" id="files" role="group" aria-label="시트 선택 / Choose a sheet"></div>
 <div class="hint"><b>시작하기 · Quick start</b>
-<p>전신은 얼굴 01과 착장 05부터 준비하세요. 필요한 시트만 골라 쓰면 됩니다.</p>
-<p lang="en">For a full avatar, start with the face (01) and outfit (05). Use the sheets you need.</p>
+<p>전신은 얼굴 01과 착장 05부터 준비하세요. V1 작업 파일은 V1 편집기에서 열어 주세요.</p>
+<p lang="en">For a full avatar, start with the face (01) and outfit (05). Open V1 projects with the V1 editor.</p>
 <p><span>L / R</span>은 캐릭터의 왼쪽과 오른쪽입니다.</p><p lang="en">L and R refer to the character’s own sides.</p></div>
 </div>
 <div class="body">
-<div id="demoBanner" hidden>가상의 핀을 그린 예시입니다. ‘돌아가기’를 누르면 작업으로 복귀합니다. · <span lang="en">This fictional pin is an example. Select Back to return to your work.</span></div>
+<div id="demoBanner" hidden>카세트 플레이어를 그린 소품 시트입니다. ‘돌아가기’를 누르면 작업으로 복귀합니다. · <span lang="en">This example shows a fictional cassette player. Select Back to return to your work.</span></div>
 <div class="tools">
 <div class="fields">
 <label>캐릭터 · Character<input id="character" type="text" maxlength="36" autocomplete="off"></label>
@@ -184,9 +184,50 @@ button.example{color:var(--accent)}
 <summary>사용 조건 · Licenses</summary>
 <p>시트 편집기는 Chrome 또는 Edge에서 별도 설치 없이 오프라인으로 작동합니다. 3D 아바타 제작에는 Codex와 Avatar Studio 스킬, Blender가 필요합니다.
 <span lang="en" class="en">The sheet editor runs offline in Chrome or Edge with no extra installation. To build a 3D avatar, you need Codex, the Avatar Studio skill and Blender.</span></p>
-<p>양식과 예시를 상업적으로 사용할 수 있습니다. 공유할 때는 아래 출처와 라이선스 링크를 함께 표시하고 수정한 내용이 있으면 밝혀 주세요. 직접 추가한 그림에는 이 라이선스가 적용되지 않습니다.
-<span lang="en" class="en">You can use the templates and example commercially. When sharing them, include the credit and license link below and indicate any changes. This license does not cover your own artwork.</span></p>
-<p><a href="https://github.com/ListenJae/codex-avatar-studio">Avatar Studio Character Sheets</a> © 2026 ListenJae · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>V2 양식을 상업적으로 이용하고 고객에게 편집본을 납품할 수 있습니다. 양식 자체의 판매와 유료 묶음 배포는 금지합니다.
+<span class="en" lang="en">Use V2 sheets for paid work and deliver editable files to clients. Selling the templates themselves or including them in paid packs is prohibited.</span></p>
+<details><summary>V2 원화 시트 이용약관 전문 · Full template license</summary>
+<pre id="terms">Avatar Studio 원화 시트 이용약관 1.0
+Avatar Studio Template License 1.0
+
+© 2026 ListenJae
+https://github.com/ListenJae/codex-avatar-studio
+https://github.com/ListenJae/codex-avatar-studio/blob/main/skills/avatar-studio/LICENSES/Avatar-Studio-Template-1.0.txt
+
+한국어
+
+1. 적용 범위
+이 약관은 ListenJae가 권리를 보유하고 이 약관을 표시한 Avatar Studio V2 원화 시트 10종의 새 디자인, 도안, 예시 그림과 그 미리보기에 적용됩니다. 편집기 안의 양식과 PSD, SVG, PNG, PDF, 인쇄물 등 모든 형태를 포함합니다. V1 자료에 이미 부여된 CC BY 4.0 권리, 편집기 코드의 MIT 라이선스 및 스킬의 GPL 라이선스에는 영향을 주지 않습니다.
+
+2. 허용하는 이용
+아래 조건에 따라 개인과 기업은 전 세계에서 비용 없이 비독점적으로 양식을 복제, 수정, 인쇄하고 개인 또는 상업 프로젝트에 사용할 수 있습니다. 유료 원화 의뢰, 고객별로 작성한 시트의 납품(편집 가능한 작업 파일 포함), 방송, 수익화, 완성된 캐릭터와 3D 모델의 판매가 가능합니다. 고객도 이 약관에 따라 납품받은 시트를 사용할 수 있습니다.
+
+3. 무료 공유와 출처
+원본 및 수정 양식과 예시 그림은 무료로 공유할 수 있습니다. 양식이나 예시가 포함된 자료를 공유하거나 납품할 때는 제작자 ListenJae, 프로젝트 주소, 이 약관의 이름과 전문 또는 링크를 알아볼 수 있게 남기고, 수정한 경우 그 사실을 표시하세요. 파일 안이나 함께 전달하는 설명에 적어도 됩니다. 양식과 예시가 들어 있지 않은 별도 원화, 모델, 영상 등에는 이 약관에 따른 출처 표시가 필요 없습니다.
+
+4. 양식 자체의 판매 금지
+원본 또는 수정 양식이나 예시 그림 자체를 판매, 대여하거나 대가를 받고 배포 또는 제공할 수 없습니다. 유료 자료 묶음, 구독 전용 다운로드, 유료 편집기나 서비스에 재사용 가능한 양식을 포함하여 제공하는 경우도 포함합니다. 이름, 색, 형식 등을 바꾸거나 일부 내용을 채워도 재사용 가능한 양식을 상품으로 제공하면 같은 제한이 적용됩니다. 제2항의 맞춤 제작비와 납품은 허용됩니다. 구매자나 구독자에게만 제공하는 양식을 무료 부록으로 표시해도 이 제한이 적용됩니다.
+
+5. 권리와 책임
+사용자가 추가한 원화와 캐릭터의 권리는 해당 권리자에게 있습니다. 제3자 권리나 법률상 허용된 이용은 이 약관으로 변경되지 않습니다. 허락하지 않은 권리는 각 권리자에게 있습니다. 조건을 위반한 이용에는 이 허락이 적용되지 않습니다. 자료는 관련 법이 허용하는 범위에서 보증 없이 현 상태로 제공됩니다.
+
+English
+
+1. Scope
+These terms cover the new designs, graphics, example artwork and previews of the ten Avatar Studio V2 character sheets marked with this license, to the extent ListenJae holds the rights. They apply in all formats, including templates embedded in the editor, PSD, SVG, PNG, PDF and print. They do not change existing CC BY 4.0 rights in V1 materials, the MIT License for editor code or the GPL for the skill.
+
+2. Permitted use
+Subject to these terms, individuals and organizations receive a worldwide, royalty-free, nonexclusive license to copy, modify, print and use the templates for personal and commercial projects. You may take paid commissions, deliver custom sheets to clients (including editable project files), stream, monetize content and sell finished characters and 3D models. Clients may use delivered sheets under these terms.
+
+3. Free sharing and credit
+You may share original or modified templates and example artwork free of charge. When sharing or delivering materials containing a template or example, credit ListenJae, include the project URL and the license name with its text or link, and indicate any changes. You may do this in the file or an accompanying description. No credit under this license is needed for separate artwork, models, videos or other outputs that contain neither the template nor the example.
+
+4. No sale of templates themselves
+You may not sell, rent, distribute or provide access to the original or modified templates or example artwork themselves for payment. This includes supplying reusable templates in paid bundles, subscriber-only downloads, paid editors or paid services. Changing the name, colors or format, or filling in part of a sheet, does not permit selling it as a reusable template. Custom work and delivery under section 2 remain permitted. This restriction also applies to a template offered as a free bonus available only to buyers or subscribers.
+
+5. Rights and responsibility
+Rights in artwork and characters added by users remain with their respective holders. These terms do not alter third-party rights or uses permitted by law. All rights not granted remain with the respective holders. Uses that breach these conditions are outside this permission. The materials are provided as is, without warranties to the extent permitted by law.</pre></details>
+<p><a href="https://github.com/ListenJae/codex-avatar-studio#licenses">프로젝트와 이용 조건 · Project and licenses</a></p>
 <b>편집기 코드 · Editor code</b>
 <pre lang="en">MIT License
 
@@ -213,67 +254,111 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
 "use strict";
 
 const $=id=>document.getElementById(id);
-const sheets=[
-  {file:"01_face",ko:"얼굴",en:"Face",tip:["양쪽 눈높이와 턱끝을 맞추고, 장식이나 앞머리에 가린 부분도 한 번 더 그립니다.","Align the eyes and chin. Show the features hidden by bangs or accessories in a separate detail."],
-    rows:[
-      [68,["정면 무표정","Neutral front",1.1,"face"],["왼쪽 사선 L","Left three-quarter",1,"face"],["오른쪽 사선 R","Right three-quarter",1,"face"]],
-      [32,["가림 없는 눈매","Unobstructed eyes"],["입과 턱선","Mouth and jaw"],["비대칭 특징","Asymmetry"]]]},
-  {file:"02_head",ko:"두상",en:"Head structure",tip:["머리카락과 장식을 숨기고 귀 뿌리, 코끝, 턱의 돌출과 목의 연결을 표시합니다.","Hide the hair and accessories. Show the ear roots, nose and chin depth, and the neck connection."],
-    rows:[
-      [65,["정면","Front",1,"face"],["왼쪽 면 L","Left profile",1,"face"],["후면","Back",1,"axis"],["오른쪽 면 R","Right profile",1,"face"]],
-      [35,["귀와 부착점","Ear and attachment"],["코와 입술의 옆선","Nose and lips in profile"],["턱 밑과 목","Under the jaw and neck"]]]},
-  {file:"03_hair",ko:"헤어",en:"Hair",tip:["가르마부터 끝까지 흐름을 잇고, 위로 겹치는 다발과 색이 바뀌는 위치를 표시합니다.","Trace the flow from the part to the tips. Mark overlapping locks and color transitions."],
-    rows:[
-      [64,["정면","Front",1,"axis"],["옆면","Side",1,"axis"],["후면","Back",1,"axis"],["정수리","Top",1,"cross"]],
-      [36,["가르마와 뿌리","Part and roots"],["교차 순서","Overlap order"],["끝 모양과 색 변화","Tips and color transitions"]]]},
-  {file:"04_base",ko:"체형과 기본복",en:"Body and base outfit",tip:["간단한 기본복을 입은 A 포즈를 같은 배율로 그립니다. 어깨, 손목, 골반, 무릎을 맞춥니다.","Use a simple base outfit and the same A-pose and scale. Align the shoulders, wrists, hips and knees."],
-    rows:[[100,["정면","Front",1.24,"body"],["왼쪽 면 L","Left profile",.76,"body"],["후면","Back",1.24,"body"],["오른쪽 면 R","Right profile",.76,"body"]]]},
-  {file:"05_outfit",ko:"완성 착장",en:"Outfit turnaround",tip:["같은 착장과 배율을 유지합니다. 머리와 장식의 끝, 옷자락, 신발 굽과 바닥이 닿는 곳까지 그립니다.","Keep the outfit and scale consistent. Include the outermost accessories, hems, heels and ground contact."],
-    rows:[[100,["정면","Front",1.24,"body"],["왼쪽 면 L","Left profile",.76,"body"],["후면","Back",1.24,"body"],["오른쪽 면 R","Right profile",.76,"body"]]]},
-  {file:"06_layers",ko:"의상 분해",en:"Garment layers",tip:["안에서 밖으로 겹치는 순서를 적습니다. 봉제선, 탈착선, 인쇄와 입체 장식을 구분합니다.","Note the order from inner to outer layers. Distinguish seams, detachable edges, prints and raised details."],
-    rows:[
-      [57,["안쪽 옷 앞","Inner front",1,"axis"],["안쪽 옷 뒤","Inner back",1,"axis"],["겉옷 앞","Outer front",1,"axis"],["겉옷 뒤","Outer back",1,"axis"]],
-      [43,["안감과 단면","Lining and section"],["소매와 소맷단","Sleeve and cuff"],["여밈과 탈착부","Fasteners and joins"],["신발과 밑창","Footwear and sole"]]]},
-  {file:"07_face_parts",ko:"눈과 입 모양",en:"Eyes and mouth",tip:["같은 크기로 눈이 감기는 과정을 그리고, 모음마다 입술 사이로 보이는 치아와 혀를 표시합니다.","Keep the eye scale consistent across the blink. Show the visible teeth and tongue for each vowel."],
-    rows:[
-      [35,["왼쪽 홍채 L","Left iris",.85,"cross"],["오른쪽 홍채 R","Right iris",.85,"cross"],["눈썹과 표정","Brow shapes",1.2],["치아와 혀","Teeth and tongue",1.1]],
-      [32,["뜬 눈","Open"],["반쯤 감은 눈","Half closed"],["감은 눈","Closed"],["눈웃음","Smiling eyes"]],
-      [33,["중립","Rest"],["아","AA"],["이","IH"],["우","OU"],["에","EE"],["오","OH"]]]},
-  {file:"08_props",ko:"장식과 소품",en:"Accessories and props",tip:["부착 위치와 실제 두께를 표시합니다. 움직이는 부품은 회전축과 가동 범위를 그립니다.","Mark the attachment and thickness. Show pivot points and travel limits for moving parts."],
-    rows:[
-      [60,["착용 위치","Placement",1.16],["분리한 정면","Isolated front",1,"cross"],["측면과 두께","Side and thickness",.84]],
-      [40,["후면과 고정부","Back and fastener"],["조립 순서","Assembly order"],["가동 범위","Range of motion"],["소재 확대","Material detail"]]]},
-  {file:"09_hands",ko:"손과 제스처",en:"Hands and gestures",tip:["그린 손의 좌우를 표시합니다. 손목부터 손끝까지 같은 배율로 그리고, 엄지 뿌리와 손가락 사이를 보여 줍니다.","Mark which hand you drew. Use one scale from wrist to fingertips. Show the thumb base and finger webs."],
-    rows:[
-      [54,["손바닥","Palm",1,"wrist"],["손등","Back of hand",1,"wrist"],["엄지 쪽 옆면","Thumb side",.85,"wrist"],["내린 손과 소매","Relaxed with cuff",1.15]],
-      [46,["펼쳐 인사하기","Open wave"],["브이","V sign"],["주먹","Fist"],["집기","Pinch"],["소품 접촉","Prop contact"]]]},
-  {file:"10_motion",ko:"가동과 소재",en:"Motion and materials",tip:["중립에서 움직일 때의 방향을 화살표로 표시합니다. 재질 견본에서 요철과 그림자를 구분합니다.","Draw arrows from the rest pose. Show which surface details are raised and which are painted shadows."],
-    rows:[
-      [61,["고개 돌리기","Head turn",1,"axis"],["팔 올리기","Arm raise",1,"axis"],["겉옷을 벗은 상태","Outer layer removed",1,"axis"],["따라오는 움직임","Follow-through",1,"axis"]],
-      [39,["머릿결","Hair grain"],["금속 반사","Metal reflection"],["천과 주름","Cloth and folds"],["기타 재질","Other material"]]]}
-];
-const W=2480,H=1754,ink="#172e3e",green="#006e62",sub="#455d6b",line="#9fb0b9";
+// V2 layout specifications and original illustrations render licensed template assets.
+// The editor and drawing routines remain MIT. See the bilingual notice above.
+const W=2480,H=1754,ink="#192648",blue="#364ddd",sub="#465777",line="#a0aec8";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
 const letter=i=>String.fromCharCode(65+i);
 const number=i=>String(i+1).padStart(2,"0");
 const blank=()=>({name:"",version:"",side:"",note:"",images:{},guides:true,colors:[]});
+
+// Each split assigns a fraction of the free space after gutters. Adjacent
+// drawings can share a baseline without imposing a uniform grid on the page.
+const row=(...parts)=>({across:true,parts});
+const col=(...parts)=>({across:false,parts});
+const field=(ko,en,guide="")=>({ko,en,guide});
+const turns=(top,bottom)=>row(
+  [16,field("왼쪽 L","Left side","proportion")],[25,field("앞모습","Front","proportion")],
+  [25,field("뒷모습","Rear","proportion")],[16,field("오른쪽 R","Right side","proportion")],
+  [18,col([1,top],[1,bottom])]);
+const sheets=[
+  {file:"01_face",ko:"얼굴 인상",en:"Facial identity",accent:"#364ddd",wash:"#edf0ff",
+   tip:["정면에서 동공과 입꼬리를 짚고 사선에서 볼과 턱선이 어떻게 이어지는지 그려 주세요.",
+        "Mark the pupils and mouth corners, then trace each cheek into the jaw in the angled views."],
+   layout:row([41,col([72,field("기준 얼굴","Front at rest","portrait")],[28,field("양쪽 눈 비교","Eyes without fringe","eyes")])],
+     [59,col([57,row([1,field("왼 볼 L","Left ¾","left")],[1,field("오른 볼 R","Right ¾","right")])],
+       [43,row([1,field("코와 인중","Nose to lip")],[1,field("입과 턱","Chin contour")],[1,field("고유한 표식","Distinctive marks")])])])},
+  {file:"02_head",ko:"두상과 목선",en:"Head and neck",accent:"#6c47c5",wash:"#f3eefe",
+   tip:["머리 장식을 빼고 같은 귀 높이에서 이마부터 뒤통수까지의 깊이를 맞춰 주세요.",
+        "Omit headwear. Align ear heights and mark the depth from forehead to occiput."],
+   layout:row([29,col([64,field("왼쪽 두상 L","Left silhouette","profile")],[36,field("귓바퀴와 뿌리","Ear insertion")])],
+     [42,col([1,row([1,field("얼굴 쪽","Front plane","portrait")],[1,field("뒤통수","Rear plane","profile")])],
+        [1,field("아래에서 본 턱과 목","Jaw and neck from below","datum")])],
+     [29,col([64,field("오른쪽 두상 R","Right silhouette","profile")],[36,field("이마부터 입술까지","Brow to lips")])])},
+  {file:"03_hair",ko:"헤어 흐름",en:"Hair construction",accent:"#ad3c74",wash:"#fceef6",
+   tip:["다발에 번호를 매기고, 가르마에서 시작해 다른 가닥 아래로 숨는 부분까지 잇습니다.",
+        "Number the locks. Follow each from its origin to the point where it passes under another."],
+   layout:row([31,col([68,field("앞머리와 옆머리","Front silhouette","axis")],[32,field("모근과 가르마","Root map")])],
+     [23,col([1,field("위에서 본 흐름","Crown","radial")],[1,field("다발 단면","Lock section")],[1,field("끝과 그라데이션","Tip gradient")])],
+     [46,col([66,row([44,field("측면 부피","Side volume","axis")],[56,field("뒷머리 길이","Back length","axis")])],[34,field("겹치는 다발 순서","Over and under")])])},
+  {file:"04_base",ko:"체형과 관절",en:"Body alignment",accent:"#176f9f",wash:"#e5f5ff",
+   tip:["기본복 A 포즈를 그립니다. 어깨, 팔꿈치, 손목, 무릎의 위치를 네 방향에서 확인하세요.",
+        "Use a simple outfit in an A-pose. Track shoulders, elbows, wrists and knees across all four views."],
+   layout:turns(field("어깨와 겨드랑이","Shoulder joint","datum"),field("발목과 발끝","Ankle to toe","floor"))},
+  {file:"05_outfit",ko:"완성 실루엣",en:"Costume turnaround",accent:"#087865",wash:"#e2f6f1",
+   tip:["04 위에 겹쳐 보고 신발 바닥, 머리 장식, 옷자락이 기준 체형에서 벗어나는 위치를 짚어 주세요.",
+        "Overlay sheet 04. Mark how soles, headwear and hems extend beyond the base figure."],
+   layout:turns(field("목깃과 어깨선","Collar fit","datum"),field("밑단과 굽 높이","Hem and heel","floor"))},
+  {file:"06_layers",ko:"의상 구조",en:"Garment assembly",accent:"#925024",wash:"#fff1e3",
+   tip:["겉옷을 벗긴 뒤 보이는 면을 확인하고 지퍼, 단추, 끈을 기준으로 분리선을 그립니다.",
+        "Show the surfaces revealed under each layer. Locate seams relative to zips, buttons and ties."],
+   layout:row([28,col([1,field("내피 앞","Inner face","axis")],[1,field("내피 뒤","Inner reverse","axis")])],
+     [43,col([66,row([1,field("외피 앞","Outer face","axis")],[1,field("외피 뒤","Outer reverse","axis")])],
+       [34,row([1,field("겹침 단면","Layer stack")],[1,field("여밈 방식","Closures")])])],
+     [29,col([1,field("소매 펼침","Cuff pattern")],[1,field("안감 노출","Lining reveal")],[1,field("신발 구조","Shoe and tread")])])},
+  {file:"07_face_parts",ko:"표정과 발음",en:"Expression keys",accent:"#b52e52",wash:"#ffebf0",
+   tip:["깜빡임은 눈꼬리를, 입 모양은 윗입술 중심을 고정합니다. 각도마다 치아가 드러나는 양을 봅니다.",
+        "Anchor the eye corners for blinks and the upper lip for vowels. Compare visible teeth across poses."],
+   layout:row([28,col([1,row([1,field("홍채 L","Iris L","radial")],[1,field("홍채 R","Iris R","radial")])],
+     [1,field("눈썹 변화","Brow arc")],[1,field("구강 구조","Teeth and tongue")])],
+     [34,col([1,row([1,field("완전 개방","Open","eyes")],[1,field("절반","Half blink","eyes")])],
+       [1,row([1,field("감기","Shut","eyes")],[1,field("웃기","Smile","eyes")])],[1,field("양눈 동시 비교","Paired eye test","eyes")])],
+     [38,col([1,row([1,field("다문 입","Rest","datum")],[1,field("아","AA","datum")])],
+       [1,row([1,field("이","IH","datum")],[1,field("에","EE","datum")])],
+       [1,row([1,field("오","OH","datum")],[1,field("우","OU","datum")])])])},
+  {file:"08_props",ko:"소품 설계",en:"Prop engineering",accent:"#334bd1",wash:"#ecf0ff",
+   tip:["실제 크기와 두께를 적고, 몸에 닿는 위치부터 움직일 때 필요한 틈까지 표시해 주세요.",
+        "Add real dimensions, attachment points and clearance for every moving part."],
+   layout:row([39,field("대표 정면과 치수","Front elevation and scale","datum")],
+     [32,col([1,field("착용부 확대","On the costume")],[1,field("클립과 뒷판","Rear mount")],[1,field("분해 방향","Exploded view")])],
+     [29,col([1,field("측면 두께","Profile depth")],[1,field("가동과 간격","Pivot clearance")],[1,field("표면과 마감","Surface samples")])])},
+  {file:"09_hands",ko:"손 구조와 동작",en:"Hand articulation",accent:"#7140af",wash:"#f4edfe",
+   tip:["손목 너비를 고정합니다. 엄지 두덩과 손가락 사이의 높이, 물건이 닿아 눌린 면을 표시하세요.",
+        "Match wrist widths. Mark the thumb pad, finger webs and contact surfaces in a grip."],
+   layout:row([55,col([68,row([1,field("손바닥 면","Palm plane","hand")],[1,field("손등 면","Dorsal plane","hand")])],
+     [32,row([1,field("엄지 기저부","Thumb base")],[1,field("마디와 손톱","Knuckles and nails")])])],
+     [45,col([1,row([1,field("엄지 측면","Thumb edge")],[1,field("손과 소맷단","Relaxed wrist")])],
+     [1,row([1,field("펴기","Spread")],[1,field("쥐기","Fist")],[1,field("브이","V sign")])],
+     [1,row([1,field("손끝 집기","Pinch")],[1,field("소품 쥐기","Prop grip")])])])},
+  {file:"10_motion",ko:"동작과 재질",en:"Motion and finish",accent:"#086d82",wash:"#e7f6f8",
+   tip:["시작 자세와 끝 자세를 잇고 늦게 따라오는 부품을 표시합니다. 빛에 따라 변하는 면도 그립니다.",
+        "Connect the start and end poses. Mark trailing pieces and show how each surface catches light."],
+   layout:col([69,row([30,field("출발 자세","Starting pose","proportion")],
+     [40,row([1,field("시선 회전","Head rotation","axis")],[1,field("팔 들기","Reach up","axis")])],
+     [30,col([1,field("뒤따르는 부품","Delayed motion")],[1,field("겉옷 해제","Coat removed")])])],
+     [31,row([1,field("모발 광택","Hair sheen")],[1,field("금속 하이라이트","Metal glint")],
+       [1,field("섬유 결","Fabric weave")],[1,field("추가 재질","Other finish")])])}
+];
 function panels(i){
-  const list=[],rows=sheets[i].rows,x0=68,y0=219,gap=24,titleHeight=62;
-  const high=1194-gap*(rows.length-1);
-  let y=y0;
-  for(const [fraction,...items] of rows){
-    const wide=W-2*x0-gap*(items.length-1);
-    const weight=items.reduce((n,p)=>n+(p[2]||1),0);
-    const height=Math.round(high*fraction/100);
-    let x=x0;
-    for(const [ko,en,scale=1,guide] of items){
-      const w=Math.round(wide*scale/weight);
-      list.push({id:list.length,ko,en,guide,x,y:y+titleHeight,w,h:height-titleHeight});
-      x+=w+gap;
+  const cells=[];
+  function split(node,x,y,w,h){
+    if(!node.parts){
+      cells.push({...node,id:cells.length,x,y:y+54,w,h:h-54});
+      return;
     }
-    y+=height+gap;
+    const {across,parts}=node, gap=24;
+    const weight=parts.reduce((a,b)=>a+b[0],0), space=(across?w:h)-gap*(parts.length-1);
+    let used=0;
+    for(const [ratio,child] of parts){
+      const start=Math.round(space*used/weight);
+      used+=ratio;
+      const span=Math.round(space*used/weight)-start;
+      if(across){split(child,x,y,span,h);x+=span+gap;}
+      else{split(child,x,y,w,span);y+=span+gap;}
+    }
   }
-  return list;
+  split(sheets[i].layout,64,205,2352,1228);
+  return cells;
 }
 function txt(x,y,str,size=24,weight=400,color=ink,more=""){
   return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}" ${more}>${esc(str)}</text>`;
@@ -286,69 +371,82 @@ function userLine(x,y,value,limit,sz=28){
 const path=(d,stroke,width=2,more="")=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" ${more}/>`;
 const box=(x,y,w,h,fill="none",stroke="none",sw=1,more="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${more}/>`;
 const group=(id,name,content)=>`<g id="${id}" inkscape:groupmode="layer" inkscape:label="${name}">${content}</g>`;
-function lines(p){
-  const {x,y,w,h,guide}=p;
+const end='text-anchor="end"',mid='text-anchor="middle"';
+const fillPath=(d,fill)=>`<path fill="${fill}" d="${d}"/>`;
+const disk=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+function lines(p,color){
+  const {guide,w,h,x,y}=p;
   if(!guide)return "";
-  let s="";
-  const axes=(vert,n,heavy=false)=>{
-    const v=heavy?green:"#83aaa8",width=heavy?2:1.5;
-    s+=path(vert?`M${x+n*w} ${y+9}v${h-18}`:`M${x+10} ${y+n*h}h${w-20}`,v,width,
-      heavy?'opacity=".68"':'stroke-dasharray="11 11" opacity=".68"');
-    if(!vert)s+=path(`M${x+2} ${y+n*h}h9 m${w-22} 0h9`,green,2);
-  };
-  if(guide!=="wrist")axes(true,.5);
-  if(guide==="body"){
-    for(const v of [.07,.2,.29,.52,.735])axes(false,v);
-    axes(false,.93,true);
+  const cx=x+w/2,cy=y+h/2, light="#9cacca";
+  let a="";
+  const mark=(X,Y)=>path(`M${X-7} ${Y}h14 M${X} ${Y-7}v14`,color,1.7);
+  const rule=(d,wide=1.6)=>path(d,light,wide,'stroke-dasharray="8 10"');
+  function level(v,bold=false){
+    const Y=y+Math.round(h*v);
+    a+=bold?path(`M${x+9} ${Y}h${w-18}`,color,2):rule(`M${x+10} ${Y}h${w-20}`);
+    a+=path(`M${x+3} ${Y}h12M${x+w-15} ${Y}h12`,color,2.5);
   }
-  if(guide==="face")for(const v of [.11,.52,.85])axes(false,v);
-  if(guide==="axis")axes(false,.52);
-  if(guide==="wrist")for(const v of [.08,.82])axes(false,v);
-  if(guide==="cross")axes(false,.50);
-  return s;
+  if(guide!=="eyes"&&guide!=="hand")a+=rule(`M${cx} ${y+9}v${h-18}`);
+  if(guide==="proportion"){
+    for(const v of [.06,.215,.40,.524,.714])level(v);
+    level(.94,true);
+    for(let j=0;j<=32;j++)a+=path(`M${x+3} ${y+h*(.06+.88*j/32)}h${j%4===0?20:7}`,light,1.6);
+  }else if(["portrait","left","right","profile"].includes(guide)){
+    level(.16);level(.49);level(.84);
+    const delta=guide==="left"?-.16:guide==="right"?.16:0;
+    if(delta)a+=rule(`M${cx} ${y+.1*h}q${delta*1.7*w} ${h*.32} 0 ${.74*h}`);
+    a+=mark(cx+delta*.85*w,y+.49*h);
+  }else if(guide==="hand"){
+    level(.10);level(.51);level(.91,true);
+    for(const k of [-1,1])a+=mark(cx+k*.128*w,y+.91*h);
+  }else if(guide==="radial"){
+    level(.5);
+    a+=`<circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)*.35}" stroke="${light}" stroke-width="1.7" stroke-dasharray="5 10" fill="none"/>`;
+  }else if(guide==="floor")level(.85,true);
+  else if(guide==="eyes"){level(.5);a+=mark(x+w*.18,cy)+mark(x+w*.82,cy);}
+  else if(guide==="datum"){level(.5);a+=mark(cx,cy);}
+  return `<g opacity=".67">${a}</g>`;
 }
-
 function artboard(i,v=blank(),only="all",example=false){
-  const s=sheets[i],cells=panels(i);
+  const s=sheets[i],cells=panels(i),c=s.accent;
   const show=id=>only==="all"||only===id||(only==="overlay"&&["guides","labels"].includes(id));
   const shape=(id,desc,data)=>show(id)?group(id,desc,data):"";
-  const em=1020,vm=1754;
-  let a=box(68,48,12,108,green)
-    +txt(101,73,"AVATAR STUDIO",25,700,green,'letter-spacing="3"')
-    +txt(393,73,"원화 시트  /  CHARACTER SHEETS",21,600,sub)
-    +txt(98,147,s.ko,57,700)
-    +txt(110+s.ko.length*56-(s.ko.split(" ").length-1)*37,145,s.en,39,500,green)
-    +txt(em,81,"캐릭터 / Character",23,600,sub)
-    +txt(vm,81,"버전 / Version",23,600,sub)
-    +path(`M${em} 157h676M${vm} 157h298`,sub,2)
-    +txt(2397,152,number(i),78,700,ink,'text-anchor="end"')
-    +txt(2396,60,"시트  SHEET / 10",19,700,green,'text-anchor="end" letter-spacing="1"')
-    +path("M68 193H2412",ink,3);
-  if(s.file==="09_hands"){
-    a+=txt(2106,81,"손 / Hand",21,600,sub);
+  const ruled=(x,w,title)=>txt(x,81,title,22,600,sub)+path(`M${x} 156h${w}`,ink,2);
+  const mark=fillPath("M64 49H245L212 167H64Z",c)+fillPath("M253 49H266L233 167H220Z",c);
+  let a=mark+txt(144,139,number(i),88,800,"white",mid)
+    +txt(303,106,s.ko,53,800,ink)+txt(306,157,s.en.toUpperCase(),26,700,c,'letter-spacing="3"')
+    +ruled(929,543,"캐릭터  /  Character")+ruled(1510,263,"버전  /  Version");
+  let notes=userLine(933,140,v.name,534,33)+userLine(1514,140,v.version,255,31);
+  if(i===8){
+    a+=txt(1812,81,"손  /  Hand",22,600,sub);
     for(const [j,key] of ["L","R"].entries()){
-      a+=box(2106+j*82,121,25,25,"none",sub,2)+txt(2141+j*82,143,key,25,700);
+      const x=1812+j*88;
+      a+=box(x,121,26,26,"none",ink,2)+txt(x+38,144,key,26,700);
+      if(v.side===key)notes+=path(`M${x+3} 132l9 10 18-25`,c,5);
     }
+  }else{
+    a+=txt(1812,81,"좌우  /  L · R",22,600,sub)+txt(1812,122,"인물 기준",21,600)+txt(1812,150,"Character’s sides",19,500,sub);
   }
-  let notes=userLine(em,141,v.name,673,36)+userLine(vm,141,v.version,296,34);
-  if(i===8&&v.side)notes+=path(`M${2109+(v.side==="L"?0:82)} 131l7 9 18-23`,green,5);
+  a+=path("M2034 51v112",line,2)+txt(2416,83,"AVATAR STUDIO",30,800,ink,end+' letter-spacing="3"')
+    +txt(2416,121,"REFERENCE   /   V2",21,700,c,end+' letter-spacing="3"');
+  for(let j=0;j<10;j++)a+=box(2091+j*33,146,28,10,j===i?c:"#d3dbeb");
   let guides="",art="",defs="";
   for(const p of cells){
     const {x,y,w,h,id,ko,en}=p;
-    const lw=ko.length*24-(ko.split(" ").length-1)*13;
-    const lineStart=x+66+lw;
-    a+=box(x,y-51,42,38,green)+txt(x+21,y-24,letter(id),23,700,"white",'text-anchor="middle"')
-      +txt(x+56,y-22,ko,24,700)
-      +txt(lineStart+13,y-22,en,23,500,sub)
-      +box(x,y,w,h,"none",line,1.6)
-      +path(`M${x} ${y+20}v-20h20M${x+w-20} ${y+h}h20v-20`,green,3);
-    guides+=v.guides?lines(p):"";
+    const d=`M${x} ${y-54}h${w}v${h+38}l-16 16H${x}Z`;
+    a+=box(x,y-54,w,54,s.wash)+path(d,line,1.6)
+      +fillPath(`M${x} ${y-54}h63l-14 54h-49Z`,id?ink:c)
+      +txt(x+26,y-18,letter(id),25,700,"white",mid)
+      +txt(x+77,y-18,ko,24,700)
+      +txt(x+w-16,y-18,en,21,500,sub,end)
+      +path(`M${x+w-28} ${y+h}h12l16-16v-12`,c,3);
+    guides+=v.guides?lines(p,c):"";
     const f=v.images[id];
     if(example||f){
       const mask="slot-"+id;
-      defs+=`<clipPath id="${mask}">${box(x+2,y+2,w-4,h-4,"white")}</clipPath>`;
+      defs+=`<clipPath id="${mask}"><path d="M${x+2} ${y+2}h${w-4}v${h-20}l-16 16H${x+2}Z"/></clipPath>`;
       let content;
-      if(example)content=pin(id,x+w/2,y+h/2,w,h);
+      if(example)content=playerStudy(id,x+w/2,y+h/2,w,h);
       else{
         const scale=Math.min((w-12)/f.width,(h-12)/f.height)*f.zoom;
         const width=f.width*scale,height=f.height*scale;
@@ -357,20 +455,29 @@ function artboard(i,v=blank(),only="all",example=false){
       art+=`<g clip-path="url(#${mask})" id="panel-${letter(id)}">${content}</g>`;
     }
   }
-  a+=txt(68,1469,"작업 메모 / Notes",24,700)
-    +path("M68 1550H1554",line,1.8)+txt(1646,1469,"색상 견본 / Palette",24,700)
-    +txt(2411,1468,"L / R   인물 기준  ·  Character’s own sides",21,500,sub,'text-anchor="end"');
+  a+=box(64,1460,846,135,s.wash,"none",0,'rx="6"')
+    +box(64,1460,8,135,c)
+    +txt(94,1496,"작업 메모   /   Notes",23,700,ink)
+    +path("M94 1571H881",line,1.6)
+    +txt(958,1496,"색 견본   /   Swatches",23,700)
+    +txt(1560,1496,"검토 포인트   /   Check",23,700,c);
+  const note=Array.from(v.note);
+  if(note.length>44){
+    const split=Math.ceil(note.length/2);
+    notes+=userLine(94,1530,note.slice(0,split).join(""),785,23)+userLine(94,1563,note.slice(split).join(""),785,23);
+  }else notes+=userLine(94,1554,v.note,785,27);
   for(let j=0;j<6;j++){
-    const x=1646+j*130;
-    a+=box(x,1490,115,60,"none",line,1.6);
-    if(v.colors[j])notes+=box(x+1,1491,113,58,v.colors[j]);
+    const x=958+j*91;
+    a+=box(x,1517,79,63,"none",line,1.7,'rx="6"');
+    if(v.colors[j])notes+=box(x+1,1518,77,61,v.colors[j],"none",0,'rx="5"');
   }
-  notes+=userLine(76,1534,v.note,1471,29);
-  a+=path("M68 1593H2412",ink,2.5)+box(68,1623,6,71,green)
-    +txt(96,1648,s.tip[0],24,600)
-    +txt(96,1686,s.tip[1],23,400,sub)
-    +txt(2410,1648,(example?"양식과 예시 / Template and example":"양식 / Template")+" © 2026 ListenJae  ·  CC BY 4.0  ·  creativecommons.org/licenses/by/4.0/",20,400,sub,'text-anchor="end"')
-    +txt(2410,1686,"github.com/ListenJae/codex-avatar-studio   /   "+s.file+(example?"-example":i===8&&v.side?"_"+v.side:"")+".png",21,600,green,'text-anchor="end"');
+  a+=userLine(1560,1534,s.tip[0],850,21)
+    +txt(1560,1573,s.tip[1],19.5,500,sub,'textLength="844" lengthAdjust="spacingAndGlyphs"')
+    +path("M64 1622H2416",ink,2)
+    +txt(64,1659,"양식 상업 이용 가능 · 양식 자체 재판매 금지    /    Commercial use allowed · No template resale",22,700)
+    +txt(64,1696,"V2  © 2026 ListenJae    /    Avatar Studio Template License 1.0    /    github.com/ListenJae/codex-avatar-studio#licenses",19,500,sub)
+    +txt(2416,1659,s.file+(example?"-example":i===8&&v.side?"_"+v.side:"")+".png",25,700,c,end)
+    +txt(2416,1696,"A3    /    300 PPI      •      "+number(i)+"   /   10",19,600,sub,end);
   const title=s.ko+" / "+s.en;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" role="img" aria-label="${esc(title)}" width="4960" height="3508" viewBox="0 0 ${W} ${H}" font-family="Arial, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
 <title>${esc(title)}</title><defs>${defs}</defs>
@@ -381,73 +488,104 @@ ${shape("labels","항목 / Labels",a)}
 ${shape("notes","메모 / Notes",notes)}
 </svg>`;
 }
-
-// Original diagrams for the prop exercise. The blank sheets never include these shapes.
-const demo={...blank(),name:"루 / Rue",version:"01",guides:false,colors:["#102f40","#007f73","#60c8bb","#efb35b","#f9e6b4","#f15b4b"],
-  note:"궤도 핀 · 왼쪽 깃 · 도금과 에나멜 / Orbit pin · Left lapel · Plating and enamel"};
-function pin(id,cx,cy,width,height){
-  const gold="#efb35b",light="#f9e6b4",dark="#102f40",teal="#007f73",sea="#60c8bb",red="#f15b4b";
-  const oval=(x,y,rx,ry,fill,stroke=dark,sw=5)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
-  const solid=(d,fill,w=5)=>`<path d="${d}" fill="${fill}" stroke="${dark}" stroke-width="${w}" stroke-linejoin="round"/>`;
-  const move=(x,y,r,scale,g)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${scale})">${g}</g>`;
-  const mark=(x,y,n)=>txt(x,y,n,23,600,dark,'text-anchor="middle"');
-  const dim=(x,y,w,n)=>path(`M${x} ${y-17}v34M${x+w} ${y-17}v34M${x} ${y}h${w}`,sub,2)
-    +solid(`M${x} ${y}l13-5v10zM${x+w} ${y}l-13-5v10z`,dark,1)
-    +mark(x+w/2,y-10,n);
-  const star=solid("M0-104 19-24 80 0 18 17 0 82-17 18-80 0-17-17Z",gold)
-    +solid("M0-96 0 0-15-16Z M0 0 70 0 16 14Z M0 0 0 73-14 17Z M0 0-69 0-15-13Z",light,0)
-    +oval(0,0,11,11,red,dark,3);
-  const drop=solid("M0 0 25 43 0 77-25 43Z",gold)
-    +solid("M0 9V65L-17 43Z",light,0)+oval(0,0,10,10,light,dark,4);
-  const base=oval(0,0,145,145,gold)+oval(0,0,136,136,light,dark,2);
-  const face=oval(0,0,123,123,teal,dark,4)
-    +solid("M-104 54Q5 106 115-25C134 66 36 147-58 101Q-91 81-104 54Z","#005a58",0)
-    +path("M-108-9Q-99-91-15-109",sea,13,'stroke-linecap="round"')
-    +move(0,0,-22,1,oval(0,0,124,31,"none",light,4))
-    +oval(81,-55,16,16,red,light,4)+oval(-77,51,9,9,sea,light,3);
-  const badge=base+face+star+move(0,149,0,1,drop);
-  let d;
+// V2 original prop artwork. All coordinates are local to each study.
+const demo={...blank(),name:"미로 / Miro",version:"02B",guides:false,
+  colors:["#1b2548","#ff6939","#ffbd55","#fff3cd","#798af4","#93dace"],
+  note:"노을 카세트 · 오른쪽 벨트 / Dusk player · Right hip"};
+function playerStudy(id,cx,cy,width,height){
+  const night="#1b2548",orange="#ff6939",shade="#be4230",sun="#ffbd55",cream="#fff3cd",iris="#798af4",mint="#93dace";
+  const move=(x,y,z,art,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${z})">${art}</g>`;
+  const solid=(d,fill,sw=5)=>`<path d="${d}" fill="${fill}" stroke="${night}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  const rect=(x,y,w,h,r,fill,sw=5)=>box(x,y,w,h,fill,night,sw,`rx="${r}"`);
+  const ring=(x,y,r,f,sw=4)=>disk(x,y,r,night)+disk(x,y,r-sw,f);
+  const label=(x,y,t,size=22,col=night)=>txt(x,y,t,size,700,col,mid);
+  const glint=(x,y,s,f)=>move(x,y,s,fillPath("M0-22 Q2-2 18 0 Q2 2 0 22 Q-2 2-18 0 Q-2-2 0-22",f));
+  const dim=(x,y,w,t,r=0)=>move(x,y,1,path(`M0-16v32M${w}-16v32M0 0H${w}`,night,2)
+    +fillPath(`M0 0l15-6v12Z M${w} 0l-15-6v12Z`,night)+label(w/2,-12,t,25),r);
+  const screw=(x,y)=>ring(x,y,9,cream,3)+path(`M${x-4} ${y+4}l8-8`,night,2);
+  const reel=ring(0,0,60,"#303f6d",5)+ring(0,0,40,cream,4)+disk(0,0,22,night)
+    +Array.from({length:6},(_,i)=>move(0,0,1,box(-4,-26,8,13,cream),i*60)).join("");
+  const chassis=rect(-232,-263,464,526,46,shade,7)
+    +rect(-232,-263,464,506,46,orange,7)+path("M-213-210q0-34 40-34H165",sun,6,'stroke-linecap="round"')
+    +rect(-175,-283,67,20,4,cream)+rect(-95,-283,67,20,4,cream)+rect(-15,-291,86,28,5,mint)
+    +rect(229,-169,16,90,6,sun)
+    +Array.from({length:6},(_,j)=>path(`M232 ${-160+j*14}h12`,night,2)).join("");
+  const deck=rect(-201,-204,402,295,24,night,5)
+    +rect(-182,-184,364,254,15,"#354785",4)
+    +disk(68,-95,75,sun)+disk(68,-95,59,orange)
+    +glint(-132,-126,1.08,cream)+glint(-84,-152,.46,cream)+glint(145,-138,.56,mint)
+    +fillPath("M-178-75l58-29 50 26 25-40 68 61 30-27 55 48 70-41V36H-178Z",iris)
+    +fillPath("M-178-40q75-38 139-6t217 2V56H-178Z",mint)
+    +rect(-158,-85,316,115,56,night)+move(-96,-28,.88,reel)+move(96,-28,.88,reel)
+    +rect(-42,-41,84,26,10,cream,3)+box(-38,-36,34,16,orange)
+    +label(0,51,"SIDE A   /   60",15,night);
+  const front=chassis+deck+txt(-193,158,"DUSK",51,800,night,'letter-spacing="3"')
+    +txt(-191,198,"S T E R E O    /    0 2",17,700,night)
+    +rect(15,121,176,83,41,cream)
+    +fillPath("M52 145l25 17-25 17Z M88 145l25 17-25 17Z",night)
+    +ring(151,162,26,iris)+glint(151,162,.77,cream)+screw(0,-230);
+  const clip=rect(-118,-183,236,333,25,night)+rect(-104,-176,208,310,21,iris)
+    +rect(-125,-191,250,62,16,cream)+screw(-95,-160)+screw(95,-160)
+    +rect(-63,-65,126,108,25,night)+path("M-90 104H90",night,6);
+  const trace=path("M0 0H104",blue,3)+fillPath("M104 0L87-9V9Z",blue);
+  let d="";
   if(id===0){
-    d=solid("M-413 270-370-44-182-113-96-210H96L182-113 370-44 413 270Z","#164954")
-      +solid("M-100-177 0 159 105-177Z","#fff4d6")+solid("M-121-220H120L74-153H-75Z",dark)
-      +solid("M-100-208-235-75-141-48-185 1 49 255Z","#267777")
-      +solid("M100-208 237-73 149-50 184 0-61 260Z","#307d7c")
-      +path("M107-177 203-82 124-54 160-1-54 226M-109-176-198-85-121-55-159-1-20 149",sea,4,'stroke-dasharray="12 9"')
-      +move(105,-24,0,.43,badge)+path("M162-81 237-168h132",dark,3)
-      +txt(236,-185,"L · 왼쪽 깃",24,700)+txt(237,-135,"Left lapel",23);
-  }else if(id===1){
-    d=move(0,-55,0,1.26,badge)+dim(-183,270,366,"Ø 36 mm");
-  }else if(id===2){
-    d=box(-80,-183,40,366,gold,dark,5,'rx="12"')+box(-86,-153,18,306,teal,dark,3,'rx="6"')
-      +solid("M-30-115H70Q101-112 90-79L65 90 47 90 63-82H-30Z",light)
-      +box(-42,-130,39,65,gold,dark,4,'rx="9"')+box(-42,76,110,28,gold,dark,5,'rx="8"')
-      +oval(-13,-93,10,10,dark)+move(-61,189,0,.74,drop)
-      +path("M-84-192v-63M-40-192v-63",sub,2)+dim(-85,-238,46,"4 mm")
-      +path("M84 45h69l35-34",dark,3)+txt(175,-10,"잠금핀",23,700)+txt(175,48,"Clasp",23);
-  }else if(id===3){
-    d=move(0,-35,0,1,base+oval(0,0,113,113,gold,sub,3)
-      +box(-110,-31,47,62,teal,dark,5,'rx="9"')+box(72,-31,36,62,teal,dark,5,'rx="9"')
-      +oval(-86,0,14,14,light)+box(-85,-7,170,14,light,dark,4,'rx="6"')
-      +mark(0,76,"OS • 01")+move(0,147,0,1,drop));
-  }else if(id===4){
-    d=path("M-244-6H243",sub,3,'stroke-dasharray="9 8"')
-      +move(-165,-12,-6,.75,`<g transform="scale(.52 1)">${base}</g>`)
-      +move(0,-12,-6,.75,`<g transform="scale(.52 1)">${face}</g>`)
-      +move(163,-12,-6,.76,`<g transform="scale(.8 1)">${star}</g>`)
-      +mark(-165,152,"01")+mark(0,152,"02")+mark(163,152,"03");
-  }else if(id===5){
-    d=move(0,-306,0,1.92,base+face)+path("M-72 126A160 160 0 0 0 72 126",green,3)
-      +path("M0-20V143M-75 143 0-20 75 143",sub,2,'stroke-dasharray="10 7"')
-      +`<g opacity=".3">${move(0,-20,25,2,drop)+move(0,-20,-25,2,drop)}</g>`
-      +move(0,-20,0,2,drop)+mark(0,182,"±25°");
-  }else{
-    d=move(-103,88,0,2.22,base+face+star)
-      +path("M81 125h91v-190",dark,7)+path("M81 125h91v-190",light,3)
-      +oval(81,125,6,6,light,dark,2)+box(96,-155,150,89,"white",dark,3,'rx="8"')
-      +txt(171,-119,"에나멜",24,700,dark,'text-anchor="middle"')+txt(171,-87,"Enamel",23,500,dark,'text-anchor="middle"');
+    d=rect(-359,-465,718,930,54,"#f4f5ff",0)
+      +disk(0,-35,308,"#e4e6ff")
+      +path("M146-280C146-435-82-309-156-387S-19-503 77-447S257-435 314-504",night,13,'stroke-linecap="round"')
+      +rect(127,-322,38,59,8,night)+rect(124,-297,44,32,4,cream)
+      +front+dim(-232,330,464,"88 mm")+dim(-278,263,526,"100 mm",-90)
+      +glint(295,-253,1.65,orange)+glint(327,-192,.72,iris)
+      +label(0,411,"D U S K    /    P O R T A B L E    0 2",24,night);
+    return move(cx,cy,Math.min((width-24)/795,(height-24)/1060),d);
   }
-  const scale=Math.min((width-16)/(id===0?830:id<3?565:516),(height-14)/(id<3?604:393));
-  return move(cx,cy,0,scale,d);
+  if(id===1){
+    d=solid("M-244-151H67L90-32 238 95 168 158H-250Z",iris)
+     +solid("M-252-117L93-73 86-8-259-52Z",night)
+     +rect(-224,-118,63,89,8,cream)+rect(-211,-104,37,60,4,night)
+     +path("M-208 72L26 122",cream,4,'stroke-dasharray="9 7"')
+     +move(-34,22,.45,front,8)
+     +path("M36-52l88-58h128",night,3)+disk(36,-52,6,cream)
+     +label(201,-123,"오른쪽 R",22)+label(214,-76,"Right hip",22);
+  }else if(id===2){
+    d=move(-90,0,.54,chassis+clip+screw(-178,189)+screw(178,189))
+      +path("M-90 3L93-67h160",night,3)+disk(-90,3,6,mint)
+      +label(172,-80,"벨트 클립")+label(172,-33,"Belt clip")
+      +dim(67,93,127,"44 mm");
+  }else if(id===3){
+    d=move(-203,-15,.36,chassis,-7)+move(-106,-15,.34,trace)
+      +move(30,-3,.45,deck,-7)+move(131,-15,.36,trace)
+      +move(234,-15,.46,clip,-7)+label(0,123,"본체   /   창   /   클립",21)+label(0,149,"Case   /   Window   /   Clip",18);
+  }else if(id===4){
+    d=rect(-77,-128,120,263,21,orange)+rect(-88,-101,23,149,9,night)
+     +rect(-57,-160,69,32,9,cream)+rect(39,-99,38,36,9,night)
+     +solid("M60-92H92V61Q92 112 48 102V80Q61 84 61 58Z",iris)
+     +rect(-45,-84,57,65,12,sun)
+     +Array.from({length:4},(_,k)=>path(`M-35 ${-71+12*k}h36`,night,3)).join("")
+     +dim(164,135,263,"100 mm",-90)
+     +dim(-77,194,120,"24 mm")+label(-189,-36,"고무",23)+label(-189,-5,"Rubber",21)+path("M-128-22h40",night,3);
+    d=move(0,-21,.86,d);
+  }else if(id===5){
+    d=rect(-128,-126,106,252,17,orange)
+     +rect(-18,-97,30,183,10,"#ebeffb",3)
+     +move(-5,-87,1,rect(-16,-7,32,187,12,iris),-38)
+     +ring(-5,-87,19,cream)
+     +path("M-5 141A228 228 0 0 0 135 92",blue,4,'stroke-dasharray="9 6"')
+     +fillPath("M135 92l-20 2 13 15Z",blue)+label(180,94,"38°",30,blue)
+     +path("M15-87H232",night,2)+label(156,-102,"회전축 / Pivot");
+  }else{
+    for(const [j,[color,k,e]] of [[orange,"무광","Matte ABS"],[iris,"반투명","Tinted lens"],[cream,"도장","Enamel"]].entries()){
+      const x=(j-1)*192;
+      let patch=ring(0,-39,82,color,5);
+      if(j===0)for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){
+        if(a*a+b*b<13)patch+=disk(a*18,b*18-39,2.6,shade);
+      }
+      if(j===1)patch+=fillPath("M-76-36L4-115Q26-114 37-106L-66-2Q-75-20-76-36M-52 17L55-91 64-81-43 26Z","#c1ceff");
+      if(j===2)patch+=glint(0,-39,2.7,night)+glint(37,-81,.65,orange);
+      d+=move(x,0,1,patch+label(0,88,k,25)+label(0,121,e,23));
+    }
+  }
+  return move(cx,cy,Math.min((width-18)/610,(height-14)/340),d);
 }
 
 const drafts=sheets.map(blank);
@@ -457,7 +595,7 @@ const state=()=>example?demo:drafts[current];
 const pageNo=()=>example?7:current;
 const cell=()=>panels(current)[active];
 const basename=()=>sheets[pageNo()].file+(example?"-example":current===8&&state().side?"_"+state().side:"");
-const projectFormat="avatar-studio/sheets/1";
+const projectFormat="avatar-studio/sheets/2";
 let dirty=false,loading=0;
 function changed(){
   dirty=true;
@@ -481,7 +619,7 @@ $("saveProject").onclick=()=>{
   try{
     const sheetsByName=Object.fromEntries(sheets.map((sheet,i)=>[sheet.file,drafts[i]]));
     const contents=JSON.stringify({format:projectFormat,current:sheets[current].file,sheets:sheetsByName});
-    download(new Blob([contents],{type:"application/json"}),"Avatar-Studio-Project.json");
+    download(new Blob([contents],{type:"application/json"}),"Avatar-Studio-Project-V2.json");
     dirty=false;
   }catch{
     status("작업을 저장하지 못했습니다. 필요한 장을 PNG로 저장하세요. · Could not save the project. Export the sheets as PNGs.",true);
@@ -494,6 +632,7 @@ $("openProject").onclick=()=>{
 // Rebuild trusted fields and decode all images before replacing any open sheets.
 async function readProject(file){
   const doc=JSON.parse(await file.text());
+  if(doc?.format==="avatar-studio/sheets/1")throw Error("V1");
   const check=value=>{if(!value)throw Error("Invalid project");};
   const textField=(v,id)=>{
     check(typeof v==="string" && v.length<=$(id).maxLength && !/[\u0000-\u001f]/.test(v));
@@ -546,8 +685,8 @@ $("project").onchange=async e=>{
     drafts.splice(0,drafts.length,...next);
     dirty=false;target=null;turn(focus);
     status("작업을 열었습니다. · Project opened.");
-  }catch{
-    status("유효한 작업 파일이 아닙니다. 현재 작업은 그대로입니다. · Invalid project. Your current work is unchanged.",true);
+  }catch(err){
+    status(err?.message==="V1"?"V1 작업은 기존 V1 편집기에서 열어 주세요. · Open this project in the V1 editor.":"유효한 작업 파일이 아닙니다. 현재 작업은 그대로입니다. · Invalid project. Your current work is unchanged.",true);
   }finally{
     document.querySelector("main").inert=false;
     $("saveProject").disabled=$("openProject").disabled=$("sample").disabled=false;

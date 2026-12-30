@@ -1,0 +1,40 @@
+Avatar Studio 원화 시트 이용약관 1.0
+Avatar Studio Template License 1.0
+
+© 2026 ListenJae
+https://github.com/ListenJae/codex-avatar-studio
+https://github.com/ListenJae/codex-avatar-studio/blob/main/skills/avatar-studio/LICENSES/Avatar-Studio-Template-1.0.txt
+
+한국어
+
+1. 적용 범위
+이 약관은 ListenJae가 권리를 보유하고 이 약관을 표시한 Avatar Studio V2 원화 시트 10종의 새 디자인, 도안, 예시 그림과 그 미리보기에 적용됩니다. 편집기 안의 양식과 PSD, SVG, PNG, PDF, 인쇄물 등 모든 형태를 포함합니다. V1 자료에 이미 부여된 CC BY 4.0 권리, 편집기 코드의 MIT 라이선스 및 스킬의 GPL 라이선스에는 영향을 주지 않습니다.
+
+2. 허용하는 이용
+아래 조건에 따라 개인과 기업은 전 세계에서 비용 없이 비독점적으로 양식을 복제, 수정, 인쇄하고 개인 또는 상업 프로젝트에 사용할 수 있습니다. 유료 원화 의뢰, 고객별로 작성한 시트의 납품(편집 가능한 작업 파일 포함), 방송, 수익화, 완성된 캐릭터와 3D 모델의 판매가 가능합니다. 고객도 이 약관에 따라 납품받은 시트를 사용할 수 있습니다.
+
+3. 무료 공유와 출처
+원본 및 수정 양식과 예시 그림은 무료로 공유할 수 있습니다. 양식이나 예시가 포함된 자료를 공유하거나 납품할 때는 제작자 ListenJae, 프로젝트 주소, 이 약관의 이름과 전문 또는 링크를 알아볼 수 있게 남기고, 수정한 경우 그 사실을 표시하세요. 파일 안이나 함께 전달하는 설명에 적어도 됩니다. 양식과 예시가 들어 있지 않은 별도 원화, 모델, 영상 등에는 이 약관에 따른 출처 표시가 필요 없습니다.
+
+4. 양식 자체의 판매 금지
+원본 또는 수정 양식이나 예시 그림 자체를 판매, 대여하거나 대가를 받고 배포 또는 제공할 수 없습니다. 유료 자료 묶음, 구독 전용 다운로드, 유료 편집기나 서비스에 재사용 가능한 양식을 포함하여 제공하는 경우도 포함합니다. 이름, 색, 형식 등을 바꾸거나 일부 내용을 채워도 재사용 가능한 양식을 상품으로 제공하면 같은 제한이 적용됩니다. 제2항의 맞춤 제작비와 납품은 허용됩니다. 구매자나 구독자에게만 제공하는 양식을 무료 부록으로 표시해도 이 제한이 적용됩니다.
+
+5. 권리와 책임
+사용자가 추가한 원화와 캐릭터의 권리는 해당 권리자에게 있습니다. 제3자 권리나 법률상 허용된 이용은 이 약관으로 변경되지 않습니다. 허락하지 않은 권리는 각 권리자에게 있습니다. 조건을 위반한 이용에는 이 허락이 적용되지 않습니다. 자료는 관련 법이 허용하는 범위에서 보증 없이 현 상태로 제공됩니다.
+
+English
+
+1. Scope
+These terms cover the new designs, graphics, example artwork and previews of the ten Avatar Studio V2 character sheets marked with this license, to the extent ListenJae holds the rights. They apply in all formats, including templates embedded in the editor, PSD, SVG, PNG, PDF and print. They do not change existing CC BY 4.0 rights in V1 materials, the MIT License for editor code or the GPL for the skill.
+
+2. Permitted use
+Subject to these terms, individuals and organizations receive a worldwide, royalty-free, nonexclusive license to copy, modify, print and use the templates for personal and commercial projects. You may take paid commissions, deliver custom sheets to clients (including editable project files), stream, monetize content and sell finished characters and 3D models. Clients may use delivered sheets under these terms.
+
+3. Free sharing and credit
+You may share original or modified templates and example artwork free of charge. When sharing or delivering materials containing a template or example, credit ListenJae, include the project URL and the license name with its text or link, and indicate any changes. You may do this in the file or an accompanying description. No credit under this license is needed for separate artwork, models, videos or other outputs that contain neither the template nor the example.
+
+4. No sale of templates themselves
+You may not sell, rent, distribute or provide access to the original or modified templates or example artwork themselves for payment. This includes supplying reusable templates in paid bundles, subscriber-only downloads, paid editors or paid services. Changing the name, colors or format, or filling in part of a sheet, does not permit selling it as a reusable template. Custom work and delivery under section 2 remain permitted. This restriction also applies to a template offered as a free bonus available only to buyers or subscribers.
+
+5. Rights and responsibility
+Rights in artwork and characters added by users remain with their respective holders. These terms do not alter third-party rights or uses permitted by law. All rights not granted remain with the respective holders. Uses that breach these conditions are outside this permission. The materials are provided as is, without warranties to the extent permitted by law.

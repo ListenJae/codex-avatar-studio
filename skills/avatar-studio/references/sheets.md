@@ -2,9 +2,9 @@
 
 [English](sheets.en.md) · [한국어 작업 순서](../SKILL.md)
 
-[한영 양식 ZIP](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.zip) · [인쇄용 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.pdf) · [설치본의 시트 편집기](../assets/sheets.html)
+[한영 V2 양식 ZIP](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.zip) · [인쇄용 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets-V2.pdf) · [설치본의 시트 편집기](../assets/sheets.html)
 
-ZIP을 풀고 `sheets.html`을 열면 가상의 장식 예시와 빈 양식 10종을 볼 수 있다. 그림을 넣어 한 장씩 PNG로 보관하거나, 그림 앱에서 PSD의 원화 레이어에 그린다. 손을 따로 그리면 `09_hands_L.png`와 `09_hands_R.png`로 저장한다. 제출할 폴더에는 완성한 원화만 모은다. 이어 그리려면 **작업 저장**으로 JSON 파일을 보관하고 **작업 열기**로 다시 읽는다. 브라우저에서 저장한 SVG와 작업 파일에는 보이지 않는 원본 영역도 포함된다.
+ZIP을 풀고 `sheets.html`을 열면 카세트 플레이어 예시와 V2 빈 양식 10종을 볼 수 있다. 그림을 넣어 한 장씩 PNG로 보관하거나, 그림 앱에서 PSD의 원화 레이어에 그린다. 손을 따로 그리면 `09_hands_L.png`와 `09_hands_R.png`로 저장한다. 제출할 폴더에는 완성한 원화만 모은다. 이어 그리려면 **작업 저장**으로 JSON 파일을 보관하고 **작업 열기**로 다시 읽는다. 브라우저에서 저장한 SVG와 작업 파일에는 보이지 않는 원본 영역도 포함된다.
 
 파일 수를 고정하지 않는다. 얼굴만 작업한다면 얼굴 자료에서 시작할 수 있다. 전신까지 작업할 때는 같은 착장의 정면·옆·뒤와 얼굴 확대를 먼저 찾는다. 아래 표는 사용자가 새로 그리거나 보유 자료를 분류할 때 전달할 수 있는 목록이다.
 
