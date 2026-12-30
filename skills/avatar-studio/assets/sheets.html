@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>원화 시트 · Character sheets | Avatar Studio</title>
+<style>
+:root{color-scheme:light;--ink:#152d3b;--dim:#45606b;--accent:#006b60;--rule:#d5e1e3;--wash:#e8f5f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.48 Arial,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f3f6f7;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+button,select,input{background:white;border:1px solid #c2d1d6;border-radius:7px}
+button,select{cursor:pointer;min-height:40px;padding:8px 13px;font-size:14px;font-weight:600}
+button:disabled{cursor:wait;opacity:.6}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:3px solid #009885;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+p{color:var(--dim)}
+.en,small{display:block;font-size:.9em;color:var(--dim);font-weight:400;line-height:1.45}
+.wrap{width:min(1620px,96%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+nav{display:flex;gap:14px;align-items:center;justify-content:space-between;min-height:68px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 16px Arial,sans-serif;letter-spacing:.09em}
+nav aside,.projectButtons{display:flex;align-items:center;gap:9px}
+.off{margin-right:10px}
+#saveProject{color:#005c52;background:var(--wash);border-color:#badbd5}
+#saveProject:hover{border-color:var(--accent)}
+#status:not(:empty){padding:9px 12px;background:#e2f3ee;border-radius:6px;margin:0 0 15px}
+#status[data-error=true]:not(:empty){background:#ffebea}
+.off{color:var(--accent);font-size:13px}
+.off::before{content:"";display:inline-block;background:currentColor;border-radius:50%;width:8px;height:8px;margin-right:7px}
+main{padding:24px 0 40px}
+.top,.tools,.stack,.fields,.row,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top,.tools,footer{justify-content:space-between}
+h1{font-size:clamp(22px,2vw,32px);letter-spacing:-.035em}
+h1 span{font-size:.88em;font-weight:500;color:var(--dim);margin-left:8px}
+.top{margin-bottom:22px}
+.stack{gap:8px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.primary:hover{color:white;background:#00534a}
+.workspace{display:grid;grid-template-columns:238px minmax(0,1fr);gap:22px;align-items:start}
+.files,.body{min-width:0}
+.files{border-top:2px solid var(--ink)}
+.files button{width:100%;display:flex;align-items:center;gap:13px;border:none;border-radius:0;border-bottom:1px solid var(--rule);position:relative;padding:10px;text-align:left;background:transparent;line-height:1.4}
+.files button b{font:600 14px Consolas,monospace;color:var(--dim)}
+.files button[aria-current=true]{background:#d8eee9;color:#00584f;box-shadow:inset 3px 0 var(--accent)}
+.files button[aria-current=true] b{color:inherit}
+.files button small{font-size:13px}
+.files button em{margin-left:auto;font:600 12px Consolas,monospace;color:var(--accent)}
+#pick,#panelNav{display:none}
+.tools{padding-bottom:12px;align-items:flex-end}
+input[type=text]{padding:8px 10px;width:100%;min-height:37px}
+.fields label,.fields .item,.row label{font-size:13px;color:var(--dim);display:grid;gap:5px}
+.fields label:first-child{width:230px}
+.fields label:nth-child(2){width:128px}
+.fields #sideField{width:170px}
+#side{min-height:37px;padding:6px}
+.switch{font-size:14px;display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:7px 0}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.paper{position:relative;background:#fff;box-shadow:0 3px 18px #223b4610,0 1px 2px #223b4622;aspect-ratio:2480/1754}
+#sheet,#sheet svg,.spots{display:block;width:100%;height:100%}
+.spots{position:absolute;inset:0}
+.spots button{position:absolute;display:grid;place-items:center;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#69938c;touch-action:manipulation}
+.spots button:hover,.spots button.drag,.spots button.on{box-shadow:inset 0 0 0 2px #008375;background:#00716609}
+.spots button::after{content:"+";font:400 clamp(15px,2.5vw,29px) Arial,sans-serif;position:relative;background:#f1f8f6;border-radius:100%;width:1.45em;height:1.45em;line-height:1.45em;color:#408076}
+.spots button.filled::after{display:none}
+.spots button.filled{cursor:move;touch-action:none}
+#inspector{display:flex;align-items:center;gap:15px;padding:12px 16px;background:#fff;border:1px solid var(--rule);flex-wrap:wrap;margin:12px 0}
+#inspector b{font-size:14px}
+#inspector .zoom{display:flex;align-items:center;flex-wrap:wrap;font-size:13px;gap:8px}
+#inspector input{accent-color:var(--accent);width:138px}
+#inspector .stack{margin-left:auto}
+#remove{color:#9d3546}
+#note{min-width:0}
+.row{margin-top:15px;align-items:flex-end}
+.row label{flex:1;min-width:min(260px,100%)}
+#colors{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#swatches{display:flex;gap:5px}
+#swatches input{padding:3px;border-radius:4px;width:32px;height:32px;cursor:pointer}
+#clearColors{font-size:13px;min-height:32px;padding:4px 8px}
+#colors b{font-size:13px;color:var(--dim);font-weight:400;margin-right:3px}
+#status{font-weight:600;color:#006458;font-size:14px;margin-top:9px}
+#status:empty{display:none}
+#status[data-error=true]{color:#a53b36}
+.help{font-size:14px;margin:14px 0 0}
+.help .en{font-size:14px}
+.hint{margin-top:20px;font-size:13px;color:var(--dim)}
+.hint p{margin-top:8px}
+.hint span{font:13px Consolas,monospace}
+#current{display:flex;justify-content:space-between;align-items:center;gap:10px;font:13px Consolas,monospace;color:var(--dim);margin-bottom:8px}
+footer{margin-top:22px;padding:16px 0 0;border-top:1px solid var(--rule);font-size:13px;align-items:flex-start}
+footer div{max-width:800px}
+#demoBanner{padding:10px 14px;background:#fff4dc;color:#7d5020;margin-bottom:12px;font-size:14px}
+button.example{color:var(--accent)}
+@media(max-width:1080px){
+ .workspace{grid-template-columns:1fr;gap:15px}.files,.hint{display:none}#pick{display:block;width:100%;min-width:0}
+ .body{max-width:100%}.fields{flex:1}
+ #panelNav{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+ #whichPanel{font-size:13px;padding:6px;flex:1;min-width:0}
+ #panelAction{font-size:13px;padding:6px 9px;flex:none;max-width:36%;line-height:1.2}.top{gap:14px;margin-bottom:16px}
+ .fields label:first-child{width:205px}
+}
+@media(max-width:900px){.off{display:none}nav button{font-size:13px}}
+@media(max-width:750px){
+ nav{flex-wrap:wrap}nav aside{display:contents}
+ .projectButtons{order:3;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .projectButtons button{font-size:12px;padding-inline:3px}
+ .wrap{width:94%}.brand{font-size:13px;gap:6px}nav{min-height:54px;gap:5px}.off{display:none}nav button{font-size:12px;padding:6px 9px}
+ .top h1{width:100%}.top>.stack{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+ .top>.stack button{font-size:13px;padding:7px 5px}.top>.stack button:first-child{grid-column:1/-1}
+ .fields{flex-basis:100%;gap:7px}.fields label:first-child{flex:1;min-width:110px}
+ .fields label:nth-child(2){width:99px}.tools{gap:7px}
+ #current{font-size:11px}.row label{flex-basis:100%}.row{gap:9px}
+ .paper{box-shadow:0 0 0 1px #ccd7d8}#inspector .stack{margin-left:0;gap:6px}
+ #inspector .stack button{padding:6px 9px;font-size:12px}#inspector{padding:12px 9px;gap:8px}
+ .help{font-size:13px}.help .en{font-size:13px}main{padding-top:15px}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<div class="brand"><svg width="29" height="32" viewBox="0 0 48 52" aria-hidden="true"><path fill="#006b60" d="M24 0 46 26 24 52 2 26Z"/><path fill="#fff" d="m24 6 3 16 12 4-12 4-3 16-3-16-12-4 12-4Z"/></svg>AVATAR STUDIO</div>
+<aside><span class="off">오프라인 · Offline</span><div class="projectButtons"><button id="openProject">작업 열기 · Open project</button><button id="saveProject">작업 저장 · Save project</button>
+<input type="file" id="project" accept=".json,application/json" hidden></div>
+<button id="sample" class="example">작성 예시 · Example</button></aside>
+</nav></header>
+<main class="wrap">
+<div class="top"><h1>원화 시트 <span lang="en">Character sheets</span></h1>
+<div class="stack">
+<button id="overlay">빈 투명 틀 · Blank overlay PNG</button>
+<button id="vector">SVG 저장 · Save SVG</button>
+<button id="save" class="primary">PNG 저장 · Save PNG</button>
+</div></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="workspace">
+<div>
+<select id="pick" aria-label="시트 선택 / Choose a sheet"></select>
+<div class="files" id="files" role="group" aria-label="시트 선택 / Choose a sheet"></div>
+<div class="hint"><b>시작하기 · Quick start</b>
+<p>전신은 얼굴 01과 착장 05부터 준비하세요. 필요한 시트만 골라 쓰면 됩니다.</p>
+<p lang="en">For a full avatar, start with the face (01) and outfit (05). Use the sheets you need.</p>
+<p><span>L / R</span>은 캐릭터의 왼쪽과 오른쪽입니다.</p><p lang="en">L and R refer to the character’s own sides.</p></div>
+</div>
+<div class="body">
+<div id="demoBanner" hidden>가상의 핀을 그린 예시입니다. ‘돌아가기’를 누르면 작업으로 복귀합니다. · <span lang="en">This fictional pin is an example. Select Back to return to your work.</span></div>
+<div class="tools">
+<div class="fields">
+<label>캐릭터 · Character<input id="character" type="text" maxlength="36" autocomplete="off"></label>
+<label>버전 · Version<input id="revision" type="text" maxlength="14" autocomplete="off"></label>
+<label id="sideField" hidden>손 · Hand<select id="side"><option value="">선택 · Choose</option><option value="L">L · 왼손 · Left</option><option value="R">R · 오른손 · Right</option></select></label>
+</div>
+<label class="switch"><input type="checkbox" id="guideToggle" checked>기준선 · Guides</label>
+</div>
+<div id="current"><span id="filename"></span><span>4960 × 3508 px</span></div>
+<div id="panelNav"><select id="whichPanel" aria-label="그림 칸 · Drawing panel"></select>
+<button id="panelAction">추가 · Add</button></div>
+<div class="paper" id="holder"><div id="sheet"></div><div class="spots" id="spots"></div></div>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="input" hidden>
+<div id="inspector" hidden>
+<b id="selected"></b>
+<label class="zoom">크기 · Size<input type="range" id="size" min="25" max="400" step="1"><output id="percent" for="size"></output></label>
+<div class="stack"><button id="fit">맞춤 · Fit</button><button id="replace">교체 · Replace</button><button id="remove">제거 · Remove</button></div>
+</div>
+<div class="row"><label>시트 메모 · Sheet note<input id="note" type="text" maxlength="85" autocomplete="off"></label>
+<div id="colors"><b>색상 · Palette</b><div id="swatches"></div><button id="clearColors">비우기 · Clear</button></div></div>
+<p class="help">칸을 누르거나 그림을 끌어 놓으세요. 넣은 그림은 드래그하거나 방향키로 옮길 수 있습니다. 기준선은 비율을 잡는 참고용입니다.
+<span class="en" lang="en">Select a panel or drop a PNG, JPEG or WebP onto it. Drag or use the arrow keys to move your artwork. Treat the guides as a starting point.</span></p>
+</div>
+</div>
+<footer>
+<div><b>이 기기에서만 작업합니다. 다시 편집하려면 닫기 전에 작업 저장으로 모든 장을 JSON에 보관하세요.</b>
+<span class="en" lang="en">Files stay on this device. Choose Save project before closing to keep all sheets in one JSON file. JSON and SVG include original images outside the crop.</span>
+<p>작업 파일과 SVG에는 잘린 부분을 포함한 원본 이미지가 들어갑니다.</p></div>
+<span>한국어 / English &nbsp;·&nbsp; A3</span>
+</footer>
+</main>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const sheets=[
+  {file:"01_face",ko:"얼굴",en:"Face",tip:["양쪽 눈높이와 턱끝을 맞추고, 장식이나 앞머리에 가린 부분도 한 번 더 그립니다.","Align the eyes and chin. Show the features hidden by bangs or accessories in a separate detail."],
+    rows:[
+      [68,["정면 무표정","Neutral front",1.1,"face"],["왼쪽 사선 L","Left three-quarter",1,"face"],["오른쪽 사선 R","Right three-quarter",1,"face"]],
+      [32,["가림 없는 눈매","Unobstructed eyes"],["입과 턱선","Mouth and jaw"],["비대칭 특징","Asymmetry"]]]},
+  {file:"02_head",ko:"두상",en:"Head structure",tip:["머리카락과 장식을 숨기고 귀 뿌리, 코끝, 턱의 돌출과 목의 연결을 표시합니다.","Hide the hair and accessories. Show the ear roots, nose and chin depth, and the neck connection."],
+    rows:[
+      [65,["정면","Front",1,"face"],["왼쪽 면 L","Left profile",1,"face"],["후면","Back",1,"axis"],["오른쪽 면 R","Right profile",1,"face"]],
+      [35,["귀와 부착점","Ear and attachment"],["코와 입술의 옆선","Nose and lips in profile"],["턱 밑과 목","Under the jaw and neck"]]]},
+  {file:"03_hair",ko:"헤어",en:"Hair",tip:["가르마부터 끝까지 흐름을 잇고, 위로 겹치는 다발과 색이 바뀌는 위치를 표시합니다.","Trace the flow from the part to the tips. Mark overlapping locks and color transitions."],
+    rows:[
+      [64,["정면","Front",1,"axis"],["옆면","Side",1,"axis"],["후면","Back",1,"axis"],["정수리","Top",1,"cross"]],
+      [36,["가르마와 뿌리","Part and roots"],["교차 순서","Overlap order"],["끝 모양과 색 변화","Tips and color transitions"]]]},
+  {file:"04_base",ko:"체형과 기본복",en:"Body and base outfit",tip:["간단한 기본복을 입은 A 포즈를 같은 배율로 그립니다. 어깨, 손목, 골반, 무릎을 맞춥니다.","Use a simple base outfit and the same A-pose and scale. Align the shoulders, wrists, hips and knees."],
+    rows:[[100,["정면","Front",1.24,"body"],["왼쪽 면 L","Left profile",.76,"body"],["후면","Back",1.24,"body"],["오른쪽 면 R","Right profile",.76,"body"]]]},
+  {file:"05_outfit",ko:"완성 착장",en:"Outfit turnaround",tip:["같은 착장과 배율을 유지합니다. 머리와 장식의 끝, 옷자락, 신발 굽과 바닥이 닿는 곳까지 그립니다.","Keep the outfit and scale consistent. Include the outermost accessories, hems, heels and ground contact."],
+    rows:[[100,["정면","Front",1.24,"body"],["왼쪽 면 L","Left profile",.76,"body"],["후면","Back",1.24,"body"],["오른쪽 면 R","Right profile",.76,"body"]]]},
+  {file:"06_layers",ko:"의상 분해",en:"Garment layers",tip:["안에서 밖으로 겹치는 순서를 적습니다. 봉제선, 탈착선, 인쇄와 입체 장식을 구분합니다.","Note the order from inner to outer layers. Distinguish seams, detachable edges, prints and raised details."],
+    rows:[
+      [57,["안쪽 옷 앞","Inner front",1,"axis"],["안쪽 옷 뒤","Inner back",1,"axis"],["겉옷 앞","Outer front",1,"axis"],["겉옷 뒤","Outer back",1,"axis"]],
+      [43,["안감과 단면","Lining and section"],["소매와 소맷단","Sleeve and cuff"],["여밈과 탈착부","Fasteners and joins"],["신발과 밑창","Footwear and sole"]]]},
+  {file:"07_face_parts",ko:"눈과 입 모양",en:"Eyes and mouth",tip:["같은 크기로 눈이 감기는 과정을 그리고, 모음마다 입술 사이로 보이는 치아와 혀를 표시합니다.","Keep the eye scale consistent across the blink. Show the visible teeth and tongue for each vowel."],
+    rows:[
+      [35,["왼쪽 홍채 L","Left iris",.85,"cross"],["오른쪽 홍채 R","Right iris",.85,"cross"],["눈썹과 표정","Brow shapes",1.2],["치아와 혀","Teeth and tongue",1.1]],
+      [32,["뜬 눈","Open"],["반쯤 감은 눈","Half closed"],["감은 눈","Closed"],["눈웃음","Smiling eyes"]],
+      [33,["중립","Rest"],["아","AA"],["이","IH"],["우","OU"],["에","EE"],["오","OH"]]]},
+  {file:"08_props",ko:"장식과 소품",en:"Accessories and props",tip:["부착 위치와 실제 두께를 표시합니다. 움직이는 부품은 회전축과 가동 범위를 그립니다.","Mark the attachment and thickness. Show pivot points and travel limits for moving parts."],
+    rows:[
+      [60,["착용 위치","Placement",1.16],["분리한 정면","Isolated front",1,"cross"],["측면과 두께","Side and thickness",.84]],
+      [40,["후면과 고정부","Back and fastener"],["조립 순서","Assembly order"],["가동 범위","Range of motion"],["소재 확대","Material detail"]]]},
+  {file:"09_hands",ko:"손과 제스처",en:"Hands and gestures",tip:["그린 손의 좌우를 표시합니다. 손목부터 손끝까지 같은 배율로 그리고, 엄지 뿌리와 손가락 사이를 보여 줍니다.","Mark which hand you drew. Use one scale from wrist to fingertips. Show the thumb base and finger webs."],
+    rows:[
+      [54,["손바닥","Palm",1,"wrist"],["손등","Back of hand",1,"wrist"],["엄지 쪽 옆면","Thumb side",.85,"wrist"],["내린 손과 소매","Relaxed with cuff",1.15]],
+      [46,["펼쳐 인사하기","Open wave"],["브이","V sign"],["주먹","Fist"],["집기","Pinch"],["소품 접촉","Prop contact"]]]},
+  {file:"10_motion",ko:"가동과 소재",en:"Motion and materials",tip:["중립에서 움직일 때의 방향을 화살표로 표시합니다. 재질 견본에서 요철과 그림자를 구분합니다.","Draw arrows from the rest pose. Show which surface details are raised and which are painted shadows."],
+    rows:[
+      [61,["고개 돌리기","Head turn",1,"axis"],["팔 올리기","Arm raise",1,"axis"],["겉옷을 벗은 상태","Outer layer removed",1,"axis"],["따라오는 움직임","Follow-through",1,"axis"]],
+      [39,["머릿결","Hair grain"],["금속 반사","Metal reflection"],["천과 주름","Cloth and folds"],["기타 재질","Other material"]]]}
+];
+const W=2480,H=1754,ink="#172e3e",green="#006e62",sub="#455d6b",line="#9fb0b9";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+const letter=i=>String.fromCharCode(65+i);
+const number=i=>String(i+1).padStart(2,"0");
+const blank=()=>({name:"",version:"",side:"",note:"",images:{},guides:true,colors:[]});
+function panels(i){
+  const list=[],rows=sheets[i].rows,x0=68,y0=219,gap=24,titleHeight=62;
+  const high=1194-gap*(rows.length-1);
+  let y=y0;
+  for(const [fraction,...items] of rows){
+    const wide=W-2*x0-gap*(items.length-1);
+    const weight=items.reduce((n,p)=>n+(p[2]||1),0);
+    const height=Math.round(high*fraction/100);
+    let x=x0;
+    for(const [ko,en,scale=1,guide] of items){
+      const w=Math.round(wide*scale/weight);
+      list.push({id:list.length,ko,en,guide,x,y:y+titleHeight,w,h:height-titleHeight});
+      x+=w+gap;
+    }
+    y+=height+gap;
+  }
+  return list;
+}
+function txt(x,y,str,size=24,weight=400,color=ink,more=""){
+  return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}" ${more}>${esc(str)}</text>`;
+}
+function userLine(x,y,value,limit,sz=28){
+  if(!value)return "";
+  const units=Array.from(value).reduce((v,c)=>v+(/[^\x00-\x7F]/.test(c)?1.08:/[A-ZMW@]/.test(c) ? .96 : .74),0);
+  return txt(x,y,value,Math.min(sz,Math.floor(limit/units)),600);
+}
+const path=(d,stroke,width=2,more="")=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" ${more}/>`;
+const box=(x,y,w,h,fill="none",stroke="none",sw=1,more="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${more}/>`;
+const group=(id,name,content)=>`<g id="${id}" inkscape:groupmode="layer" inkscape:label="${name}">${content}</g>`;
+function lines(p){
+  const {x,y,w,h,guide}=p;
+  if(!guide)return "";
+  let s="";
+  const axes=(vert,n,heavy=false)=>{
+    const v=heavy?green:"#83aaa8",width=heavy?2:1.5;
+    s+=path(vert?`M${x+n*w} ${y+9}v${h-18}`:`M${x+10} ${y+n*h}h${w-20}`,v,width,
+      heavy?'opacity=".68"':'stroke-dasharray="11 11" opacity=".68"');
+    if(!vert)s+=path(`M${x+2} ${y+n*h}h9 m${w-22} 0h9`,green,2);
+  };
+  if(guide!=="wrist")axes(true,.5);
+  if(guide==="body"){
+    for(const v of [.07,.2,.29,.52,.735])axes(false,v);
+    axes(false,.93,true);
+  }
+  if(guide==="face")for(const v of [.11,.52,.85])axes(false,v);
+  if(guide==="axis")axes(false,.52);
+  if(guide==="wrist")for(const v of [.08,.82])axes(false,v);
+  if(guide==="cross")axes(false,.50);
+  return s;
+}
+
+function artboard(i,v=blank(),only="all",example=false){
+  const s=sheets[i],cells=panels(i);
+  const show=id=>only==="all"||only===id||(only==="overlay"&&["guides","labels"].includes(id));
+  const shape=(id,desc,data)=>show(id)?group(id,desc,data):"";
+  const em=1020,vm=1754;
+  let a=box(68,48,12,108,green)
+    +txt(101,73,"AVATAR STUDIO",25,700,green,'letter-spacing="3"')
+    +txt(393,73,"원화 시트  /  CHARACTER SHEETS",21,600,sub)
+    +txt(98,147,s.ko,57,700)
+    +txt(110+s.ko.length*56-(s.ko.split(" ").length-1)*37,145,s.en,39,500,green)
+    +txt(em,81,"캐릭터 / Character",23,600,sub)
+    +txt(vm,81,"버전 / Version",23,600,sub)
+    +path(`M${em} 157h676M${vm} 157h298`,sub,2)
+    +txt(2397,152,number(i),78,700,ink,'text-anchor="end"')
+    +txt(2396,60,"시트  SHEET / 10",19,700,green,'text-anchor="end" letter-spacing="1"')
+    +path("M68 193H2412",ink,3);
+  if(s.file==="09_hands"){
+    a+=txt(2106,81,"손 / Hand",21,600,sub);
+    for(const [j,key] of ["L","R"].entries()){
+      a+=box(2106+j*82,121,25,25,"none",sub,2)+txt(2141+j*82,143,key,25,700);
+    }
+  }
+  let notes=userLine(em,141,v.name,673,36)+userLine(vm,141,v.version,296,34);
+  if(i===8&&v.side)notes+=path(`M${2109+(v.side==="L"?0:82)} 131l7 9 18-23`,green,5);
+  let guides="",art="",defs="";
+  for(const p of cells){
+    const {x,y,w,h,id,ko,en}=p;
+    const lw=ko.length*24-(ko.split(" ").length-1)*13;
+    const lineStart=x+66+lw;
+    a+=box(x,y-51,42,38,green)+txt(x+21,y-24,letter(id),23,700,"white",'text-anchor="middle"')
+      +txt(x+56,y-22,ko,24,700)
+      +txt(lineStart+13,y-22,en,23,500,sub)
+      +box(x,y,w,h,"none",line,1.6)
+      +path(`M${x} ${y+20}v-20h20M${x+w-20} ${y+h}h20v-20`,green,3);
+    guides+=v.guides?lines(p):"";
+    const f=v.images[id];
+    if(example||f){
+      const mask="slot-"+id;
+      defs+=`<clipPath id="${mask}">${box(x+2,y+2,w-4,h-4,"white")}</clipPath>`;
+      let content;
+      if(example)content=pin(id,x+w/2,y+h/2,w,h);
+      else{
+        const scale=Math.min((w-12)/f.width,(h-12)/f.height)*f.zoom;
+        const width=f.width*scale,height=f.height*scale;
+        content=`<image x="${x+(w-width)/2+f.dx}" y="${y+(h-height)/2+f.dy}" width="${width}" height="${height}" xlink:href="${f.src}"/>`;
+      }
+      art+=`<g clip-path="url(#${mask})" id="panel-${letter(id)}">${content}</g>`;
+    }
+  }
+  a+=txt(68,1469,"작업 메모 / Notes",24,700)
+    +path("M68 1550H1554",line,1.8)+txt(1646,1469,"색상 견본 / Palette",24,700)
+    +txt(2411,1468,"L / R   인물 기준  ·  Character’s own sides",21,500,sub,'text-anchor="end"');
+  for(let j=0;j<6;j++){
+    const x=1646+j*130;
+    a+=box(x,1490,115,60,"none",line,1.6);
+    if(v.colors[j])notes+=box(x+1,1491,113,58,v.colors[j]);
+  }
+  notes+=userLine(76,1534,v.note,1471,29);
+  a+=path("M68 1593H2412",ink,2.5)+box(68,1623,6,71,green)
+    +txt(96,1648,s.tip[0],24,600)
+    +txt(96,1686,s.tip[1],23,400,sub)
+    +txt(2410,1683,s.file+(example?"-example":i===8&&v.side?"_"+v.side:"")+".png",23,600,green,'text-anchor="end"');
+  const title=s.ko+" / "+s.en;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" role="img" aria-label="${esc(title)}" width="4960" height="3508" viewBox="0 0 ${W} ${H}" font-family="Arial, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
+<title>${esc(title)}</title><defs>${defs}</defs>
+${shape("paper","바탕 / Paper",box(0,0,W,H,"white"))}
+${shape("guides","기준선 / Guides",guides)}
+${shape("artwork","원화 / Artwork",art)}
+${shape("labels","항목 / Labels",a)}
+${shape("notes","메모 / Notes",notes)}
+</svg>`;
+}
+
+// Original diagrams for the prop exercise. The blank sheets never include these shapes.
+const demo={...blank(),name:"루 / Rue",version:"01",guides:false,colors:["#102f40","#007f73","#60c8bb","#efb35b","#f9e6b4","#f15b4b"],
+  note:"궤도 핀 · 왼쪽 깃 · 도금과 에나멜 / Orbit pin · Left lapel · Plating and enamel"};
+function pin(id,cx,cy,width,height){
+  const gold="#efb35b",light="#f9e6b4",dark="#102f40",teal="#007f73",sea="#60c8bb",red="#f15b4b";
+  const oval=(x,y,rx,ry,fill,stroke=dark,sw=5)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const solid=(d,fill,w=5)=>`<path d="${d}" fill="${fill}" stroke="${dark}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const move=(x,y,r,scale,g)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${scale})">${g}</g>`;
+  const mark=(x,y,n)=>txt(x,y,n,23,600,dark,'text-anchor="middle"');
+  const dim=(x,y,w,n)=>path(`M${x} ${y-17}v34M${x+w} ${y-17}v34M${x} ${y}h${w}`,sub,2)
+    +solid(`M${x} ${y}l13-5v10zM${x+w} ${y}l-13-5v10z`,dark,1)
+    +mark(x+w/2,y-10,n);
+  const star=solid("M0-104 19-24 80 0 18 17 0 82-17 18-80 0-17-17Z",gold)
+    +solid("M0-96 0 0-15-16Z M0 0 70 0 16 14Z M0 0 0 73-14 17Z M0 0-69 0-15-13Z",light,0)
+    +oval(0,0,11,11,red,dark,3);
+  const drop=solid("M0 0 25 43 0 77-25 43Z",gold)
+    +solid("M0 9V65L-17 43Z",light,0)+oval(0,0,10,10,light,dark,4);
+  const base=oval(0,0,145,145,gold)+oval(0,0,136,136,light,dark,2);
+  const face=oval(0,0,123,123,teal,dark,4)
+    +solid("M-104 54Q5 106 115-25C134 66 36 147-58 101Q-91 81-104 54Z","#005a58",0)
+    +path("M-108-9Q-99-91-15-109",sea,13,'stroke-linecap="round"')
+    +move(0,0,-22,1,oval(0,0,124,31,"none",light,4))
+    +oval(81,-55,16,16,red,light,4)+oval(-77,51,9,9,sea,light,3);
+  const badge=base+face+star+move(0,149,0,1,drop);
+  let d;
+  if(id===0){
+    d=solid("M-413 270-370-44-182-113-96-210H96L182-113 370-44 413 270Z","#164954")
+      +solid("M-100-177 0 159 105-177Z","#fff4d6")+solid("M-121-220H120L74-153H-75Z",dark)
+      +solid("M-100-208-235-75-141-48-185 1 49 255Z","#267777")
+      +solid("M100-208 237-73 149-50 184 0-61 260Z","#307d7c")
+      +path("M107-177 203-82 124-54 160-1-54 226M-109-176-198-85-121-55-159-1-20 149",sea,4,'stroke-dasharray="12 9"')
+      +move(105,-24,0,.43,badge)+path("M162-81 237-168h132",dark,3)
+      +txt(236,-185,"L · 왼쪽 깃",24,700)+txt(237,-135,"Left lapel",23);
+  }else if(id===1){
+    d=move(0,-55,0,1.26,badge)+dim(-183,270,366,"Ø 36 mm");
+  }else if(id===2){
+    d=box(-80,-183,40,366,gold,dark,5,'rx="12"')+box(-86,-153,18,306,teal,dark,3,'rx="6"')
+      +solid("M-30-115H70Q101-112 90-79L65 90 47 90 63-82H-30Z",light)
+      +box(-42,-130,39,65,gold,dark,4,'rx="9"')+box(-42,76,110,28,gold,dark,5,'rx="8"')
+      +oval(-13,-93,10,10,dark)+move(-61,189,0,.74,drop)
+      +path("M-84-192v-63M-40-192v-63",sub,2)+dim(-85,-238,46,"4 mm")
+      +path("M84 45h69l35-34",dark,3)+txt(175,-10,"잠금핀",23,700)+txt(175,48,"Clasp",23);
+  }else if(id===3){
+    d=move(0,-35,0,1,base+oval(0,0,113,113,gold,sub,3)
+      +box(-110,-31,47,62,teal,dark,5,'rx="9"')+box(72,-31,36,62,teal,dark,5,'rx="9"')
+      +oval(-86,0,14,14,light)+box(-85,-7,170,14,light,dark,4,'rx="6"')
+      +mark(0,76,"OS • 01")+move(0,147,0,1,drop));
+  }else if(id===4){
+    d=path("M-244-6H243",sub,3,'stroke-dasharray="9 8"')
+      +move(-165,-12,-6,.75,`<g transform="scale(.52 1)">${base}</g>`)
+      +move(0,-12,-6,.75,`<g transform="scale(.52 1)">${face}</g>`)
+      +move(163,-12,-6,.76,`<g transform="scale(.8 1)">${star}</g>`)
+      +mark(-165,152,"01")+mark(0,152,"02")+mark(163,152,"03");
+  }else if(id===5){
+    d=move(0,-306,0,1.92,base+face)+path("M-72 126A160 160 0 0 0 72 126",green,3)
+      +path("M0-20V143M-75 143 0-20 75 143",sub,2,'stroke-dasharray="10 7"')
+      +`<g opacity=".3">${move(0,-20,25,2,drop)+move(0,-20,-25,2,drop)}</g>`
+      +move(0,-20,0,2,drop)+mark(0,182,"±25°");
+  }else{
+    d=move(-103,88,0,2.22,base+face+star)
+      +path("M81 125h91v-190",dark,7)+path("M81 125h91v-190",light,3)
+      +oval(81,125,6,6,light,dark,2)+box(96,-155,150,89,"white",dark,3,'rx="8"')
+      +txt(171,-119,"에나멜",24,700,dark,'text-anchor="middle"')+txt(171,-87,"Enamel",23,500,dark,'text-anchor="middle"');
+  }
+  const scale=Math.min((width-16)/(id===0?830:id<3?565:516),(height-14)/(id<3?604:393));
+  return move(cx,cy,0,scale,d);
+}
+
+const drafts=sheets.map(blank);
+let current=4,example=false,active=null,target=null,drag=null,busy=false;
+const status=(text="",error=false)=>{$("status").textContent=text;$("status").dataset.error=String(error);};
+const state=()=>example?demo:drafts[current];
+const pageNo=()=>example?7:current;
+const cell=()=>panels(current)[active];
+const basename=()=>sheets[pageNo()].file+(example?"-example":current===8&&state().side?"_"+state().side:"");
+const projectFormat="avatar-studio/sheets/1";
+let dirty=false,loading=0;
+function changed(){
+  dirty=true;
+  status();
+  show();
+}
+window.addEventListener("beforeunload",event=>{
+  if(!dirty)return;
+  event.preventDefault();event.returnValue=true;
+});
+function download(blob,name){
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(blob);
+  link.download=name;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  status("다운로드 요청 · Download requested · "+name);
+}
+$("saveProject").onclick=()=>{
+  if(loading||busy)return;
+  try{
+    const sheetsByName=Object.fromEntries(sheets.map((sheet,i)=>[sheet.file,drafts[i]]));
+    const contents=JSON.stringify({format:projectFormat,current:sheets[current].file,sheets:sheetsByName});
+    download(new Blob([contents],{type:"application/json"}),"Avatar-Studio-Project.json");
+    dirty=false;
+  }catch{
+    status("작업을 저장하지 못했습니다. 필요한 장을 PNG로 저장하세요. · Could not save the project. Export the sheets as PNGs.",true);
+  }
+};
+$("openProject").onclick=()=>{
+  if(loading||busy)return;
+  $("project").value="";$("project").click();
+};
+// Rebuild trusted fields and decode all images before replacing any open sheets.
+async function readProject(file){
+  const doc=JSON.parse(await file.text());
+  const check=value=>{if(!value)throw Error("Invalid project");};
+  const textField=(v,id)=>{
+    check(typeof v==="string" && v.length<=$(id).maxLength && !/[\u0000-\u001f]/.test(v));
+    return v;
+  };
+  const focus=sheets.findIndex(s=>s.file===doc.current);
+  check(doc.format===projectFormat&&focus>=0&&Object.keys(doc.sheets).length===sheets.length);
+  const next=[];
+  for(const [i,s] of sheets.entries()){
+    const saved=doc.sheets[s.file],v=blank();
+    v.name=textField(saved.name,"character");
+    v.version=textField(saved.version,"revision");
+    v.note=textField(saved.note,"note");
+    if(i)check(next[0].name===v.name&&next[0].version===v.version);
+    check(typeof saved.guides==="boolean"&&(i===8?["","L","R"].includes(saved.side):saved.side===""));
+    v.side=saved.side;v.guides=saved.guides;
+    check(Array.isArray(saved.colors)&&saved.colors.length<=6);
+    for(const c of saved.colors){
+      check(c===null||typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c));
+      v.colors.push(c);
+    }
+    check(saved.images&&typeof saved.images==="object"&&!Array.isArray(saved.images));
+    const boxes=panels(i);
+    for(const [id,obj] of Object.entries(saved.images)){
+      const p=boxes.find(b=>String(b.id)===id);
+      const {src,dx,dy,zoom}=obj;
+      check(p&&[dx,dy,zoom].every(Number.isFinite)&&zoom>=.25&&zoom<=4);
+      check(typeof src==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src));
+      const image=new Image();image.src=src;await image.decode();
+      check(image.naturalWidth>0&&image.naturalHeight>0);
+      const f={src,width:image.naturalWidth,height:image.naturalHeight,dx,dy,zoom};
+      confine(f,p);v.images[id]=f;
+    }
+    next.push(v);
+  }
+  return {next,focus};
+}
+$("project").onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file||loading||busy)return;
+  busy=true;
+  document.querySelector("main").inert=true;
+  $("saveProject").disabled=$("openProject").disabled=$("sample").disabled=true;
+  status("작업을 여는 중 · Opening project…");
+  try{
+    const {next,focus}=await readProject(file);
+    if(dirty&&!confirm("저장하지 않은 작업을 바꾸시겠어요?\nReplace your unsaved changes with this project?")){
+      status();return;
+    }
+    drafts.splice(0,drafts.length,...next);
+    dirty=false;target=null;turn(focus);
+    status("작업을 열었습니다. · Project opened.");
+  }catch{
+    status("유효한 작업 파일이 아닙니다. 현재 작업은 그대로입니다. · Invalid project. Your current work is unchanged.",true);
+  }finally{
+    document.querySelector("main").inert=false;
+    $("saveProject").disabled=$("openProject").disabled=$("sample").disabled=false;
+    busy=false;
+  }
+};
+
+for(let j=0;j<6;j++){
+  const swatch=document.createElement("input");
+  swatch.type="color";swatch.setAttribute("aria-label","색상 / Color "+(j+1));
+  swatch.oninput=()=>{state().colors[j]=swatch.value;changed();};
+  swatch.onchange=swatch.oninput;
+  $("swatches").append(swatch);
+}
+function updateColors(){
+  $("colors").hidden=example;
+  for(const [j,input] of Array.from($("swatches").children).entries())input.value=state().colors[j]||"#ffffff";
+}
+$("clearColors").onclick=()=>{state().colors=[];updateColors();changed();};
+function show(){
+  $("filename").textContent=basename()+".png";
+  $("sheet").innerHTML=artboard(pageNo(),state(),"all",example);
+}
+function panelAction(){
+  $("panelAction").textContent=state().images[$("whichPanel").value]?"편집 · Edit":"추가 · Add";
+}
+$("whichPanel").onchange=panelAction;
+$("panelAction").onclick=()=>{
+  const index=Number($("whichPanel").value);
+  if(state().images[index]){active=index;highlight();$("spots").children[index].focus();}
+  else choose(index);
+};
+function highlight(){
+  const f=state().images[active];
+  $("inspector").hidden=!f;
+  for(const [i,b] of Array.from($("spots").children).entries()){
+    b.classList.toggle("on",!!f&&active===i);
+    b.classList.toggle("filled",!!state().images[i]);
+  }
+  if(f){
+    $("whichPanel").value=active;
+    const p=cell();
+    $("size").value=Math.round(f.zoom*100);
+    $("percent").value=$("size").value+"%";
+    $("selected").textContent=letter(active)+" · "+p.ko+" / "+p.en;
+  }
+  panelAction();
+  $("files").children[current].querySelector("em").textContent=Object.keys(drafts[current].images).length||"";
+}
+function confine(f,p){
+  // Keep enough image inside the clipping area to let the artist grab it again.
+  const k=Math.min((p.w-12)/f.width,(p.h-12)/f.height)*f.zoom;
+  const bound=(v,space,length)=>Math.min(Math.max(v,18-(space+length*k)/2),(space+length*k)/2-18);
+  f.dx=bound(f.dx,p.w,f.width);f.dy=bound(f.dy,p.h,f.height);
+}
+function adjust(mutator){
+  const f=state().images[active];
+  if(!f)return;
+  mutator(f);confine(f,cell());changed();highlight();
+}
+function choose(j){
+  target={page:current,index:j};
+  $("input").value="";$("input").click();
+}
+function refresh(){
+  status();active=null;drag=null;
+  const i=pageNo(),s=sheets[i],v=state();
+  $("pick").value=i;
+  for(const [n,btn] of Array.from($("files").children).entries()){
+    btn.setAttribute("aria-current",String(n===i));
+    btn.querySelector("em").textContent=Object.keys(drafts[n].images).length||"";
+  }
+  $("sample").textContent=example?"돌아가기 · Back":"작성 예시 · Example";
+  $("demoBanner").hidden=!example;
+  $("sideField").hidden=i!==8;
+  $("character").value=v.name;
+  $("revision").value=v.version;
+  $("note").value=v.note;
+  $("side").value=v.side;
+  $("guideToggle").checked=v.guides;
+  for(const key of ["character","revision","note","guideToggle","side"])$(key).disabled=example;
+  updateColors();
+  $("spots").replaceChildren();
+  $("panelNav").hidden=example;
+  $("whichPanel").replaceChildren();
+  if(!example)for(const p of panels(i)){
+    const btn=document.createElement("button");
+    btn.style.cssText=`left:${p.x/W*100}%;top:${p.y/H*100}%;width:${p.w/W*100}%;height:${p.h/H*100}%`;
+    btn.title=letter(p.id)+" · "+p.ko+" / "+p.en;
+    $("whichPanel").add(new Option(btn.title,p.id));
+    btn.setAttribute("aria-label",btn.title+" · 이미지 / Image");
+    btn.onclick=()=>{
+      if(state().images[p.id]){active=p.id;highlight();}
+      else choose(p.id);
+    };
+    btn.onkeydown=e=>{
+      const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+      if(!d||!state().images[p.id])return;
+      e.preventDefault();active=p.id;
+      adjust(f=>{const n=e.shiftKey?15:3;f.dx+=d[0]*n;f.dy+=d[1]*n;});
+    };
+    btn.onpointerdown=e=>{
+      const f=state().images[p.id];
+      if(!f||e.button!==0)return;
+      active=p.id;highlight();
+      drag={x:e.clientX,y:e.clientY,dx:f.dx,dy:f.dy,id:e.pointerId};
+      btn.setPointerCapture(e.pointerId);
+    };
+    btn.onpointermove=e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const scale=W/$("holder").getBoundingClientRect().width;
+      adjust(f=>{f.dx=drag.dx+(e.clientX-drag.x)*scale;f.dy=drag.dy+(e.clientY-drag.y)*scale;});
+    };
+    btn.onlostpointercapture=()=>{drag=null;};
+    btn.ondragover=e=>{e.preventDefault();btn.classList.add("drag");};
+    btn.ondragleave=()=>btn.classList.remove("drag");
+    btn.ondrop=e=>{
+      e.preventDefault();btn.classList.remove("drag");
+      if(e.dataTransfer.files.length===1)place(e.dataTransfer.files[0],i,p.id);
+      else status("칸마다 그림을 한 장씩 넣어 주세요. · Drop one image per panel.",true);
+    };
+    $("spots").append(btn);
+  }
+  show();highlight();
+}
+function turn(i){
+  example=false;current=i;refresh();
+}
+async function place(file,page,index){
+  if(!file)return;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    status("PNG, JPEG 또는 WebP를 선택하세요. · Choose a PNG, JPEG or WebP file.",true);return;
+  }
+  loading++;
+  try{
+    const src=await new Promise((ok,fail)=>{
+      const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(file);
+    });
+    const img=new Image();img.src=src;await img.decode();
+    if(current!==page||example){status("그림을 넣을 장을 다시 선택하세요. · Select the intended sheet and try again.",true);return;}
+    if(!img.naturalWidth||!img.naturalHeight)throw Error("No image size");
+    state().images[index]={src,width:img.naturalWidth,height:img.naturalHeight,dx:0,dy:0,zoom:1};
+    active=index;changed();highlight();
+  }catch{
+    status("그림을 열 수 없습니다. 다른 파일을 선택하세요. · Could not open the image. Choose another file.",true);
+  }finally{loading--;}
+}
+for(const [i,s] of sheets.entries()){
+  const btn=document.createElement("button");
+  btn.innerHTML=`<b>${number(i)}</b><span>${s.ko}<small lang="en">${s.en}</small></span><em></em>`;
+  btn.onclick=()=>turn(i);
+  $("files").append(btn);
+  $("pick").add(new Option(`${number(i)}  ${s.ko}  /  ${s.en}`,i));
+}
+$("pick").onchange=e=>turn(+e.target.value);
+$("sample").onclick=()=>{example=!example;refresh();};
+$("input").onchange=e=>{if(target)place(e.target.files[0],target.page,target.index);};
+$("size").oninput=e=>adjust(f=>f.zoom=+e.target.value/100);
+$("fit").onclick=()=>adjust(f=>Object.assign(f,{zoom:1,dx:0,dy:0}));
+$("replace").onclick=()=>choose(active);
+$("remove").onclick=()=>{delete state().images[active];active=null;changed();highlight();};
+for(const [id,key] of [["character","name"],["revision","version"],["note","note"],["side","side"]]){
+  $(id).oninput=e=>{
+    if(key==="name"||key==="version")for(const d of drafts)d[key]=e.target.value;
+    else state()[key]=e.target.value;
+    changed();
+  };
+}
+$("guideToggle").onchange=e=>{state().guides=e.target.checked;changed();};
+for(const action of ["dragover","drop"])window.addEventListener(action,e=>e.preventDefault());
+
+// Canvas may choose screen density. Write one pHYs chunk at 11811 px/m (300 ppi)
+// after IHDR, including its CRC, so drawing apps can place a full-size A3 overlay.
+async function printDensity(blob){
+  const bytes=await blob.arrayBuffer(),view=new DataView(bytes);
+  const density=new Uint8Array([0,0,0,9,112,72,89,115,0,0,46,35,0,0,46,35,1,120,165,63,118]);
+  const chunks=[blob.slice(0,33),density];
+  for(let pos=33;pos<view.byteLength;){
+    const end=pos+12+view.getUint32(pos);
+    if(view.getUint32(pos+4)!==0x70485973)chunks.push(blob.slice(pos,end));
+    pos=end;
+  }
+  return new Blob(chunks,{type:"image/png"});
+}
+async function png(svg,scale=2){
+  const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    const canvas=document.createElement("canvas");
+    canvas.width=W*scale;canvas.height=H*scale;
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    const result=await new Promise(ok=>canvas.toBlob(ok,"image/png"));
+    canvas.width=canvas.height=1;
+    if(!result)throw Error("Canvas export unavailable");
+    return scale===2?printDensity(result):result;
+  }finally{URL.revokeObjectURL(url);}
+}
+async function save(type){
+  if(loading||busy)return;
+  busy=true;
+  const keys=["overlay","vector","save"];
+  for(const key of keys)$(key).disabled=true;
+  try{
+    const i=pageNo(),file=type==="overlay"?sheets[i].file:basename();
+    const data=type==="overlay"?artboard(i,{...blank(),guides:state().guides},"overlay"):artboard(i,state(),"all",example);
+    status("저장 준비 중 · Preparing download…");
+    const blob=type==="vector"?new Blob([data],{type:"image/svg+xml;charset=utf-8"}):await png(data);
+    download(blob,file+(type==="vector"?".svg":type==="overlay"?"-overlay.png":".png"));
+  }catch{
+    status("저장할 수 없습니다. SVG로 다시 시도하세요. · Could not export the file. Try SVG.",true);
+  }finally{
+    for(const key of keys)$(key).disabled=false;
+    busy=false;
+  }
+}
+for(const key of ["overlay","vector","save"])$(key).onclick=()=>save(key);
+refresh();
+
+</script>
+</body>
+</html>

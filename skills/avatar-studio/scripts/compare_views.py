@@ -59,7 +59,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("before", type=Path)
     ap.add_argument("after", type=Path)
-    ap.add_argument("--labels", nargs=2, metavar=("BEFORE", "AFTER"), default=["수정 전", "수정 후"])
+    ap.add_argument("--labels", nargs=2, metavar=("BEFORE", "AFTER"), default=["수정 전 · Before", "수정 후 · After"])
     ap.add_argument("--refs", type=Path, help="Optional per-angle JSON registration")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()

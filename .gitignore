@@ -35,3 +35,9 @@ review/
 inputs/
 renders/
 exports/
+
+# Development dependencies and only the published blank sheet files
+node_modules/
+Avatar-Studio-Project*.json
+!templates/Avatar-Studio-Sheets.zip
+!templates/preview.png

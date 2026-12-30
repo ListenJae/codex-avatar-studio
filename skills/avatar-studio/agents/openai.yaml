@@ -1,4 +1,4 @@
 interface:
   display_name: "Blender Avatar Studio"
-  short_description: "시트로 Blender 아바타를 만들고 얼굴·헤어·손과 방송용 GLB를 비교 검수합니다"
-  default_prompt: "$avatar-studio 첨부한 시트로 새 아바타를 만들고 얼굴·머릿결·손의 기본형과 움직임을 확대 검수한 뒤 Blender 편집본과 방송용 GLB를 각각 확인해 줘."
+  short_description: "한영 시트와 Blender 아바타 제작 · Bilingual sheets, Blender & GLB"
+  default_prompt: "$avatar-studio 시트로 아바타를 만들고 손과 표정을 확인해 줘. / Build from my sheets and review hands and expressions in Blender and GLB."

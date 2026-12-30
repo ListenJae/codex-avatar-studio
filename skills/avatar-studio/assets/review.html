@@ -3,12 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>Avatar Studio · 시점별 비교</title>
+<title>Avatar Studio · 시점별 비교 · Compare views</title>
 <style>
 :root {color-scheme:dark; --ink:#ebedf1; --muted:#abb6c2; --accent:#a4efd9; --canvas:#a4adbd}
 * {box-sizing:border-box}
 body {margin:0 auto; padding:24px clamp(14px,3vw,52px); max-width:1740px; background:#121518; color:var(--ink); font:15px/1.5 system-ui,sans-serif}
 header,nav,.tools,label,.pair {display:flex; align-items:center; flex-wrap:wrap; gap:9px}
+body,button,h2 {overflow-wrap:anywhere}
+header>*,label,.pair {min-width:0;max-width:100%}
 header {justify-content:space-between; margin-bottom:18px}
 h1 {margin:2px 0; font-size:clamp(23px,3vw,32px); letter-spacing:-.045em}
 small {color:var(--accent); font-size:11px; font-weight:700; letter-spacing:.15em}
@@ -36,32 +38,32 @@ footer {margin:14px 0; color:var(--muted); font-size:13px}
 @media(max-width:720px){body{padding-top:15px}button{font-size:13px;padding:7px 10px}main{grid-template-columns:1fr 1fr}article:nth-child(2){grid-column:1/-1;grid-row:2}.frame{max-height:48vh}nav{gap:5px}.tools{margin-top:10px}h2{font-size:13px}}
 </style>
 <header>
-  <div><small>AVATAR STUDIO</small><h1>같은 시점에서 비교</h1></div>
+  <div><small>AVATAR STUDIO</small><h1>같은 시점에서 비교 · Compare matching views</h1></div>
   <div class="pair"><span id="before"></span> → <span id="after"></span></div>
 </header>
-<nav id="angles" aria-label="카메라 각도"></nav>
+<nav id="angles" aria-label="카메라 각도 · Camera angle"></nav>
 <div class="tools">
-  <div class="pair"><button id="ref">원화 기준</button><button id="previous">수정 전 기준</button></div>
-  <label><span id="mixTitle">수정 후</span> 비중 <input type="range" id="mix" min="0" max="100" value="50"><output for="mix" id="pct"></output></label>
-  <div class="pair"><button id="grid" aria-pressed="false">눈금</button><button id="reset">확대 초기화</button></div>
+  <div class="pair"><button id="ref">원화 · Artwork</button><button id="previous">수정 전 기준 · Use previous</button></div>
+  <label><span id="mixTitle">수정 후 · After</span> 비중 · Opacity <input type="range" id="mix" min="0" max="100" value="50"><output for="mix" id="pct"></output></label>
+  <div class="pair"><button id="grid" aria-pressed="false">눈금 · Grid</button><button id="reset">확대 초기화 · Reset zoom</button></div>
 </div>
 <main>
   <article><h2 id="base"></h2><div class="frame"><div class="stack" id="left"></div></div></article>
-  <article><h2>겹쳐 보기</h2><div class="frame"><div class="stack" id="overlay"></div></div></article>
-  <article><h2 id="candidate">수정 후</h2><div class="frame"><div class="stack" id="right"></div></div></article>
+  <article><h2>겹쳐 보기 · Overlay</h2><div class="frame"><div class="stack" id="overlay"></div></div></article>
+  <article><h2 id="candidate">수정 후 · After</h2><div class="frame"><div class="stack" id="right"></div></div></article>
 </main>
-<footer><span id="status" role="alert"></span> 그림을 누르면 같은 위치가 세 화면에서 함께 확대됩니다. 좌우 방향키로 각도를 바꿀 수 있습니다.</footer>
+<footer><span id="status" role="alert"></span> 그림을 누르면 같은 위치가 세 화면에서 함께 확대됩니다. 좌우 방향키로 각도를 바꿀 수 있습니다.<br><span lang="en">Click a point to zoom all three images together. Use the left and right arrows to change the viewing angle.</span></footer>
 <script>
 "use strict";
 const data=/*REVIEW_DATA*/null;
 const el=id=>document.getElementById(id);
-if(!data){el("status").textContent="compare_views.py로 비교 페이지를 먼저 만드세요.";}
+if(!data){el("status").textContent="compare_views.py로 비교 페이지를 먼저 만드세요. · Run compare_views.py to build a comparison first.";}
 else {
  const [w,h]=data.size, shots=data.shots;
  document.documentElement.style.setProperty("--ratio",w+" / "+h);
  const [beforeTitle,afterTitle]=data.labels;
  el("mixTitle").textContent=el("candidate").textContent=afterTitle;
- el("previous").textContent=beforeTitle+" 기준";
+ el("previous").textContent=beforeTitle;
  el("before").textContent=data.before;
  el("after").textContent=data.after;
  let active=0, useRef=true, zoomed=false;
@@ -69,14 +71,14 @@ else {
  function image(src,alt,ref){
    const img=new Image();
    img.alt=alt;
-   img.onerror=()=>{el("status").textContent="그림 경로를 확인하세요. "};
+   img.onerror=()=>{el("status").textContent="그림 경로를 확인하세요. · Check the image paths. "};
    img.onload=()=>{
      if(ref){
        img.style.width=img.naturalWidth*ref.scale*100/w+"%";
        img.style.left=ref.dx*100/w+"%";
        img.style.top=ref.dy*100/h+"%";
      } else if(img.naturalWidth!==w||img.naturalHeight!==h){
-       el("status").textContent="저장된 구도와 실제 렌더 크기가 다릅니다. ";
+       el("status").textContent="저장된 구도와 실제 렌더 크기가 다릅니다. · The rendered image size differs from the saved framing. ";
      }
    };
    img.src=src;
@@ -96,7 +98,7 @@ else {
    el("ref").disabled=!shot.ref;
    toggle(el("ref"),!!ref); toggle(el("previous"),!ref);
    Array.from(el("angles").children).forEach((button,j)=>toggle(button,j===active));
-   const title=ref?"원화":beforeTitle, path=ref?ref.src:shot.a;
+   const title=ref?"원화 · Artwork":beforeTitle, path=ref?ref.src:shot.a;
    el("base").textContent=title;
    el("left").replaceChildren(image(path,title,ref));
    el("overlay").replaceChildren(image(path,title,ref),image(shot.b,afterTitle));
@@ -111,11 +113,11 @@ else {
      part.style.transform=on?"scale(3)":"none";
    }
  }
- const detailNames={"palm":"손바닥","back":"손등","thumb oblique":"엄지 쪽 사선","thumb edge":"엄지 쪽 측면",
-                    "little edge":"새끼 쪽 측면","little oblique":"새끼 쪽 사선"};
+ const detailNames={"palm":"손바닥 · Palm","back":"손등 · Back of hand","thumb oblique":"엄지 쪽 사선 · Thumb oblique","thumb edge":"엄지 쪽 측면 · Thumb edge",
+                    "little edge":"새끼 쪽 측면 · Little finger edge","little oblique":"새끼 쪽 사선 · Little finger oblique"};
  shots.forEach((s,i)=>{
    const button=document.createElement("button");
-   button.textContent=detailNames[s.label] || s.label || (s.yaw===0?"정면":Math.abs(s.yaw)===180?"후면":(s.yaw>0?"+":"")+s.yaw+"°");
+   button.textContent=detailNames[s.label] || s.label || (s.yaw===0?"정면 · Front":Math.abs(s.yaw)===180?"후면 · Back":(s.yaw>0?"+":"")+s.yaw+"°");
    button.onclick=()=>show(i);
    el("angles").appendChild(button);
  });

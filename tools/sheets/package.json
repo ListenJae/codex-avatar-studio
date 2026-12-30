@@ -1,0 +1,15 @@
+{
+  "name": "avatar-studio-sheet-builder",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node verify.cjs"
+  },
+  "devDependencies": {
+    "ag-psd": "34.4.3",
+    "fflate": "0.8.2",
+    "pdf-lib": "1.17.1",
+    "playwright-core": "1.56.1",
+    "pngjs": "7.0.0"
+  }
+}

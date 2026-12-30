@@ -1,5 +1,11 @@
 # 시트 준비와 판독
 
+[English](sheets.en.md) · [한국어 작업 순서](../SKILL.md)
+
+[한영 양식 ZIP](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.zip) · [인쇄용 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.pdf) · [설치본의 시트 편집기](../assets/sheets.html)
+
+ZIP을 풀고 `sheets.html`을 열면 가상의 장식 예시와 빈 양식 10종을 볼 수 있다. 그림을 넣어 한 장씩 PNG로 보관하거나, 그림 앱에서 PSD의 원화 레이어에 그린다. 손을 따로 그리면 `09_hands_L.png`와 `09_hands_R.png`로 저장한다. 제출할 폴더에는 완성한 원화만 모은다. 이어 그리려면 **작업 저장**으로 JSON 파일을 보관하고 **작업 열기**로 다시 읽는다. 브라우저에서 저장한 SVG와 작업 파일에는 보이지 않는 원본 영역도 포함된다.
+
 파일 수를 고정하지 않는다. 얼굴만 작업한다면 얼굴 자료에서 시작할 수 있다. 전신까지 작업할 때는 같은 착장의 정면·옆·뒤와 얼굴 확대를 먼저 찾는다. 아래 표는 사용자가 새로 그리거나 보유 자료를 분류할 때 전달할 수 있는 목록이다.
 
 | 용도 | 예시 파일 | 넣으면 좋은 내용 | 읽어낼 기준 |
@@ -24,7 +30,7 @@
 확대 시트        오른눈         왼눈              눈 감기        눈웃음
                  중립 입        아 · 이 · 우       에 · 오        치아와 혀
 손 시트          손바닥         손등              엄지 쪽 옆     손목과 소매
-                 편하게 내린 손   손 흔들기          주먹          물건 잡기
+                 펼쳐 인사하기    브이               주먹          집기와 소품 접촉
 ```
 
 - 한 도면 안에서 위·아래 기준선과 배율을 유지한다. 헤어 끝과 실제 정수리, 발바닥과 굽 바닥을 구분한다. 캐릭터 자신의 좌우를 표시한다. 도면 바깥에 글자와 팔레트를 둔다.

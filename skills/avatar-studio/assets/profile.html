@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>시트 윤곽 비교</title>
+<title>시트 윤곽 비교 · Sheet silhouette</title>
 <style>
 *{box-sizing:border-box}
 :root{font:14px/1.55 "Malgun Gothic",system-ui,sans-serif;color:#1c2c42;background:#f1f4f8;--green:#006b62;--rule:#dce2e9;accent-color:var(--green)}
@@ -48,27 +48,40 @@ td button{background:none;font-size:13px;padding:2px;border:none;color:inherit;t
 .warn{color:#ae5022}
 @media(max-width:950px){main{grid-template-columns:minmax(0,1fr) 340px}header{padding:12px}button{padding:6px 9px}.bar{padding:10px}.legend{width:100%;justify-content:center}}
 @media(max-width:740px){main{display:flex;flex-direction:column;height:auto;padding:7px;gap:8px}header{padding:8px 12px;gap:6px}h1{font-size:16px}article{height:65dvh;min-height:425px}aside{height:530px}nav,.bar,.mix{gap:5px}.bar,.mix{padding:7px 10px}button{padding:6px 9px;font-size:13px}.tools{gap:4px}#caption{font-size:11px;left:8px;bottom:8px}}
+.note span{display:block;margin-top:5px}
+button,h1,#caption{overflow-wrap:anywhere;max-width:100%}
+.stats{max-height:150px;overflow:auto}
+.scroll{min-height:120px}
+aside{overflow:auto}
+.tools button,.mix button{padding:6px 9px;font-size:13px}
+@media(max-width:950px){th,td{padding:6px}.legend{gap:5px}.mix{padding:8px}.tools button,.mix button{font-size:12px;padding:6px 7px}}
+@media(max-width:740px){article{height:auto;min-height:0}#stage{flex:auto;height:clamp(260px,47dvh,550px)}aside{height:auto}.scroll{flex:auto;max-height:420px}header,.bar{overflow-wrap:anywhere}.legend{gap:4px 8px}}
+@media(max-width:450px){
+.mix{display:grid;grid-template-columns:auto minmax(54px,1fr) auto auto;padding:6px}
+.mix input[type=range]{min-width:0;width:100%}.mix output{min-width:35px;font-size:12px}
+.legend{grid-column:1/-1}
+.tools button{font-size:11.5px;padding:6px 5px}.bar{padding:8px 6px}}
 </style>
-<header><h1></h1><nav aria-label="시점"></nav></header>
+<header><h1></h1><nav aria-label="시점 · View"></nav></header>
 <main>
 <article>
-<div class="bar"><div id="runs"></div><div class="tools"><button id="fit">전체</button><button id="left">왼쪽 확대</button><button id="right">오른쪽 확대</button></div></div>
+<div class="bar"><div id="runs"></div><div class="tools"><button id="fit">전체 · Fit</button><button id="left">왼쪽 확대 · Left</button><button id="right">오른쪽 확대 · Right</button></div></div>
 <div id="stage">
-<svg id="canvas" aria-label="시트와 렌더의 윤곽 중첩" role="img">
+<svg id="canvas" aria-label="시트와 렌더의 윤곽 중첩 · Sheet and render overlay" role="img">
 <defs><clipPath id="clip"><rect id="crop"/></clipPath></defs>
 <g clip-path="url(#clip)"><image id="art"/><image id="render"/></g>
 <g id="markers"></g>
 </svg><div id="caption"></div>
 </div>
 <div class="mix">
-<button id="paper">시트</button><input id="fade" type="range" aria-label="렌더 불투명도" min="0" max="100" value="52"><output></output><button id="model">렌더</button>
-<div class="legend"><b style="--dot:#db365e">원화 끝점</b><b style="--dot:#00786d">렌더 끝점</b><label><input type="checkbox" id="show" checked> 표시</label></div>
+<button id="paper">시트 · Art</button><input id="fade" type="range" aria-label="렌더 불투명도 · Render opacity" min="0" max="100" value="52"><output></output><button id="model">렌더 · Render</button>
+<div class="legend"><b style="--dot:#db365e">원화 끝점 · Art edge</b><b style="--dot:#00786d">렌더 끝점 · Render edge</b><label><input type="checkbox" id="show" checked> 표시 · Show</label></div>
 </div></article>
 <aside>
-<div class="bar"><h2>윤곽 차이 중앙값 <small>· px</small></h2><select id="sort" aria-label="정렬"><option value="top">위에서 아래로</option><option value="diff">큰 차이부터</option></select></div>
+<div class="bar"><h2>윤곽 차이 중앙값 · Median error <small>· px</small></h2><select id="sort" aria-label="정렬 · Sort"><option value="top">위에서 아래로 · Top down</option><option value="diff">큰 차이부터 · Largest first</option></select></div>
 <div class="stats"></div>
-<div class="scroll"><table><thead><tr><th>단면</th><th>높이 Y</th><th>왼쪽 Δ</th><th>오른쪽 Δ</th></tr></thead><tbody></tbody></table></div>
-<p class="note">표에서 단면을 고른 뒤 한쪽을 확대하세요. Δ는 시트에서 렌더까지의 수평 거리입니다. 양수면 오른쪽, 음수면 왼쪽입니다. 중앙값은 유효한 양 끝점의 절대 차이로 계산합니다. 시트별 배율과 자세가 달라 수치를 전체 품질 점수로 쓸 수 없습니다.</p>
+<div class="scroll"><table><thead><tr><th>단면<br>Section</th><th>높이<br>Y</th><th>왼쪽<br>Left Δ</th><th>오른쪽<br>Right Δ</th></tr></thead><tbody></tbody></table></div>
+<p class="note">단면을 고르고 한쪽을 확대하세요. Δ는 원화에서 렌더까지의 가로 차이로 양수는 오른쪽입니다. 유효한 양 끝점의 절대 차이로 중앙값을 구합니다. 배율과 자세가 다르면 직접 비교할 수 없습니다.<span lang="en">Pick a row and zoom into an edge. Δ measures the horizontal shift from art to render. Positive is right. The median uses absolute errors at both valid edges. Compare only at matching scales and poses.</span></p>
 </aside>
 </main>
 <script>
@@ -79,7 +92,7 @@ const el=(tag,value)=>{const o=document.createElement(tag);o.textContent=value;r
 const attr=(o,values)=>{for(const [k,v] of Object.entries(values))o.setAttribute(k,v)};
 const btn=(label,click,on)=>{const o=el("button",label);o.onclick=click;attr(o,{"aria-pressed":on});return o};
 let view=0,run=0,index=0,side=-1;
-const issue={off_frame:"화면 밖",clipped:"경계 잘림",empty_window:"측정 구간 밖",no_surface:"표면 없음"};
+const issue={off_frame:"화면 밖 · Off frame",clipped:"경계 잘림 · Clipped",empty_window:"측정 구간 밖 · Outside window",no_surface:"표면 없음 · No surface"};
 const f=n=>(n>0?"+":"")+n.toFixed(1);
 const error=r=>r.issue?Infinity:Math.max(...r.offset.map(Math.abs));
 function place(sel,asset,[x,y,width,height]){
@@ -134,7 +147,7 @@ function display(first=false){
  $(".stats").replaceChildren(...v.runs.map((a,i)=>{
    const b=btn(a.name,()=>{run=i;display()},i===run);
    b.classList.toggle("active",i===run);
-   b.append(el("strong",a.median==null?"—":a.median.toFixed(2)),el("small",a.valid+" / "+a.rows.length+" 단면"));
+   b.append(el("strong",a.median==null?"—":a.median.toFixed(2)),el("small",a.valid+" / "+a.rows.length+" 단면 · rows"));
    return b;
  }));
  const entries=[...r.rows.entries()];
