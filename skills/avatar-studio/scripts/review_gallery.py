@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Compare several sets of calibrated PNG turnarounds in one offline report."""
 from argparse import ArgumentParser
 from base64 import b64encode

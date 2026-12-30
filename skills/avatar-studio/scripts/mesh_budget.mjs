@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 ListenJae
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 /**
  * Reduce a single triangle list without inventing vertices. Bring a ready
  * MeshoptSimplifier (meshoptimizer 0.24). All streams are tightly packed.

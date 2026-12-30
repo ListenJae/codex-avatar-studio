@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 ListenJae
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 /**
  * Local rotation offsets for a rig authored with spring_nodes.install().
  * Continuous XYZ Euler controls in radians. Advance once per displayed frame.

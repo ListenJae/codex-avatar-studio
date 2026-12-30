@@ -1,14 +1,14 @@
 # Avatar Studio for Codex
 
-캐릭터 원화에서 Blender 아바타를 만들고 방송용 GLB를 검수하는 Codex 스킬입니다. 같은 각도에서 원화와 렌더를 비교하면서 얼굴, 헤어, 손, 의상과 동작을 다듬습니다.
+**캐릭터 원화부터 3D 아바타까지.** 한영 원화 시트 10종과 오프라인 편집기를 무료로 제공합니다. 시트 편집기는 Chrome 또는 Edge에서 별도 설치 없이 열 수 있습니다. **3D 아바타 제작에는 Codex와 Avatar Studio 스킬, Blender가 필요합니다.**
 
-Build a Blender avatar from character art with Codex. Compare the model with your drawings from matching angles, refine the face, hair, hands and clothing, then check the rigged GLB in a viewer.
+**From character sheets to 3D avatars.** Get 10 free Korean–English templates and an offline sheet editor. The editor runs in Chrome or Edge with no extra installation. **Building a 3D avatar requires Codex, the Avatar Studio skill and Blender.**
 
 [**한영 원화 시트 10종 다운로드 · Download 10 bilingual templates (ZIP)**](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.zip)
 
 [인쇄용 A3 PDF · Printable A3 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.pdf) · [작성법 · Instructions](templates/README.md) · [완성 예시 · Example](templates/preview.png)
 
-[한국어로 시작하기](#ko) · [Get started in English](#en) · [도구 안내 · Guides](#guides)
+[한국어로 시작하기](#ko) · [Get started in English](#en) · [도구 안내 · Guides](#guides) · [라이선스 · Licenses](#licenses) · [소개 문구 · Share](docs/share.md)
 
 ## 원화 시트 · Character sheets
 
@@ -29,9 +29,9 @@ Extract the ZIP and open **`sheets.html`** to place images locally, or use the P
 
 ## 한국어로 시작하기
 
-### 설치와 첫 작업
+### 3D 아바타 제작 준비
 
-Codex에서 다음과 같이 요청합니다.
+Blender를 설치하고 Codex에 아래와 같이 스킬 설치를 요청하세요. 이 스킬은 같은 각도에서 원화와 렌더를 비교하며 얼굴, 헤어, 손, 의상과 동작을 다듬고 방송용 GLB를 검수합니다.
 
 ```text
 $skill-installer https://github.com/ListenJae/codex-avatar-studio/tree/main/skills/avatar-studio 에 있는 스킬을 설치해 줘.
@@ -74,7 +74,7 @@ $avatar-studio 양손을 리그 전 기본형과 힘을 빼고 내린 자세에�
 
 ### Install and make an avatar
 
-Ask Codex to install the skill.
+Install Blender, then ask Codex to install the skill. The skill compares renders with your drawings from matching angles, helps refine the face, hair, hands, clothing and motion, and checks the rigged GLB for streaming.
 
 ```text
 $skill-installer Install the skill at https://github.com/ListenJae/codex-avatar-studio/tree/main/skills/avatar-studio
@@ -110,6 +110,26 @@ For an independent build, ask Codex to work from the sheets alone and save a sea
 - Codex needs access to the project files, Blender and the rendered images. The tools have been tested with Blender 4.5 LTS and Python 3.10.
 - Basic GLB checks and landmark fitting use the Python standard library. Optional tools use Pillow for silhouettes, Three.js for real-time review, JavaScript for secondary motion and meshoptimizer for reduction. Using the sheet templates requires no developer packages.
 - The repository includes blank sheets and a fictional prop example. Keep private artwork and project outputs outside the repository. Check likeness on your own character and test compatibility in your streaming app.
+
+<a id="licenses"></a>
+
+## 라이선스 · Licenses
+
+© 2026 ListenJae
+
+| 적용 대상 · Scope | 라이선스 · License |
+| --- | --- |
+| 스킬, Blender 스크립트, 개발 도구, 테스트 및 아래에 별도로 표시되지 않은 저장소 파일 · Skill, Blender scripts, developer tools, tests and other repository files unless listed below | [GPL-3.0-or-later](LICENSE) |
+| 독립형 [시트 편집기](skills/avatar-studio/assets/sheets.html)의 코드 · Standalone sheet editor code | [MIT](skills/avatar-studio/LICENSES/MIT.txt) |
+| 원화 시트 디자인 10종, 예시 그림, 미리보기, [양식 안내서](templates/README.md) 및 편집기·PDF·ZIP에 포함된 해당 자료 · Ten template designs, example artwork, preview and sheet guide, including their copies in the editor, PDF and ZIP | [CC BY 4.0](skills/avatar-studio/LICENSES/CC-BY-4.0.txt) |
+
+**원화가와 모델러**는 유료 의뢰에도 양식을 사용할 수 있습니다. 양식이나 예시를 공유할 때는 출처와 [CC BY 4.0 링크](https://creativecommons.org/licenses/by/4.0/)를 표시하고 수정한 경우 변경 사실을 밝혀 주세요. [출처 표기 예시](templates/README.md#ko)를 참고하세요.
+
+**Artists and modelers** can use the templates for paid commissions. When sharing a template or example, credit the creator, link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and indicate any changes. See the [sample credit](templates/README.md#en).
+
+**직접 만든 원화와 3D 모델**에는 도구를 사용했다는 이유만으로 위 라이선스가 적용되지 않습니다. 사용 권한을 보유한 작품은 방송, 수익화, 커미션, 모델 판매에 쓸 수 있습니다. 제3자 소재와 계약 조건은 별도로 확인하세요.
+
+**Your original art and 3D models** do not inherit these licenses simply because you used the tools. You can stream, monetize, take commissions and sell models when you hold the necessary rights. Check third-party asset licenses and your agreements.
 
 <a id="guides"></a>
 

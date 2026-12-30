@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Share expression rules between relative shape keys and an application.
 
 All weights are normalized sliders. No driver namespace or load hooks.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Tailored front, lining and seam from one ordered cut. Blender 4.5+."""
 from collections import Counter
 from math import isfinite

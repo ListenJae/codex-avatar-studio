@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Optional character-specific, normal-driven colour ramps and inverted ink hulls.
 
 For Blender edits. Use separate viewer-compatible materials on the GLB copy.

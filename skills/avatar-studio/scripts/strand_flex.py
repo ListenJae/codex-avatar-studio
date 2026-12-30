@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Bend individual open Blender Hair Curves from a bounded angular response.
 
 The modifier rotates each control-polygon segment, then accumulates changes

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Shape a measured lid margin and its surrounding loops without changing topology.
 
 Local X runs horizontally, -Y is towards the camera, Z is up. The optional

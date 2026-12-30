@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>원화 시트 · Character sheets | Avatar Studio</title>
+<!-- Editor code: MIT. Sheet designs and example artwork: CC-BY-4.0.
+     See the license notices in the footer of this standalone file. -->
 <style>
 :root{color-scheme:light;--ink:#152d3b;--dim:#45606b;--accent:#006b60;--rule:#d5e1e3;--wash:#e8f5f1}
 *{box-sizing:border-box}
@@ -92,6 +94,10 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 #current{display:flex;justify-content:space-between;align-items:center;gap:10px;font:13px Consolas,monospace;color:var(--dim);margin-bottom:8px}
 footer{margin-top:22px;padding:16px 0 0;border-top:1px solid var(--rule);font-size:13px;align-items:flex-start}
 footer div{max-width:800px}
+footer details{width:100%;overflow-wrap:anywhere}
+footer summary,footer a{color:var(--accent);cursor:pointer}
+footer summary{font-weight:600}
+footer pre{white-space:pre-wrap;font-size:12px;line-height:1.5}
 #demoBanner{padding:10px 14px;background:#fff4dc;color:#7d5020;margin-bottom:12px;font-size:14px}
 button.example{color:var(--accent)}
 @media(max-width:1080px){
@@ -174,6 +180,33 @@ button.example{color:var(--accent)}
 <span class="en" lang="en">Files stay on this device. Choose Save project before closing to keep all sheets in one JSON file. JSON and SVG include original images outside the crop.</span>
 <p>작업 파일과 SVG에는 잘린 부분을 포함한 원본 이미지가 들어갑니다.</p></div>
 <span>한국어 / English &nbsp;·&nbsp; A3</span>
+<details id="licenses">
+<summary>사용 조건 · Licenses</summary>
+<p>시트 편집기는 Chrome 또는 Edge에서 별도 설치 없이 오프라인으로 작동합니다. 3D 아바타 제작에는 Codex와 Avatar Studio 스킬, Blender가 필요합니다.
+<span lang="en" class="en">The sheet editor runs offline in Chrome or Edge with no extra installation. To build a 3D avatar, you need Codex, the Avatar Studio skill and Blender.</span></p>
+<p>양식과 예시를 상업적으로 사용할 수 있습니다. 공유할 때는 아래 출처와 라이선스 링크를 함께 표시하고 수정한 내용이 있으면 밝혀 주세요. 직접 추가한 그림에는 이 라이선스가 적용되지 않습니다.
+<span lang="en" class="en">You can use the templates and example commercially. When sharing them, include the credit and license link below and indicate any changes. This license does not cover your own artwork.</span></p>
+<p><a href="https://github.com/ListenJae/codex-avatar-studio">Avatar Studio Character Sheets</a> © 2026 ListenJae · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<b>편집기 코드 · Editor code</b>
+<pre lang="en">MIT License
+
+Copyright (c) 2026 ListenJae
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+</details>
 </footer>
 </main>
 <script>
@@ -336,7 +369,8 @@ function artboard(i,v=blank(),only="all",example=false){
   a+=path("M68 1593H2412",ink,2.5)+box(68,1623,6,71,green)
     +txt(96,1648,s.tip[0],24,600)
     +txt(96,1686,s.tip[1],23,400,sub)
-    +txt(2410,1683,s.file+(example?"-example":i===8&&v.side?"_"+v.side:"")+".png",23,600,green,'text-anchor="end"');
+    +txt(2410,1648,(example?"양식과 예시 / Template and example":"양식 / Template")+" © 2026 ListenJae  ·  CC BY 4.0  ·  creativecommons.org/licenses/by/4.0/",20,400,sub,'text-anchor="end"')
+    +txt(2410,1686,"github.com/ListenJae/codex-avatar-studio   /   "+s.file+(example?"-example":i===8&&v.side?"_"+v.side:"")+".png",21,600,green,'text-anchor="end"');
   const title=s.ko+" / "+s.en;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" role="img" aria-label="${esc(title)}" width="4960" height="3508" viewBox="0 0 ${W} ${H}" font-family="Arial, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
 <title>${esc(title)}</title><defs>${defs}</defs>

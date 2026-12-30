@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Composite two verified, contiguous PNG takes at the same pixels per unit and frame rate."""
 import argparse
 from pathlib import Path

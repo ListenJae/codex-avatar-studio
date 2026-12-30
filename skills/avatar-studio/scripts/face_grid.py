@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Build connected horizontal face rings with independent lid and lip margins.
 
 Columns start at the back seam, proceeding past -X, front, +X and back.

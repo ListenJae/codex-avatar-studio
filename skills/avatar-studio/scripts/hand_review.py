@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Isolate and render one hand in wrist coordinates, before or after rigging.
 
 Usage and landmark conventions are documented in references/hands.md.

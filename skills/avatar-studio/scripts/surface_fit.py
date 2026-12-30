@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Compare two poses in calibrated world coordinates in a Blender QA session."""
 from pathlib import Path
 import re

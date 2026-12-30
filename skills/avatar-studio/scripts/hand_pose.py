@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Transfer measured digit directions to a rolled FK chain and author native Blender presets.
 
 The palm frame is the same one used by hand_cage. The drawing supplies the

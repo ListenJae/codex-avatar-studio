@@ -1,5 +1,6 @@
 ---
 name: avatar-studio
+license: GPL-3.0-or-later (editor code MIT, sheet designs and example CC-BY-4.0)
 description: "캐릭터 시트로 Blender 버튜버 아바타를 새로 만들거나 기존 작품을 다듬고, 얼굴·헤어·손·의상·리그를 실제 렌더로 비교하며 수정한다. 편집용 .blend와 방송용 GLB 제작, 품질 비교, 다각도 검수, 관통과 특정 부위 재작업에 사용한다. 한영 원화 시트 양식과 작성 예시를 제공한다. Use for bilingual character sheet templates, reference-guided Blender avatar modeling, visual iteration, hand and face review, and rigged GLB handoff."
 ---
 
@@ -10,6 +11,10 @@ description: "캐릭터 시트로 Blender 버튜버 아바타를 새로 만들�
 ## 원화 시트 다운로드 · Download character sheets
 
 [PSD · PNG · SVG · HTML · PDF (ZIP)](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.zip) · [A3 PDF](https://raw.githubusercontent.com/ListenJae/codex-avatar-studio/main/templates/Avatar-Studio-Sheets.pdf) · [오프라인 편집기 · Offline editor](assets/sheets.html)
+
+시트 편집기는 Chrome 또는 Edge에서 별도 설치 없이 오프라인으로 쓸 수 있다. 3D 아바타 제작에는 Codex와 이 스킬, Blender가 필요하다.
+
+The sheet editor runs offline in Chrome or Edge with no extra installation. Building a 3D avatar requires Codex, this skill and Blender.
 
 양식만 요청하면 ZIP과 PDF 링크, 설치된 `assets/sheets.html` 파일의 위치를 안내한다. 필요한 경우 독립 실행되는 HTML을 작업 폴더에 복사한다. 얼굴 01과 완성 착장 05부터 시작하고 손이 중요하면 09를 추가하도록 제안한다. 빈 양식과 작성 예시는 제작용 원화에서 제외한다. 편집기 작업 파일(JSON)은 보관용이며 완성한 장은 PNG로 전달하도록 안내한다. 이미 있는 그림은 그대로 쓸 수 있다.
 
@@ -58,3 +63,11 @@ Reply in the user's language. For a template request, share the ZIP, printable P
 ## 전달
 
 요청한 편집본·방송용 파일, 조작법, 실제 비교 그림과 미해결 항목을 제공한다. 스크립트 실행, 메시 검사, 스킨·모프 이름만으로 시각적 동등성을 선언하지 않는다. 부위 예제, 캐릭터 통합 검수, 실제 앱 시험은 확인한 범위대로 구분한다. 사용자가 최종 시험을 따로 진행하면 카메라·마이크·송출을 켜지 않는다. 원화와 모델은 요청된 범위 안에서만 다룬다.
+
+## 라이선스 · Licenses
+
+© 2026 ListenJae · [Avatar Studio](https://github.com/ListenJae/codex-avatar-studio)
+
+- 스킬과 스크립트 기본 라이선스 · Default for the skill and scripts — [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt)
+- `assets/sheets.html` 편집기 코드 · Editor code — [MIT](LICENSES/MIT.txt)
+- 원화 시트 디자인과 예시 그림 · Sheet designs and example artwork — [CC BY 4.0](LICENSES/CC-BY-4.0.txt)

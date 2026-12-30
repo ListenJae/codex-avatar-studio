@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 ListenJae
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 "use strict";
 const { unzipSync } = require("fflate");
 const { readPsd } = require("ag-psd");
@@ -209,7 +212,10 @@ async function editAndExport(page) {
 async function verify() {
   const archive = unzipSync(readFileSync(join(out,kit+".zip")));
   const get = file => archive[`${kit}/${file}`];
-  assert.equal(Object.keys(archive).filter(k => !k.endsWith('/')).length, 35);
+  assert.equal(Object.keys(archive).filter(k => !k.endsWith('/')).length, 37);
+  for (const name of ["MIT.txt", "CC-BY-4.0.txt"]) {
+    assert.ok(get("LICENSES/" + name)?.length, "Missing " + name);
+  }
   equalBytes(get("sheets.html"), readFileSync(editor), "Editor is out of date");
   equalBytes(get("START.md"), readFileSync(join(out,"README.md")), "Instructions differ");
   equalBytes(get("example/08_props-example.png"), readFileSync(join(out,"preview.png")), "Example differs");
@@ -217,6 +223,8 @@ async function verify() {
   equalBytes(get(kit+".pdf"), pdfBytes, "Printable file differs");
   const pdf = await PDFDocument.load(pdfBytes);
   assert.equal(pdf.getPageCount(),10);
+  assert.equal(pdf.getAuthor(),"ListenJae");
+  assert.ok(pdf.getSubject().includes("https://creativecommons.org/licenses/by/4.0/"));
   for(const p of pdf.getPages()) {
     assert.ok(Math.abs(p.getWidth()*25.4/72-420)<.1 && Math.abs(p.getHeight()*25.4/72-297)<.1);
   }
@@ -227,6 +235,9 @@ async function verify() {
     page.on("request",req => {if(/^https?:/.test(req.url())) errors.push("Network request");});
     page.on("pageerror",error => errors.push(error.message));
     await page.goto(pathToFileURL(editor).href);
+    await page.locator("#licenses summary").click();
+    assert.equal(await page.locator("#licenses pre").textContent(),
+      Buffer.from(get("LICENSES/MIT.txt")).toString("utf8").trim());
     const sheets = await checkBrowser(page);
     equalBytes(get("example/08_props-example.svg"), Buffer.from(await page.evaluate(() =>
       artboard(7,demo,"all",true))), "Stale example");

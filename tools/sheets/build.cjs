@@ -1,6 +1,9 @@
+// SPDX-FileCopyrightText: 2026 ListenJae
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 "use strict";
 
-// Only the public sheet editor and the bilingual instructions enter the kit.
+// Only the public editor, guide, sheet assets and their notices enter the kit.
 const { chromium } = require("playwright-core");
 const { PDFDocument, PDFName } = require("pdf-lib");
 const { writePsdBuffer } = require("ag-psd");
@@ -13,7 +16,8 @@ const assert = require("node:assert/strict");
 
 const root = resolve(__dirname, "../..");
 const out = join(root, "templates");
-const editor = join(root, "skills/avatar-studio/assets/sheets.html");
+const skill = join(root, "skills/avatar-studio");
+const editor = join(skill, "assets/sheets.html");
 const kit = "Avatar-Studio-Sheets";
 const width = 4960, height = 3508;
 const resolutionInfo = {
@@ -100,7 +104,8 @@ async function printSheets(page, pages) {
     sheet.scale(w / sheet.getWidth(), h / sheet.getHeight());
   }
   pdf.setTitle("원화 시트 / Character sheets");
-  pdf.setAuthor("Avatar Studio");
+  pdf.setAuthor("ListenJae");
+  pdf.setSubject("Avatar Studio Character Sheets © 2026 ListenJae | https://github.com/ListenJae/codex-avatar-studio | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/");
   pdf.setProducer("Avatar Studio");
   pdf.setCreator("Avatar Studio");
   // Keep build-machine timestamps out of the public bundle.
@@ -118,6 +123,9 @@ async function build() {
     page.on("request", req => { if (/^https?:/.test(req.url())) errors.push("Unexpected network request"); });
     await page.goto(pathToFileURL(editor).href);
     const files = { "sheets.html": readFileSync(editor), "START.md": readFileSync(join(out, "README.md")) };
+    for (const name of ["MIT.txt", "CC-BY-4.0.txt"]) {
+      files["LICENSES/" + name] = readFileSync(join(skill, "LICENSES", name));
+    }
     const count = await page.evaluate(() => sheets.length);
     assert.equal(count, 10);
     const pages = [];

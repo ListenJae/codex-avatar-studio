@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Build an editable five-digit hand in Blender from measured joint landmarks.
 
 Inputs are in the local frame described in references/hands.md. No template

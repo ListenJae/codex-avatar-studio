@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Fit hand-marked orthographic landmarks. Compare selected silhouette edges with transparent renders.
 
 All inputs are authored for the current subject. A rank-deficient view never

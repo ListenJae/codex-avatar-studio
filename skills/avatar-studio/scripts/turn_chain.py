@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """A live, native-constraint FK turn control. No frame handlers or external drivers."""
 import math
 

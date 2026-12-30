@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 ListenJae
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 /** Compile the JSON spec of ShapeMix. Apply once to fresh inputs for each frame.
  * The return value for a frame is a weight function; its optional second
  * argument fades only the receiving region, e.g. the mouth under speech.

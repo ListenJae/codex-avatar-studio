@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Sample an evaluated pose path, locate contacts and verify return to the loaded pose.
 
 Run only in a disposable Blender process. A case is an absolute target. Omitted

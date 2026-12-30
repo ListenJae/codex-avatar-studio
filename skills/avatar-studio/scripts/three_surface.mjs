@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 ListenJae
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 function span(total, first, count) {
   if (!Number.isSafeInteger(total) || !Number.isSafeInteger(first) ||
       !Number.isSafeInteger(count) || first<0 || count<1 || first+count>total)

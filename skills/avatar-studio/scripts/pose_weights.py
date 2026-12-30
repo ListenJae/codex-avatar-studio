@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Fit a fixed, small palette of linear skin weights to evaluated deformations.
 
 Inputs are already aligned and matched by vertex. Use a different set of poses

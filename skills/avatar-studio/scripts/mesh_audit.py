@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Inspect evaluated Blender mesh contacts in world space. No geometry changes."""
 from collections import Counter
 from contextlib import contextmanager

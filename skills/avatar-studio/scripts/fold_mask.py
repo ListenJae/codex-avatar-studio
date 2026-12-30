@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Draw measured shadow planes on a garment UV map. No source image needed.
 
 Values are multipliers in linear light. UV (0, 0) is the lower-left corner.

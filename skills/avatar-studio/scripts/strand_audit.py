@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Find candidate hair centerline crossings on evaluated Blender surfaces.
 
 Use the open control polygon or uniform open Catmull-Rom centerlines

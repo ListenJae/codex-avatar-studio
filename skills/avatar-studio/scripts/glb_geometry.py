@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Payload audit for uncompressed studio GLBs. No Blender, network or URI resolution.
 
 The inventory is checked first. Counts are per draw in the default scene, not

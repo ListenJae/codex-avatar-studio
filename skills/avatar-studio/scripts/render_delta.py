@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Locate new dark or transparent spots in registered, same-light PNGs.
 
 Intended for before/after reducing a mesh or repacking an identical render.

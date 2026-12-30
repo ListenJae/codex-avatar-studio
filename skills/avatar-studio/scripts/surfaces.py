@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Optional building blocks for a character-specific Blender script.
 
 Supply every measurement from the current drawings. This module has no avatar

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Render fixed orthographic views in a disposable Blender background process."""
 import argparse
 from fnmatch import fnmatchcase

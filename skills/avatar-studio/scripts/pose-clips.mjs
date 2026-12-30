@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 ListenJae
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 /** Add local TRS and morph samples to a self-contained, unanimated GLB 2.0.
  * Node.js. One embedded BIN buffer, no vendor chunks. The source buffer is left intact.
  * Each clip has {name,fps,tracks:[{node,path,samples:[[...],...]}]}; rotations are XYZW.

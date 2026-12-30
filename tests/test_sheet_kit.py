@@ -14,7 +14,8 @@ INDEX = "01_face 02_head 03_hair 04_base 05_outfit 06_layers 07_face_parts 08_pr
 
 class SheetKit(unittest.TestCase):
     def test_only_public_templates(self):
-        expected = {"sheets.html", "START.md", KIT + ".pdf",
+        notices = ["LICENSES/MIT.txt", "LICENSES/CC-BY-4.0.txt"]
+        expected = {"sheets.html", "START.md", KIT + ".pdf", *notices,
                     "example/08_props-example.svg", "example/08_props-example.png"}
         for ext in ("png", "psd", "svg"):
             expected.update(f"{ext.upper()}/{key}.{ext}" for key in INDEX)
@@ -22,10 +23,19 @@ class SheetKit(unittest.TestCase):
             self.assertCountEqual((f.filename for f in bundle.infolist() if not f.is_dir()),
                                   (f"{KIT}/{name}" for name in expected))
             for name, local in [("sheets.html", SKILL / "assets/sheets.html"),
+                                *((name, SKILL / name) for name in notices),
                                 ("START.md", TEMPLATES / "README.md"),
                                 (KIT + ".pdf", TEMPLATES / (KIT + ".pdf")),
                                 ("example/08_props-example.png", TEMPLATES / "preview.png")]:
                 self.assertEqual(bundle.read(f"{KIT}/{name}"), local.read_bytes(), name)
+
+    def test_licenses_travel_with_the_skill_and_editor(self):
+        licenses = SKILL / "LICENSES"
+        self.assertEqual((ROOT / "LICENSE").read_bytes(),
+                         (licenses / "GPL-3.0-or-later.txt").read_bytes())
+        editor = (SKILL / "assets/sheets.html").read_text(encoding="utf-8")
+        self.assertIn((licenses / "MIT.txt").read_text(encoding="utf-8").strip(), editor)
+        self.assertIn("https://creativecommons.org/licenses/by/4.0/", editor)
 
     def test_blank_bilingual_vectors(self):
         with ZipFile(TEMPLATES / (KIT + ".zip")) as bundle:
@@ -36,6 +46,8 @@ class SheetKit(unittest.TestCase):
                     self.assertIsNone(doc.find(".//{*}script"))
                     labels = " ".join(doc.itertext())
                     self.assertIn(key + ".png", labels)
+                    self.assertIn("Template © 2026 ListenJae", labels)
+                    self.assertIn("CC BY 4.0", labels)
                     self.assertRegex(labels, "[가-힣]")
                     self.assertIn("Character", labels)
                     self.assertIn("Version", labels)

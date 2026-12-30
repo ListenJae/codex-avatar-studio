@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Bounded secondary rotation from an animated XYZ turn control in Blender 4.5.
 
 Geometry Nodes integrates a small set of independent damped oscillators.

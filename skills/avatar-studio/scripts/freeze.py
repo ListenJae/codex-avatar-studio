@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Record and recheck selected inputs or outputs before an independent comparison."""
 from argparse import ArgumentParser
 from datetime import datetime, timezone

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Read a local GLB 2.0 inventory and optionally compare exact runtime names.
 
 This is a narrow handoff check, not a glTF validator or a rendering test.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Reproducible strand grooming and portable mesh locks from the same drawn guides.
 
 For Blender 4.5. Widths and depths are full diameters in scene units.

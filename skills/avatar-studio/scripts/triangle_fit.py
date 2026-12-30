@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Choose one fixed pair of triangles per quad over a set of deformed poses.
 
 Run with NumPy, e.g. inside Blender. The mapping to the original quad corners

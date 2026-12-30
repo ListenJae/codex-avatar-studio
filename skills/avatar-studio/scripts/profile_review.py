@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ListenJae
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Package image-space profile measurements with their original art and renders.
 
 The offline HTML contains the full input pictures, including outside crop boxes.
